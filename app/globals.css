@@ -1,0 +1,16 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans:
+    "Helvetica Neue", Helvetica, Arial, "PingFang SC", "Hiragino Sans GB",
+    "Microsoft YaHei", sans-serif;
+
+  --color-paper: #ffffff;
+  --color-ink: #0a0a0a;
+  --color-mute: #8a8a8a;
+  --color-faint: #d2d2d2;
+  --color-rule: rgb(10 10 10 / 0.16);
+  --color-accent: #ff3d17;
+
+  --ease-expo: cubic-bezier(0.16, 1, 0.3, 1);
+}

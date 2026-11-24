@@ -1,0 +1,146 @@
+{
+  "intro": "关于城市、商业与人：彼山团队的深度研究与思考。",
+  "articles": [
+    {
+      "date": "2026-07-27",
+      "title": "当我们在聊社区商业的时候，我们在聊什么？——武汉上岸公园的“上岸”十记",
+      "tags": [
+        "项目复盘"
+      ],
+      "author": "徐霆威",
+      "project": "武汉上岸公园",
+      "image": "https://mmbiz.qpic.cn/sz_mmbiz_jpg/40tEibSoY7POd85ibQtFOgxEGbSHYC7YwRzOUwib8pUrwJj7ibEgcHYcZGhgo5B9FpADLyvKB6ZlgJICzqCQHm8F85EpxZAXWNnu0Eyiab4icuLX0/0?wx_fmt=jpeg",
+      "link": "https://mp.weixin.qq.com/s/VlDZE6dBOrsCSqDpLQhd_Q"
+    },
+    {
+      "date": "2026-07-22",
+      "title": "在AI的旷野中重建附近——「彼屯共创场」的叙事与实践",
+      "tags": [
+        "社群实践"
+      ],
+      "author": "彼山",
+      "project": "彼屯共创场",
+      "image": "https://mmbiz.qpic.cn/sz_mmbiz_jpg/40tEibSoY7PPqbmnibicEvnaI4vCIzFvaNYsBzEkycCY0LxoPq6iaW8YIhrtUTXNp2eLqOCfZrORNCuQRW3xica8YWnw2T5rwkBAEMwxX0W5h2LM/0?wx_fmt=jpeg",
+      "link": "https://mp.weixin.qq.com/s/1Ih1k2Ma0kQJGO1fx8eJEA"
+    },
+    {
+      "date": "2026-05-14",
+      "title": "CBD的下半场竞争，不是办公，而是生活——陆里1885更新实践深度复盘",
+      "tags": [
+        "项目复盘"
+      ],
+      "author": "徐霆威",
+      "project": "LU1885陆里",
+      "image": "https://mmbiz.qpic.cn/sz_mmbiz_jpg/40tEibSoY7PP1JXNENkNDp13aRJr8ewzhZHGFkN7AJ8OztqLIJX22UpGF0ntdmX0ED6WsGYiaRzuAbxcfGTSn1B7c71ADbrvIOkia6USpS1QMA/0?wx_fmt=jpeg",
+      "link": "https://mp.weixin.qq.com/s/jkjMhFBvftxERI1_as4wOA"
+    },
+    {
+      "date": "2026-01-29",
+      "title": "彼山播客EP1:戏剧与线下商业——从明华轮聊起",
+      "tags": [
+        "项目复盘"
+      ],
+      "author": "彼山",
+      "project": "深圳明华轮",
+      "image": "https://mmbiz.qpic.cn/mmbiz_jpg/UQRB2rHiccCKFV1R52JGdq5ynC7IvPnoGqUAqY1GzSsX3jEBgUnFjFJXiaOyTVpmibYoZOlVaIUDvHse5zJyBDqxg/0?wx_fmt=jpeg",
+      "link": "https://mp.weixin.qq.com/s/rGq0oe8b78Siv12tpfNyiA"
+    },
+    {
+      "date": "2026-01-20",
+      "title": "新演艺空间能成为商业困境的偏方解药么？(彼山实践+文末福利)",
+      "tags": [
+        "项目复盘",
+        "趋势洞察"
+      ],
+      "author": "彼山",
+      "project": "深圳明华轮",
+      "image": "https://mmbiz.qpic.cn/mmbiz_jpg/UQRB2rHiccCK1zMfLiaWM1Fia6XtdtTwkdUUstLdrl0YPmmL3txib1icHicFgXYnniaLHAgAB7UmkBaCdiaMuxPmSDCLvg/0?wx_fmt=jpeg",
+      "link": "https://mp.weixin.qq.com/s/GOgJxlpbUkcI6oVSz6QMeA"
+    },
+    {
+      "date": "2025-09-19",
+      "title": "在深圳最新的创意商业 摆个数字艺术摊位是什么体验？",
+      "tags": [
+        "社群实践",
+        "项目复盘"
+      ],
+      "author": "罗磊鑫",
+      "project": "彼趣实验室（BeFUN Digital Lab）",
+      "image": "https://mmbiz.qpic.cn/mmbiz_jpg/UQRB2rHiccCK5bUmh6TYyaia07e8YJCFKOu6yTk5H3fGEw7sMaeGAicYgHbhC2dORdkQscJYP5nuJnGMgEQ5jsF5g/0?wx_fmt=jpeg",
+      "link": "https://mp.weixin.qq.com/s/mUvqLUfb5y_T8iLuliIi0g"
+    },
+    {
+      "date": "2025-08-08",
+      "title": "再探开业快两年的EmSphere，热度还在？能不能学？（曼谷商业系列篇之五）",
+      "tags": [
+        "案例研究"
+      ],
+      "author": "罗磊鑫",
+      "project": "EmSphere",
+      "image": "https://mmbiz.qpic.cn/mmbiz_jpg/UQRB2rHiccCJseIkwXL05Gic9WSHAzoyf0KYvv2Y5sAuOBBT4tNKCUNpY7hbnsnlwEGnIJzSrvJ9BecAPSzSl3KQ/0?wx_fmt=jpeg",
+      "link": "https://mp.weixin.qq.com/s/s4LZCw-Se4C7N1jYcBsjFg"
+    },
+    {
+      "date": "2025-07-15",
+      "title": "万字长文-Station F：全世界最会“设计偶遇”的孵化器底层机制解析",
+      "tags": [
+        "案例研究"
+      ],
+      "author": "Merlin",
+      "project": "Station F",
+      "image": "https://mmbiz.qpic.cn/mmbiz_jpg/UQRB2rHiccCIBnU55AKblCfGA8nxR05Z6fRSA1rEWlfzGQAI9ozBAUmy9KFPBRQZaJZWTU3SlQLFAxGKOaI5jUA/0?wx_fmt=jpeg",
+      "link": "https://mp.weixin.qq.com/s/77QupLmxFPAbD-qkquUaPA"
+    },
+    {
+      "date": "2024-11-06",
+      "title": "彼山的商业实验室 - Paddy Lab半年运营小结",
+      "tags": [
+        "社群实践"
+      ],
+      "author": "彼山",
+      "project": "Paddy Lab小田实验室",
+      "image": "https://mmbiz.qpic.cn/mmbiz_jpg/UQRB2rHiccCIscmxhsWeKMt4QkETwROekzWwuaPGxlEeQ4rwuNKwFBK3UzPbd7ofjc0qghdYicdqU7AOibRYmVgYw/0?wx_fmt=jpeg",
+      "link": "https://mp.weixin.qq.com/s/VaH_Yg6f7wo__fg8SWF2fw"
+    },
+    {
+      "date": "2024-09-19",
+      "title": "宠物友好正火的当下，聊聊如何营造真正的宠物友好场景",
+      "tags": [
+        "趋势洞察",
+        "项目复盘"
+      ],
+      "author": "钟恩惠，王晨歌",
+      "project": "CPARK",
+      "image": "https://mmbiz.qpic.cn/mmbiz_jpg/UQRB2rHiccCIl1phwCqF14bwxxCXCjatia2s3ktGib1ibIzjeViccKcevplsAEoUH4kMPiccwEiaVBpGxG21FNUqYvg4w/0?wx_fmt=jpeg",
+      "link": "https://mp.weixin.qq.com/s/RenKlQpIdbaFYPnRiALf4Q"
+    },
+    {
+      "date": "2024-08-27",
+      "title": "如何有效地营造公园感",
+      "tags": [
+        "趋势洞察",
+        "案例研究"
+      ],
+      "author": "罗磊鑫",
+      "project": "",
+      "image": "https://mmbiz.qpic.cn/mmbiz_jpg/UQRB2rHiccCJ534FWznpxx90o72a8ILggr3HNlYbzyPHibl1ZtG8YGiaicxJ9uuNanaCjEfl1nAjlwsuRkRXSCxI5g/0?wx_fmt=jpeg",
+      "link": "https://mp.weixin.qq.com/s/90xzCmDzQ8q3i9UuWxsCsg"
+    },
+    {
+      "date": "2024-08-16",
+      "title": "我们熟悉的博物馆正在发生变化",
+      "tags": [
+        "项目复盘",
+        "趋势洞察"
+      ],
+      "author": "洛特，锐裘",
+      "project": "上博东馆",
+      "image": "https://mmbiz.qpic.cn/mmbiz_jpg/UQRB2rHiccCIM6ib8iay7CHwaCeliaAX0fyRoboo9uR6kxiaWoWyYdwhibIG7BQP4PyXceluow8B5b4EJicurCIVxXxhw/0?wx_fmt=jpeg",
+      "link": "https://mp.weixin.qq.com/s/vT6nip2hFM23KfXgAulcFw"
+    }
+  ],
+  "more": {
+    "label": "查看彼山公众号更多深度长文",
+    "count": 166
+  }
+}
