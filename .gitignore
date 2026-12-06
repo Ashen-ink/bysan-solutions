@@ -42,3 +42,5 @@ next-env.d.ts
 
 # scraped source material (local only, ~600MB)
 /content/source/
+/重点项目.md
+/重点项目图片/

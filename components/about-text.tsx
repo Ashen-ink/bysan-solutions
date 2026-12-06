@@ -3,7 +3,8 @@
 import { type CSSProperties, Fragment, useRef } from "react";
 import { gsap, ScrollTrigger, useGSAP } from "@/lib/gsap";
 import { project, type Project } from "@/lib/content";
-import InlineImg from "@/components/v3/inline-img";
+import InlineImg from "./inline-img";
+import "./about-text.css";
 
 const TEXT: (string | Project)[] = [
   "彼山是一家专注于城市、商业",
@@ -25,7 +26,7 @@ for (const x of TEXT) {
 const N = count;
 const BAND = 12;
 
-export default function About() {
+export default function AboutText() {
   const para = useRef<HTMLParagraphElement>(null);
 
   useGSAP(() => {
@@ -111,23 +112,20 @@ export default function About() {
   });
 
   return (
-    <section id="about" className="v3-about halves">
-      <div />
-      <p ref={para} className="about-text">
-        {SEGS.map((s, n) =>
-          "chars" in s ? (
-            <Fragment key={n}>
-              {s.chars.map(({ c, i }) => (
-                <span key={i} data-char {...(i === N - 1 ? { "data-end": "" } : {})} style={{ "--i": i } as CSSProperties}>
-                  {c}
-                </span>
-              ))}
-            </Fragment>
-          ) : (
-            <InlineImg key={n} p={s.p} at={s.at} />
-          ),
-        )}
-      </p>
-    </section>
+    <p ref={para} className="about-text">
+      {SEGS.map((s, n) =>
+        "chars" in s ? (
+          <Fragment key={n}>
+            {s.chars.map(({ c, i }) => (
+              <span key={i} data-char {...(i === N - 1 ? { "data-end": "" } : {})} style={{ "--i": i } as CSSProperties}>
+                {c}
+              </span>
+            ))}
+          </Fragment>
+        ) : (
+          <InlineImg key={n} p={s.p} at={s.at} />
+        ),
+      )}
+    </p>
   );
 }

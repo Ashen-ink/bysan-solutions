@@ -2,7 +2,7 @@ import Preloader from "@/components/v3/preloader";
 import Backdrop from "@/components/v3/backdrop";
 import Hero from "@/components/v3/hero";
 import Sphere from "@/components/v3/sphere";
-import About from "@/components/v3/about";
+import AboutText from "@/components/about-text";
 import Numbers from "@/components/v3/numbers";
 import Principles from "@/components/v3/principles";
 import Services from "@/components/v3/services";
@@ -21,7 +21,9 @@ export default function V3Page() {
       <Backdrop />
       <main>
         <Hero />
-        <About />
+        <section id="about" className="v3-about halves" aria-label="关于彼山">
+          <AboutText />
+        </section>
         <Numbers />
         <Sphere />
         <Principles />

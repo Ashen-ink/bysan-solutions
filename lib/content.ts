@@ -1,6 +1,6 @@
 import projectsData from "@/lib/data/projects.json";
 
-export type Project = (typeof projectsData)[number];
+export type Project = Extract<(typeof projectsData)[number], { image: string }>;
 
 const bySlug = new Map(projectsData.map((p) => [p.slug, p]));
 
@@ -13,7 +13,7 @@ const EN_FIX: Record<string, string> = {
 
 export function project(slug: string): Project {
   const p = bySlug.get(slug);
-  if (!p) throw new Error(`Unknown project: ${slug}`);
+  if (!p?.image) throw new Error(`Missing project cover: ${slug}`);
   return { ...p, en: EN_FIX[slug] ?? p.en };
 }
 
