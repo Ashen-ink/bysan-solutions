@@ -41,6 +41,9 @@ yarn-error.log*
 next-env.d.ts
 
 # scraped source material (local only, ~600MB)
-/content/source/
-/重点项目.md
-/重点项目图片/
+/docs/source/
+/docs/重点项目/
+
+# third-party source downloaded for reference analysis (local only)
+/docs/参考分析/*/源码/
+docs

@@ -89,6 +89,22 @@ export const about = {
   ],
 };
 
+export const capabilities = {
+  client: "瑞安集团",
+  period: "2022—2026",
+  statement: [
+    "彼山为大型地产项目提供长期服务。",
+    "我们从前期研究开始参与，并在定位、规划和运营的各个阶段持续与开发方合作。",
+  ],
+  projects: [
+    { name: "奉贤南桥新天地", period: "2022—2025", area: "49.7 万㎡", image: "/images/projects/fengxian-nanqiao-xintiandi-shanghai.jpg" },
+    { name: "瑞安徐泾", period: "2022", area: null, image: "/images/projects/xujing-panlong-aerial-shanghai.jpg" },
+    { name: "杨浦滨江", period: "2023", area: "89.3 万㎡", image: "/images/projects/yangpu-riverside-night-shanghai.jpg" },
+    { name: "青浦新城", period: "2023", area: "42.8 万㎡", image: "/images/projects/qingpu-new-city-project-shanghai.jpg" },
+    { name: "三林新天地", period: "2025—2026", area: "72.4 万㎡", image: "/images/projects/sanlin-xintiandi-shanghai.jpg" },
+  ],
+};
+
 export type Principle = {
   key: string;
   cn: [string, string];

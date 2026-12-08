@@ -21,7 +21,7 @@ export default function ProjectHero({ email }: { email: string }) {
     const image = imageRefs.current[current];
     if (!image) return;
     let cancelled = false;
-    const ink = hero.current?.querySelector(".v5-loader-ink")?.getAnimations()[0];
+    const ink = hero.current?.querySelector(".home-loader-ink")?.getAnimations()[0];
     Promise.all([image.decode(), ink?.finished]).then(() => {
       if (!cancelled) setEntry(window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "ready" : "entering");
     }, () => { if (!cancelled) setEntry("ready"); });
@@ -31,7 +31,7 @@ export default function ProjectHero({ email }: { email: string }) {
   useEffect(() => {
     if (entry !== "entering") return;
     let active = true;
-    const animations = hero.current?.querySelector(".v5-stage")?.getAnimations() ?? [];
+    const animations = hero.current?.querySelector(".home-stage")?.getAnimations() ?? [];
     Promise.allSettled(animations.map(animation => animation.finished)).then(() => {
       if (active) setEntry("ready");
     });
@@ -73,26 +73,26 @@ export default function ProjectHero({ email }: { email: string }) {
 
   return (
     <>
-      <header ref={header} className="v5-header" data-entry={entry}>
-        <span className="v5-wordmark" role="img" aria-label="彼山" />
+      <header ref={header} className="home-header" data-entry={entry}>
+        <span className="home-wordmark" role="img" aria-label="彼山" />
         <nav aria-label="主导航">
           <a href={`mailto:${email}`}>联系 ↗</a>
         </nav>
       </header>
-    <section ref={hero} className="v5-hero" data-entry={entry} aria-label="彼山精选项目" aria-roledescription="轮播"
+    <section ref={hero} className="home-hero" data-entry={entry} aria-label="彼山精选项目" aria-roledescription="轮播"
       style={{ "--transition": `${duration}ms` } as CSSProperties}>
-      {entry !== "ready" && <div className="v5-loader" aria-hidden="true"><span className="v5-wordmark"><span className="v5-loader-ink" /></span></div>}
-      <div className="v5-stage" data-direction={direction} aria-hidden="true">
+      {entry !== "ready" && <div className="home-loader" aria-hidden="true"><span className="home-wordmark"><span className="home-loader-ink" /></span></div>}
+      <div className="home-stage" data-direction={direction} aria-hidden="true">
         {projects.map((item, i) => (
-          <div key={item.image} className="v5-frame"
+          <div key={item.image} className="home-frame"
             data-state={i === current ? (moving ? "entering" : "current") : i === previous ? "leaving" : "hidden"}>
             <Image src={item.image} alt="" fill unoptimized draggable={false}
               loading="eager" fetchPriority={i === 0 ? "high" : "low"}
               ref={element => { imageRefs.current[i] = element; }}
               style={{ objectPosition: item.focus }} />
-            <div className="v5-shade" />
-            <span className="v5-city">「{item.city}」</span>
-            <span className="v5-heading"><span>{item.title}</span></span>
+            <div className="home-shade" />
+            <span className="home-city">「{item.city}」</span>
+            <span className="home-heading"><span>{item.title}</span></span>
           </div>
         ))}
       </div>

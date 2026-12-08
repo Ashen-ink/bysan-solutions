@@ -1,6 +1,6 @@
 export const projects = [
   {
-    title: "瑞安理想社区产品研究C+",
+    title: "瑞安COMMUNITY+研究",
     city: "上海",
     image: "/images/projects/ruian-community-research.jpg",
     focus: "50% 50%",
@@ -42,7 +42,7 @@ export const projects = [
     focus: "50% 50%",
   },
   {
-    title: "美团无人机配送研究及落地设计",
+    title: "美团无人机配送研究及空间设计",
     city: "深圳",
     image: "/images/projects/meituan-drone-delivery.jpg",
     focus: "50% 50%",
@@ -63,6 +63,24 @@ export const projects = [
     title: "华中科学生态城社区策划",
     city: "武汉",
     image: "/images/projects/central-china-science-eco-city-wuhan.jpg",
+    focus: "50% 50%",
+  },
+  {
+    title: "瑞安徐泾项目",
+    city: "上海",
+    image: "/images/projects/xujing-panlong-aerial-shanghai.jpg",
+    focus: "50% 50%",
+  },
+  {
+    title: "杨浦滨江项目",
+    city: "上海",
+    image: "/images/projects/yangpu-riverside-night-shanghai.jpg",
+    focus: "50% 50%",
+  },
+  {
+    title: "青浦新城项目",
+    city: "上海",
+    image: "/images/projects/qingpu-new-city-project-shanghai.jpg",
     focus: "50% 50%",
   },
 ];

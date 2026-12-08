@@ -15,7 +15,7 @@ export default function StatNumber({ value, order }: { value: string; order: num
     const media = gsap.matchMedia();
     media.add("(prefers-reduced-motion: no-preference)", () => {
       const timeline = gsap.timeline({ paused: true, delay: order * .1 });
-      const rollers = node.querySelectorAll<HTMLElement>(".v5-reel");
+      const rollers = node.querySelectorAll<HTMLElement>(".home-reel");
       node.querySelectorAll<HTMLElement>("[data-expand]").forEach(slot => {
         timeline.fromTo(slot, { width: 0 }, {
           width: slot.dataset.expand, duration: .5, ease: "power2.out",
@@ -40,13 +40,13 @@ export default function StatNumber({ value, order }: { value: string; order: num
   return (
     <>
       <span className="sr-only">{value}</span>
-      <span ref={root} className="v5-odometer" aria-hidden="true">
+      <span ref={root} className="home-odometer" aria-hidden="true">
         {[...value].map((char, index) => /\d/.test(char) ? (
-          <span key={index} className="v5-digit" data-expand={index < lastDigit ? "1ch" : undefined}>
-            <span className="v5-reel" style={{ "--stop": `-${Number(char) || 10}em` } as CSSProperties}>{reel}</span>
+          <span key={index} className="home-digit" data-expand={index < lastDigit ? "1ch" : undefined}>
+            <span className="home-reel" style={{ "--stop": `-${Number(char) || 10}em` } as CSSProperties}>{reel}</span>
           </span>
         ) : (
-          <span key={index} data-expand={char === "," ? ".27em" : undefined}>{char}</span>
+          <span key={index} data-expand={char === "," ? "0.27em" : undefined}>{char}</span>
         ))}
       </span>
     </>
