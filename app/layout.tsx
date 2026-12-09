@@ -3,9 +3,10 @@ import "lenis/dist/lenis.css";
 import "./globals.css";
 import "./versions.css";
 import SmoothScroll from "@/components/smooth-scroll";
+import { site } from "@/lib/content";
 
 export const metadata: Metadata = {
-  title: "彼山 — 城市、商业与生活方式",
+  title: site.cn,
   description:
     "彼山是一家专注于城市、商业与生活方式的咨询与设计机构，以策划、设计与运营，探索城市与空间的更多可能。",
 };

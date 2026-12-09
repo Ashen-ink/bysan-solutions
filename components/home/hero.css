@@ -145,22 +145,26 @@
   z-index: 1;
   min-height: 100svh;
   display: grid;
-  grid-template-columns: 1fr 2fr;
+  grid-template-columns: repeat(3, 1fr);
+  --body: clamp(30px, 3vw, 64px);
+  --label: clamp(15px, 1.1vw, 22px);
   align-content: center;
-  align-items: baseline;
-  column-gap: 4vw;
+  align-items: start;
   padding: 16vh clamp(25px, 2.4vw, 58px);
   background: white;
   color: var(--ink);
 }
 .home-introduction h2 {
-  font-size: clamp(15px, 1.1vw, 22px);
+  padding-top: calc(var(--body) * .275 + (var(--body) - var(--label)) * .08);
+  font-size: var(--label);
+  line-height: 1;
   font-weight: 450;
   letter-spacing: .04em;
 }
 .home-introduction .about-text {
+  grid-column: 2 / 4;
   max-width: 21em;
-  font-size: clamp(30px, 3vw, 64px);
+  font-size: var(--body);
   font-weight: 400;
   line-height: 1.55;
   letter-spacing: -.025em;

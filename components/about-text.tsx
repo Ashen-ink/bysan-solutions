@@ -9,11 +9,11 @@ import "./about-text.css";
 const TEXT: (string | Project)[] = [
   "彼山是一家专注于城市、商业",
   project("c-park-shanghai"),
-  "与生活方式的咨询与设计机构。通过策划、设计与运营的跨领域协作，参与不同尺度的",
+  "与生活方式的咨询与设计机构。通过策划、设计与运营的跨领域协作，参与不同尺度的城市",
   project("sanlin-riverside-shanghai"),
-  "城市发展、项目开发与产品创新，探索空间价值",
+  "发展、项目开发与产品创新，探索空间",
   project("beitun-between-shanghai"),
-  "与生活体验的持续提升。",
+  "价值与生活体验的持续提升。",
 ];
 
 type Seg = { chars: { c: string; i: number }[] } | { p: Project; at: number };
@@ -85,8 +85,8 @@ export default function AboutText() {
 
       const st = ScrollTrigger.create({
         trigger: el,
-        start: "top 80%",
-        end: "bottom 38%",
+        start: "top 90%",
+        end: "bottom 75%",
         onUpdate: (self) => apply(self.progress * (N - 1 + BAND)),
         onRefresh: (self) => {
           measure();

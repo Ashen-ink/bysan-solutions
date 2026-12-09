@@ -1,13 +1,9 @@
-import type { Metadata } from "next";
 import AboutText from "@/components/about-text";
 import Capabilities from "@/components/home/capabilities";
 import ProjectHero from "@/components/home/project-hero";
+import Renewal from "@/components/home/renewal";
 import StatNumber from "@/components/home/stat-number";
 import { about, contact } from "@/lib/content";
-
-export const metadata: Metadata = {
-  title: "作品 · 彼山",
-};
 
 export default function Home() {
   return (
@@ -18,6 +14,7 @@ export default function Home() {
         <AboutText />
       </section>
       <Capabilities />
+      <Renewal />
       <dl className="home-stats" aria-label="彼山数据">
         {about.stats.map(({ cn, value, suffix }, order) => (
           <div key={cn}>

@@ -1,10 +1,9 @@
 "use client";
 
 import Image from "next/image";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, type CSSProperties } from "react";
 import { capabilities } from "@/lib/content";
 import { gsap, useGSAP } from "@/lib/gsap";
-import { createRipple } from "./ripple";
 import "./capabilities.css";
 
 const { projects } = capabilities;
@@ -23,9 +22,9 @@ const nearest = (list: HTMLElement, position: number) => {
 export default function Capabilities() {
   const root = useRef<HTMLElement>(null);
   const reel = useRef<HTMLUListElement>(null);
-  const surface = useRef<HTMLCanvasElement>(null);
-  const ripple = useRef<Awaited<ReturnType<typeof createRipple>>>(null);
   const [current, setCurrent] = useState(0);
+  const [room, setRoom] = useState({ previous: false, next: false });
+  const heading = useRef(0);
 
   useGSAP(() => {
     gsap.matchMedia().add("(prefers-reduced-motion: no-preference)", () => {
@@ -44,29 +43,16 @@ export default function Capabilities() {
         stagger: .08,
         scrollTrigger: { trigger: ".home-capabilities-clients", start: "top 90%" },
       });
+      gsap.utils.toArray<HTMLElement>(".home-discipline").forEach((item, index) => {
+        gsap.timeline({
+          delay: index * .12,
+          scrollTrigger: { trigger: ".home-disciplines", start: "top 85%" },
+        })
+          .from(item.querySelector(".home-discipline-name > span"), { yPercent: 105, duration: 1.1, ease: "expo.out" })
+          .from(item.querySelector(".home-discipline-summary"), { autoAlpha: 0, y: 14, duration: 1.2, ease: "expo.out" }, .15);
+      });
     });
   }, { scope: root });
-
-  useEffect(() => {
-    const canvas = surface.current;
-    const list = reel.current;
-    if (!canvas || !list || !window.matchMedia("(hover: hover) and (pointer: fine)").matches) return;
-    let cancelled = false;
-    const buttons = Array.from(list.querySelectorAll("button"));
-    createRipple(canvas, buttons, projects.map(({ image }) => image)).then((instance) => {
-      if (cancelled) instance?.destroy();
-      else ripple.current = instance;
-    });
-    return () => {
-      cancelled = true;
-      ripple.current?.destroy();
-      ripple.current = null;
-    };
-  }, []);
-
-  useEffect(() => {
-    ripple.current?.setCurrent(current);
-  }, [current]);
 
   useEffect(() => {
     const list = reel.current;
@@ -75,22 +61,41 @@ export default function Capabilities() {
     const measure = () => {
       frame = 0;
       setCurrent(nearest(list, list.scrollLeft));
+      const limit = list.scrollWidth - list.clientWidth;
+      const previous = list.scrollLeft > 2;
+      const next = list.scrollLeft < limit - 2;
+      setRoom((room) => (room.previous === previous && room.next === next ? room : { previous, next }));
     };
     const onScroll = () => {
       if (!frame) frame = requestAnimationFrame(measure);
     };
+    measure();
     list.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onScroll);
     return () => {
       list.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", onScroll);
       cancelAnimationFrame(frame);
     };
   }, []);
 
 
+  const step = (direction: 1 | -1) => {
+    const list = reel.current;
+    if (!list) return;
+    const positions = stops(list);
+    const from = gsap.isTweening(list) ? heading.current : list.scrollLeft;
+    const target = direction > 0
+      ? positions.find((stop) => stop > from + 2)
+      : positions.findLast((stop) => stop < from - 2);
+    slide(target ?? (direction > 0 ? list.scrollWidth : 0), .9, "power3.out");
+  };
+
   const slide = (target: number, duration = 1.2, ease = "power3.inOut") => {
     const list = reel.current;
     if (!list) return;
     const position = Math.min(Math.max(target, 0), list.scrollWidth - list.clientWidth);
+    heading.current = position;
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
       list.scrollLeft = position;
       return;
@@ -181,7 +186,7 @@ export default function Capabilities() {
       if (!smoothing) {
         position = target = list.scrollLeft;
         smoothing = true;
-        gsap.ticker.add(smooth);
+        gsap.ticker.add(smooth, false, true);
       }
       const limit = list.scrollWidth - list.clientWidth;
       target = Math.min(Math.max(target + event.deltaX * (event.deltaMode === 1 ? 16 : 1), 0), limit);
@@ -216,10 +221,10 @@ export default function Capabilities() {
       </ul>
       <div className="home-capability-stage">
         <ul ref={reel} className="home-capability-reel">
-          {projects.map(({ name, period, image }, index) => (
-            <li key={name} data-current={index === current}>
+          {projects.map(({ name, period, image, width, height }, index) => (
+            <li key={name} data-current={index === current} style={{ "--ratio": width / height } as CSSProperties}>
               <button type="button" aria-label={name} aria-current={index === current} onClick={() => slide(stops(reel.current!)[index])}>
-                <Image src={image} alt="" fill draggable={false} sizes="(min-width: 768px) 49vw, 82vw" />
+                <Image src={image} alt="" fill draggable={false} sizes="(min-width: 768px) 40vw, 90vw" />
                 <span className="home-capability-shade" />
                 <span className="home-capability-strip">
                   <span>{name}</span>
@@ -229,8 +234,37 @@ export default function Capabilities() {
             </li>
           ))}
         </ul>
-        <canvas ref={surface} className="home-capability-ripple" />
+        <button
+          type="button"
+          className="home-capability-arrow"
+          data-side="previous"
+          data-on={room.previous}
+          aria-label={capabilities.controls.previous}
+          tabIndex={room.previous ? 0 : -1}
+          onClick={() => step(-1)}
+        >
+          <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3 5 8l5 5" /></svg>
+        </button>
+        <button
+          type="button"
+          className="home-capability-arrow"
+          data-side="next"
+          data-on={room.next}
+          aria-label={capabilities.controls.next}
+          tabIndex={room.next ? 0 : -1}
+          onClick={() => step(1)}
+        >
+          <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3l5 5-5 5" /></svg>
+        </button>
       </div>
+      <ul className="home-disciplines">
+        {capabilities.disciplines.map(({ name, summary }) => (
+          <li key={name} className="home-discipline">
+            <h3 className="home-discipline-name"><span>{name}</span></h3>
+            <p className="home-discipline-summary">{summary}</p>
+          </li>
+        ))}
+      </ul>
     </section>
   );
 }
