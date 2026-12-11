@@ -1,0 +1,262 @@
+{
+  "about": {
+    "phrases": [
+      "彼山",
+      "是一家",
+      "专注于",
+      "城市、",
+      "商业与",
+      "生活方式的",
+      "咨询与",
+      "设计机构。",
+      "通过",
+      "策划、",
+      "设计与",
+      "运营的",
+      "跨领域协作，",
+      "参与",
+      "不同尺度的",
+      "城市发展、",
+      "项目开发与",
+      "产品创新，",
+      "探索",
+      "空间价值与",
+      "生活体验的",
+      "持续提升。"
+    ],
+    "lines": [
+      "彼山是一家专注于",
+      "城市、商业与生活方式的",
+      "咨询与设计机构。",
+      "通过策划、设计与运营的",
+      "跨领域协作，",
+      "参与不同尺度的城市发展、",
+      "项目开发与产品创新，",
+      "探索空间价值与",
+      "生活体验的持续提升。"
+    ],
+    "text": "彼山是一家专注于城市、商业与生活方式的咨询与设计机构。通过策划、设计与运营的跨领域协作，参与不同尺度的城市发展、项目开发与产品创新，探索空间价值与生活体验的持续提升。",
+    "partners": "彼山两位合伙人分别具有建筑设计与商业策划研究背景，为项目的空间成立与商业可持续提供保障。",
+    "stats": [
+      {
+        "value": 200,
+        "suffix": "+",
+        "cn": "策划、设计与运营项目",
+        "en": "Projects"
+      },
+      {
+        "value": 30,
+        "suffix": "+",
+        "cn": "城市探索",
+        "en": "Cities"
+      },
+      {
+        "value": 20,
+        "suffix": "+",
+        "cn": "合作伙伴",
+        "en": "Partners"
+      },
+      {
+        "value": 25137,
+        "suffix": "",
+        "cn": "公众号读者",
+        "en": "Readers"
+      }
+    ]
+  },
+  "capabilities": {
+    "client": "瑞安集团",
+    "period": "2022—2026",
+    "controls": {
+      "previous": "上一张",
+      "next": "下一张"
+    },
+    "disciplines": [
+      {
+        "name": "片区规划",
+        "english": "District Planning",
+        "summary": "面向城市片区与大型综合开发，探索区域发展定位、空间结构与整体发展策略。"
+      },
+      {
+        "name": "项目策略",
+        "english": "Project Strategy",
+        "summary": "面向具体开发项目，构建项目定位、功能组合、业态规划与空间场景策略。"
+      },
+      {
+        "name": "场景创新",
+        "english": "Scenario Innovation",
+        "summary": "围绕新技术、新业务与新生活方式，探索创新场景与空间体验的融合方式。"
+      },
+      {
+        "name": "产品线研究",
+        "english": "Product Line Research",
+        "summary": "面向开发商与运营商的产品体系，研究产品定位、标准体系、空间原则与创新方向。"
+      }
+    ],
+    "statement": [
+      "彼山设计为大型开发集团提供长期服务。",
+      "我们从前期研究开始参与，并在定位、规划和运营的各个阶段持续与开发方合作。"
+    ],
+    "processIntro": "从策略构想到空间实现，连接策划、设计与运营。",
+    "process": [
+      {
+        "name": "策划与定位",
+        "tasks": [
+          "研究与机会发现",
+          "定位与故事线",
+          "客户体验旅程",
+          "内容与体验策划",
+          "空间布局",
+          "场景营造"
+        ],
+        "handoff": "建立共识"
+      },
+      {
+        "name": "空间设计与场景营造",
+        "tasks": [
+          "建筑／景观／室内设计",
+          "场景与体验设计",
+          "灯光与导视设计",
+          "设计导则",
+          "设计任务书",
+          "专项设计协同"
+        ],
+        "handoff": "内容共创"
+      },
+      {
+        "name": "运营实操与资源整合",
+        "tasks": [
+          "运营计划",
+          "品牌匹配",
+          "内容共创",
+          "资源链接",
+          "活动策划",
+          "店铺运营"
+        ]
+      }
+    ],
+    "projects": [
+      {
+        "name": "奉贤南桥新天地",
+        "period": "2022—2025",
+        "area": "49.7 万㎡",
+        "image": "/archive/v4/images/projects/fengxian-nanqiao-xintiandi-shanghai.jpg",
+        "width": 1600,
+        "height": 1200
+      },
+      {
+        "name": "瑞安徐泾",
+        "period": "2022",
+        "area": null,
+        "image": "/archive/v4/images/projects/xujing-panlong-aerial-shanghai.jpg",
+        "width": 2000,
+        "height": 1331
+      },
+      {
+        "name": "杨浦滨江",
+        "period": "2023",
+        "area": "89.3 万㎡",
+        "image": "/archive/v4/images/projects/yangpu-riverside-night-shanghai.jpg",
+        "width": 1920,
+        "height": 1077
+      },
+      {
+        "name": "青浦新城",
+        "period": "2023",
+        "area": "42.8 万㎡",
+        "image": "/archive/v4/images/projects/qingpu-new-city-project-shanghai.jpg",
+        "width": 1500,
+        "height": 1125
+      },
+      {
+        "name": "三林新天地",
+        "period": "2025—2026",
+        "area": "72.4 万㎡",
+        "image": "/archive/v4/images/projects/sanlin-xintiandi-shanghai.jpg",
+        "width": 1600,
+        "height": 1200
+      }
+    ]
+  },
+  "renewal": {
+    "client": "招商蛇口",
+    "views": {
+      "before": "原貌",
+      "after": "现状"
+    },
+    "statement": [
+      "彼山设计为老业态实现商业复兴。",
+      "我们研究建筑的历史与现状，重新制定运营模式与商业定位，让旧建筑重新成为近悦远来之地。"
+    ],
+    "projects": [
+      {
+        "name": "南海意库",
+        "before": "/archive/v4/images/projects/nanhai-yiku-sanyo-factory-1980s.jpg",
+        "after": "/archive/v4/images/projects/nanhai-yiku-green-facade.jpg"
+      },
+      {
+        "name": "明华轮",
+        "before": "/archive/v4/images/projects/minghua-ship-1980s.jpg",
+        "after": "/archive/v4/images/projects/minghua-ship-haishang-shijie.jpg"
+      }
+    ]
+  },
+  "contact": {
+    "email": "contact@bysan.com",
+    "lead": "无论是城市更新、商业空间还是社区营造，我们都可以从一次对话开始，帮助你找到项目的独特方向。",
+    "socials": [
+      {
+        "label": "小红书",
+        "href": "https://www.xiaohongshu.com/user/profile/562a5cc54476084e974b7011"
+      },
+      {
+        "label": "微信公众号",
+        "href": null
+      }
+    ]
+  },
+  "projects": [
+    {
+      "slug": "c-park-shanghai",
+      "cn": "C PARK·上海",
+      "en": "C PARK Shanghai",
+      "service": "设计",
+      "sector": "商业",
+      "city": "上海",
+      "status": "建成",
+      "client": "新长宁集团",
+      "category": "项目策略",
+      "image": "/archive/v4/images/projects/c-park-shanghai.jpg",
+      "width": 1080,
+      "height": 719
+    },
+    {
+      "slug": "sanlin-riverside-shanghai",
+      "cn": "三林滨江·上海",
+      "en": "Sanlin Riverside Shanghai",
+      "service": "策划",
+      "sector": "城市",
+      "city": "上海",
+      "status": "建成",
+      "client": "上海地产集团",
+      "category": "片区规划",
+      "image": "/archive/v4/images/projects/sanlin-riverside-shanghai.jpg",
+      "width": 1080,
+      "height": 608
+    },
+    {
+      "slug": "beitun-between-shanghai",
+      "cn": "彼屯Between·上海",
+      "en": "Beitun Between Shanghai",
+      "service": "运营",
+      "sector": "商业",
+      "city": "上海",
+      "status": "进行中",
+      "client": "彼屯",
+      "category": "场景创新",
+      "image": "/archive/v4/images/projects/beitun-between-shanghai.jpg",
+      "width": 1200,
+      "height": 800
+    }
+  ]
+}

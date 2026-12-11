@@ -1,0 +1,86 @@
+export const projects = [
+  {
+    title: "瑞安COMMUNITY+研究",
+    city: "上海",
+    image: "/archive/v4/images/projects/ruian-community-research.jpg",
+    focus: "50% 50%",
+  },
+  {
+    title: "奉贤南桥项目全周期策划",
+    city: "上海",
+    image: "/archive/v4/images/projects/fengxian-nanqiao-xintiandi-shanghai.jpg",
+    focus: "50% 50%",
+  },
+  {
+    title: "三林新天地大社区策划",
+    city: "上海",
+    image: "/archive/v4/images/projects/sanlin-xintiandi-shanghai.jpg",
+    focus: "50% 50%",
+  },
+  {
+    title: "麓湖 A7、A8 地块策划定位",
+    city: "成都",
+    image: "/archive/v4/images/projects/luxe-lakes-water-town-a7-and-a8-chengdu.jpg",
+    focus: "50% 50%",
+  },
+  {
+    title: "南海意库商业策划",
+    city: "深圳",
+    image: "/archive/v4/images/projects/nanhai-yiku-shenzhen.png",
+    focus: "50% 50%",
+  },
+  {
+    title: "明华轮戏剧主题商业策划",
+    city: "深圳",
+    image: "/archive/v4/images/projects/minghua-wheel-shenzhen.png",
+    focus: "50% 50%",
+  },
+  {
+    title: "大悦城未来产品线策划",
+    city: "多地",
+    image: "/archive/v4/images/projects/joy-city-commercial-planning.jpg",
+    focus: "50% 50%",
+  },
+  {
+    title: "美团无人机配送研究及空间设计",
+    city: "深圳",
+    image: "/archive/v4/images/projects/meituan-drone-delivery.jpg",
+    focus: "50% 50%",
+  },
+  {
+    title: "张江水环策划",
+    city: "上海",
+    image: "/archive/v4/images/projects/zhangjiang-water-ring-shanghai.jpg",
+    focus: "50% 50%",
+  },
+  {
+    title: "西虹桥商务区核心区商业策划提升",
+    city: "上海",
+    image: "/archive/v4/images/projects/west-hongqiao-shanghai.jpg",
+    focus: "50% 50%",
+  },
+  {
+    title: "华中科学生态城社区策划",
+    city: "武汉",
+    image: "/archive/v4/images/projects/central-china-science-eco-city-wuhan.jpg",
+    focus: "50% 50%",
+  },
+  {
+    title: "瑞安徐泾项目",
+    city: "上海",
+    image: "/archive/v4/images/projects/xujing-panlong-aerial-shanghai.jpg",
+    focus: "50% 50%",
+  },
+  {
+    title: "杨浦滨江项目",
+    city: "上海",
+    image: "/archive/v4/images/projects/yangpu-riverside-night-shanghai.jpg",
+    focus: "50% 50%",
+  },
+  {
+    title: "青浦新城项目",
+    city: "上海",
+    image: "/archive/v4/images/projects/qingpu-new-city-project-shanghai.jpg",
+    focus: "50% 50%",
+  },
+];

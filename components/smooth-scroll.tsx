@@ -22,7 +22,7 @@ export default function SmoothScroll({
     <ReactLenis
       root
       ref={lenisRef}
-      options={{ autoRaf: false, lerp: 0.1, smoothWheel: true, anchors: true }}
+      options={{ autoRaf: false, lerp: 0.18, wheelMultiplier: 1.1, smoothWheel: true, anchors: true }}
     >
       <ScrollTriggerSync />
       {children}

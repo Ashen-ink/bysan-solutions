@@ -1,0 +1,602 @@
+[
+  {
+    "slug": "ruian-community-research",
+    "cn": "瑞安COMMUNITY+研究",
+    "en": "Ruian COMMUNITY+ Research",
+    "image": "/images/project-covers/ruian-community-research.webp",
+    "width": 1200,
+    "height": 900,
+    "sourceFile": "docs/source/summary-images/瑞安COMMUNITY+研究.jpg",
+    "sourceUrl": "https://workbuddy-space-static.codebuddy.work/image/411YpJYj0ifLsBQ8aQ43qH.jpg"
+  },
+  {
+    "slug": "fengxian-nanqiao-xintiandi-shanghai",
+    "cn": "奉贤南桥新天地·上海",
+    "en": "Fengxian Nanqiao Xintiandi Shanghai",
+    "image": "/images/project-covers/fengxian-nanqiao-xintiandi-shanghai.webp",
+    "width": 1200,
+    "height": 900,
+    "sourceFile": "docs/source/summary-images/奉贤南桥新天地·上海.jpg",
+    "sourceUrl": "https://workbuddy-space-static.codebuddy.work/image/68MIDuHo3gVivZ6NQIZPSs.jpg"
+  },
+  {
+    "slug": "sanlin-xintiandi-shanghai",
+    "cn": "三林新天地·上海",
+    "en": "Sanlin Xintiandi Shanghai",
+    "image": "/images/project-covers/sanlin-xintiandi-shanghai.webp",
+    "width": 1200,
+    "height": 900,
+    "sourceFile": "docs/source/summary-images/三林新天地·上海.jpg",
+    "sourceUrl": "https://workbuddy-space-static.codebuddy.work/image/Xs1WfmoByn63pzFXsIvkzd.jpg"
+  },
+  {
+    "slug": "luxe-lakes-water-town-a7-and-a8-chengdu",
+    "cn": "麓湖水镇A7&A8·成都",
+    "en": "Luxe Lakes Water Town A7&A8 Chengdu",
+    "image": "/images/project-covers/luxe-lakes-water-town-a7-and-a8-chengdu.webp",
+    "width": 1200,
+    "height": 900,
+    "sourceFile": "docs/source/summary-images/麓湖水镇A7&A8·成都.jpg",
+    "sourceUrl": "https://workbuddy-space-static.codebuddy.work/image/rkPhndz54Qewl5YjPq5Fqb.jpg"
+  },
+  {
+    "slug": "nanhai-yiku-shenzhen",
+    "cn": "南海意库·深圳",
+    "en": "Nanhai Yiku Shenzhen",
+    "image": "/images/project-covers/nanhai-yiku-shenzhen.webp",
+    "width": 686,
+    "height": 451,
+    "sourceFile": "docs/source/summary-images/南海意库·深圳.png",
+    "sourceUrl": "https://workbuddy-space-static.codebuddy.work/image/bnB6LiSuHXMBGiADzCpdW0.png"
+  },
+  {
+    "slug": "minghua-wheel-shenzhen",
+    "cn": "明华轮·深圳",
+    "en": "Minghua Wheel Shenzhen",
+    "image": "/images/project-covers/minghua-wheel-shenzhen.webp",
+    "width": 1200,
+    "height": 767,
+    "sourceFile": "docs/source/summary-images/明华轮·深圳.png",
+    "sourceUrl": "https://workbuddy-space-static.codebuddy.work/image/W5u2vGd4mTjHurMu8ziRZH.png"
+  },
+  {
+    "slug": "joy-city-commercial-planning",
+    "cn": "大悦城商业策划",
+    "en": "Joy City Commercial Planning",
+    "image": "/images/project-covers/joy-city-commercial-planning.webp",
+    "width": 1200,
+    "height": 900,
+    "sourceFile": "docs/source/summary-images/大悦城商业策划.jpg",
+    "sourceUrl": "https://workbuddy-space-static.codebuddy.work/image/DvWNjYGR8s7QbfehlpInK5.jpg"
+  },
+  {
+    "slug": "meituan-drone-delivery",
+    "cn": "美团无人机配送",
+    "en": "Meituan Drone Delivery",
+    "image": "/images/project-covers/meituan-drone-delivery.webp",
+    "width": 1200,
+    "height": 900,
+    "sourceFile": "docs/source/summary-images/美团无人机配送.jpg",
+    "sourceUrl": "https://workbuddy-space-static.codebuddy.work/image/90vZw3SJLClYtkT0OLOXHj.jpg"
+  },
+  {
+    "slug": "zhangjiang-water-ring-shanghai",
+    "cn": "张江水环·上海",
+    "en": "Zhangjiang Water Ring Shanghai",
+    "image": "/images/project-covers/zhangjiang-water-ring-shanghai.webp",
+    "width": 1200,
+    "height": 800,
+    "sourceFile": "docs/source/summary-images/张江水环·上海.jpg",
+    "sourceUrl": "https://workbuddy-space-static.codebuddy.work/image/XMKXc49r5fkmlykTORGC1O.jpg"
+  },
+  {
+    "slug": "west-hongqiao-shanghai",
+    "cn": "西虹桥·上海",
+    "en": "West Hongqiao Shanghai",
+    "image": "/images/project-covers/west-hongqiao-shanghai.webp",
+    "width": 819,
+    "height": 1024,
+    "sourceFile": "docs/source/summary-images/西虹桥·上海.jpg",
+    "sourceUrl": "https://workbuddy-space-static.codebuddy.work/image/9sOnGtmJ5NZYfUHpwN5pXa.jpg"
+  },
+  {
+    "slug": "central-china-science-eco-city-wuhan",
+    "cn": "华中科学生态城·武汉",
+    "en": "Central China Science Eco-City Wuhan",
+    "image": "/images/project-covers/central-china-science-eco-city-wuhan.webp",
+    "width": 1080,
+    "height": 675,
+    "sourceFile": "docs/source/summary-images/华中科学生态城·武汉.jpg",
+    "sourceUrl": "https://workbuddy-space-static.codebuddy.work/page/JEkpvjZ7nsYoudZaQa2Lkx/UGox9cpFwf5N/project-images/%E5%8D%8E%E4%B8%AD%E7%A7%91%E5%AD%A6%E7%94%9F%E6%80%81%E5%9F%8E%C2%B7%E6%AD%A6%E6%B1%89/wh-01-cover.jpg"
+  },
+  {
+    "slug": "lu1885-luli-shanghai",
+    "cn": "LU1885陆里",
+    "en": "LU1885 Luli Shanghai",
+    "image": "/images/project-covers/lu1885-luli-shanghai.webp",
+    "width": 1200,
+    "height": 900,
+    "sourceFile": "docs/source/summary-images/LU1885陆里.jpg",
+    "sourceUrl": "https://workbuddy-space-static.codebuddy.work/image/WzIdwGBoiHCuCLYmTlTCpo.jpg"
+  },
+  {
+    "slug": "poly-time-lane-hangzhou",
+    "cn": "保利时光里·杭州",
+    "en": "Poly Time Lane Hangzhou",
+    "image": "/images/project-covers/poly-time-lane-hangzhou.webp",
+    "width": 800,
+    "height": 600,
+    "sourceFile": "docs/source/summary-images/保利时光里·杭州.jpg",
+    "sourceUrl": "https://workbuddy-space-static.codebuddy.work/image/05CfT2dEuHOgllDS12rGYT.jpg"
+  },
+  {
+    "slug": "poly-time-lane-chengdu",
+    "cn": "保利时光里·成都",
+    "en": "Poly Time Lane Chengdu",
+    "image": "/images/project-covers/poly-time-lane-chengdu.webp",
+    "width": 1200,
+    "height": 761,
+    "sourceFile": "docs/source/summary-images/保利时光里·成都.jpg",
+    "sourceUrl": "https://workbuddy-space-static.codebuddy.work/image/Rtv87lryBp3Ch6yjTbPBP1.jpg"
+  },
+  {
+    "slug": "poly-time-lane-beijing",
+    "cn": "保利时光里·北京",
+    "en": "Poly Time Lane Beijing",
+    "image": "/images/project-covers/poly-time-lane-beijing.webp",
+    "width": 1200,
+    "height": 800,
+    "sourceFile": "docs/source/summary-images/保利时光里·北京.jpg",
+    "sourceUrl": "https://workbuddy-space-static.codebuddy.work/image/o3oKQAty3OJdxgX0q07u10.jpg"
+  },
+  {
+    "slug": "huashan-river-shangan-park-wuhan",
+    "cn": "花山河上岸公园·武汉",
+    "en": "Huashan River Shang'an Park Wuhan",
+    "image": "/images/project-covers/huashan-river-shangan-park-wuhan.webp",
+    "width": 800,
+    "height": 600,
+    "sourceFile": "docs/source/summary-images/花山河上岸公园·武汉.jpg",
+    "sourceUrl": "https://workbuddy-space-static.codebuddy.work/image/W7V5xRVlMMj6pFO7CreCCf.jpg"
+  },
+  {
+    "slug": "wuhan-xintiandi-and-one-square-wuhan",
+    "cn": "武汉新天地及壹方·武汉",
+    "en": "Wuhan Xintiandi & One Square Wuhan",
+    "image": "/images/project-covers/wuhan-xintiandi-and-one-square-wuhan.webp",
+    "width": 1200,
+    "height": 932,
+    "sourceFile": "docs/source/summary-images/武汉新天地及壹方·武汉.jpg",
+    "sourceUrl": "https://workbuddy-space-static.codebuddy.work/image/V89BmaGUptWOGnsFllm9x8.jpg"
+  },
+  {
+    "slug": "songzhuang-shoukai-long-street",
+    "cn": "宋庄首开LONG街",
+    "en": "Songzhuang Shoukai LONG Street",
+    "image": "/images/project-covers/songzhuang-shoukai-long-street.webp",
+    "width": 1200,
+    "height": 675,
+    "sourceFile": "docs/source/summary-images/宋庄首开LONG街.jpg",
+    "sourceUrl": "https://workbuddy-space-static.codebuddy.work/image/XMeRtTzohfC0kL3c4Q3c4N.jpg"
+  },
+  {
+    "slug": "c-park-shanghai",
+    "cn": "C PARK·上海",
+    "en": "C PARK Shanghai",
+    "image": "/images/project-covers/c-park-shanghai.webp",
+    "width": 1080,
+    "height": 719,
+    "sourceFile": "docs/source/summary-images/C PARK·上海.jpg",
+    "sourceUrl": "https://workbuddy-space-static.codebuddy.work/image/d3IXeleiSc9BdkXmLlGNlh.jpg"
+  },
+  {
+    "slug": "iag-art-museum-shanghai",
+    "cn": "iag美术馆·上海",
+    "en": "iag Art Museum Shanghai",
+    "image": "/images/project-covers/iag-art-museum-shanghai.webp",
+    "width": 1200,
+    "height": 1800,
+    "sourceFile": "docs/source/summary-images/iag美术馆·上海.jpg",
+    "sourceUrl": "https://workbuddy-space-static.codebuddy.work/image/obCsgQqQXHyrXbwRkJHYoP.jpg"
+  },
+  {
+    "slug": "hengshan-market-shanghai",
+    "cn": "上海衡山集",
+    "en": "Hengshan Market Shanghai",
+    "image": "/images/project-covers/hengshan-market-shanghai.webp",
+    "width": 1200,
+    "height": 806,
+    "sourceFile": "docs/source/summary-images/上海衡山集.jpg",
+    "sourceUrl": "https://workbuddy-space-static.codebuddy.work/page/Mg5AyChe4rhxLSvkMA7FqK/V942dwksit9z/project-images/shanghai-hengshanji/fig-05.jpg"
+  },
+  {
+    "slug": "looyard-changsha",
+    "cn": "LOOYARD·长沙",
+    "en": "LOOYARD Changsha",
+    "image": "/images/project-covers/looyard-changsha.webp",
+    "width": 1024,
+    "height": 513,
+    "sourceFile": "docs/source/summary-images/LOOYARD·长沙.jpg",
+    "sourceUrl": "https://workbuddy-space-static.codebuddy.work/image/mpU86HqU4y1uNP7rdMzWZo.jpg"
+  },
+  {
+    "slug": "guangyu-city-metro-commercial-tianjin",
+    "cn": "光屿城地铁商业·天津",
+    "en": "Guangyu City Metro Commercial Tianjin",
+    "image": "/images/project-covers/guangyu-city-metro-commercial-tianjin.webp",
+    "width": 801,
+    "height": 534,
+    "sourceFile": "docs/source/summary-images/光屿城地铁商业·天津.jpg",
+    "sourceUrl": "https://workbuddy-space-static.codebuddy.work/image/fkkiZgggXB4tADGcNhBwTp.jpg"
+  },
+  {
+    "slug": "beitun-market-props-system-shanghai",
+    "cn": "彼屯市集道具系统·上海",
+    "en": "Beitun Market Props System Shanghai",
+    "image": "/images/project-covers/beitun-market-props-system-shanghai.webp",
+    "width": 1200,
+    "height": 800,
+    "sourceFile": "docs/source/summary-images/彼屯市集道具系统·上海.jpg",
+    "sourceUrl": "https://workbuddy-space-static.codebuddy.work/page/VBBQJ9VR0p3A1OYB7dX4ub/n3uS137BvU11/summary-images/%E5%BD%BC%E5%B1%AF%E5%B8%82%E9%9B%86%E9%81%93%E5%85%B7%E7%B3%BB%E7%BB%9F%C2%B7%E4%B8%8A%E6%B5%B7.jpg"
+  },
+  {
+    "slug": "xiaotian-lab-shanghai",
+    "cn": "小田实验室",
+    "en": "Xiaotian Lab Shanghai",
+    "image": "/images/project-covers/xiaotian-lab-shanghai.webp",
+    "width": 1200,
+    "height": 874,
+    "sourceFile": "docs/source/summary-images/小田实验室.jpg",
+    "sourceUrl": "https://workbuddy-space-static.codebuddy.work/image/ntxBlSX8siSS7JJnen7SEn.jpg"
+  },
+  {
+    "slug": "beitun-between-shanghai",
+    "cn": "彼屯Between·上海",
+    "en": "Beitun Between Shanghai",
+    "image": "/images/project-covers/beitun-between-shanghai.webp",
+    "width": 1200,
+    "height": 800,
+    "sourceFile": "docs/source/summary-images/彼屯Between·上海.jpg",
+    "sourceUrl": "https://workbuddy-space-static.codebuddy.work/page/VBBQJ9VR0p3A1OYB7dX4ub/n3uS137BvU11/summary-images/%E5%BD%BC%E5%B1%AFBetween%C2%B7%E4%B8%8A%E6%B5%B7.jpg"
+  },
+  {
+    "slug": "millennium-city-wuhan",
+    "cn": "千禧城·武汉",
+    "en": "Millennium City Wuhan",
+    "image": "/images/project-covers/millennium-city-wuhan.webp",
+    "width": 1200,
+    "height": 608,
+    "sourceFile": "docs/source/summary-images/千禧城MEGA HOUSE·武汉.jpg",
+    "sourceUrl": "https://workbuddy-space-static.codebuddy.work/image/0EPFniiUecOV5ePXpadp9c.jpg"
+  },
+  {
+    "slug": "millennium-city-xuzhou",
+    "cn": "千禧城·徐州",
+    "en": "Millennium City Xuzhou",
+    "image": "/images/project-covers/millennium-city-xuzhou.webp",
+    "width": 1200,
+    "height": 1200,
+    "sourceFile": "docs/source/summary-images/千禧城MEGA HOUSE·徐州.jpg",
+    "sourceUrl": "https://workbuddy-space-static.codebuddy.work/image/OPJBumTeeDj6M7zqc4eSPS.jpg"
+  },
+  {
+    "slug": "cr-land-community-commercial-research",
+    "cn": "华润社区商业研究",
+    "en": "CR Land Community Commercial Research",
+    "image": "/images/project-covers/cr-land-community-commercial-research.webp",
+    "width": 1200,
+    "height": 900,
+    "sourceFile": "docs/source/summary-images/华润社区商业研究.jpg",
+    "sourceUrl": "https://workbuddy-space-static.codebuddy.work/image/yggFhVKgwkQNugqA2J7cLu.jpg"
+  },
+  {
+    "slug": "vanke-wansheng-retail-trend-research",
+    "cn": "万晟商业趋势研究",
+    "en": "Vanke Wansheng Retail Trend Research",
+    "image": "/images/project-covers/vanke-wansheng-retail-trend-research.webp",
+    "width": 1200,
+    "height": 771,
+    "sourceFile": "docs/source/summary-images/万晟商业研究-封面.png",
+    "sourceUrl": "https://workbuddy-space-static.codebuddy.work/image/cO0NACXUNjCubJwnFGffXG.png"
+  },
+  {
+    "slug": "ruian-residential-product-trend-research",
+    "cn": "瑞安居住产品趋势研究·上海",
+    "en": "Ruian Residential Product Trend Research",
+    "image": "/images/project-covers/ruian-residential-product-trend-research.webp",
+    "width": 900,
+    "height": 675,
+    "sourceFile": "docs/source/summary-images/瑞安居住产品趋势研究·上海.jpg",
+    "sourceUrl": "https://workbuddy-space-static.codebuddy.work/image/teuKIYtH7JFRN3FFm0rFbr.jpg"
+  },
+  {
+    "slug": "ruian-xujing-project-shanghai",
+    "cn": "瑞安徐泾项目·上海",
+    "en": "Ruian Xujing Project Shanghai",
+    "image": "/images/project-covers/ruian-xujing-project-shanghai.webp",
+    "width": 1200,
+    "height": 900,
+    "sourceFile": "docs/source/summary-images/瑞安徐泾项目·上海.jpg",
+    "sourceUrl": "https://workbuddy-space-static.codebuddy.work/image/3zI41lmbXGbIofFWOZgd08.jpg"
+  },
+  {
+    "slug": "yangpu-riverside-project-shanghai",
+    "cn": "杨浦滨江项目·上海",
+    "en": "Yangpu Riverside Project Shanghai",
+    "image": "/images/project-covers/yangpu-riverside-project-shanghai.webp",
+    "width": 1200,
+    "height": 900,
+    "sourceFile": "docs/source/summary-images/杨浦滨江项目·上海.jpg",
+    "sourceUrl": "https://workbuddy-space-static.codebuddy.work/image/vZaPn4Wx2RPTEFrsW7UndM.jpg"
+  },
+  {
+    "slug": "qingpu-new-city-project-shanghai",
+    "cn": "青浦新城项目·上海",
+    "en": "Qingpu New City Project Shanghai",
+    "image": "/images/project-covers/qingpu-new-city-project-shanghai.webp",
+    "width": 1200,
+    "height": 900,
+    "sourceFile": "docs/source/summary-images/青浦新城项目·上海.jpg",
+    "sourceUrl": "https://workbuddy-space-static.codebuddy.work/image/yAr74bT4MwQkY8Uo4StCSd.jpg"
+  },
+  {
+    "slug": "wuhan-youth-palace-renewal",
+    "cn": "武汉青少年宫",
+    "en": "Wuhan Youth Palace Renewal",
+    "image": "/images/project-covers/wuhan-youth-palace-renewal.webp",
+    "width": 1200,
+    "height": 633,
+    "sourceFile": "docs/source/summary-images/武汉青少年宫.jpg",
+    "sourceUrl": "https://workbuddy-space-static.codebuddy.work/image/3iDjeZEgVJww0UQuaFiH4V.jpg"
+  },
+  {
+    "slug": "ali-yintai-urban-renewal",
+    "cn": "阿里银泰城市更新",
+    "en": "Ali Yintai Urban Renewal",
+    "image": "/images/project-covers/ali-yintai-urban-renewal.webp",
+    "width": 1200,
+    "height": 900,
+    "sourceFile": "docs/source/summary-images/阿里银泰城市更新.jpg",
+    "sourceUrl": "https://workbuddy-space-static.codebuddy.work/image/iouXhHC95mKD7GY6pE8pVc.jpg"
+  },
+  {
+    "slug": "xujiahui-business-district-shanghai",
+    "cn": "徐家汇商圈",
+    "en": "Xujiahui Business District Shanghai",
+    "image": "/images/project-covers/xujiahui-business-district-shanghai.webp",
+    "width": 1200,
+    "height": 675,
+    "sourceFile": "docs/source/summary-images/徐家汇商圈.png",
+    "sourceUrl": "https://workbuddy-space-static.codebuddy.work/image/ZCZqDvuC8JfhfUNWz4l20t.png"
+  },
+  {
+    "slug": "shisanwan-lane-hangzhou",
+    "cn": "十三湾巷",
+    "en": "Shisanwan Lane Hangzhou",
+    "image": "/images/project-covers/shisanwan-lane-hangzhou.webp",
+    "width": 1200,
+    "height": 600,
+    "sourceFile": "docs/source/summary-images/十三湾巷.png",
+    "sourceUrl": "https://workbuddy-space-static.codebuddy.work/image/B7tJJRWu2nwopJHBhrj5hA.png"
+  },
+  {
+    "slug": "meilongzhen-plaza-shanghai",
+    "cn": "梅陇镇广场",
+    "en": "Meilongzhen Plaza Shanghai",
+    "image": "/images/project-covers/meilongzhen-plaza-shanghai.webp",
+    "width": 1200,
+    "height": 675,
+    "sourceFile": "docs/source/summary-images/梅陇镇广场.png",
+    "sourceUrl": "https://workbuddy-space-static.codebuddy.work/image/dwDN5W6GduLTLtIYP7jYFU.png"
+  },
+  {
+    "slug": "wangfujing-no-277-urban-renewal-concept-plan-beijing",
+    "cn": "北京王府井277号城市更新概念规划",
+    "en": "Wangfujing No.277 Urban Renewal Concept Plan Beijing",
+    "image": "/images/project-covers/wangfujing-no-277-urban-renewal-concept-plan-beijing.webp",
+    "width": 1200,
+    "height": 765,
+    "sourceFile": "docs/source/summary-images/北京王府井277号城市更新概念规划.png",
+    "sourceUrl": "https://workbuddy-space-static.codebuddy.work/image/wAxNiHrf9TKm4CntNb8lBf.png"
+  },
+  {
+    "slug": "shenzhen-yidan-center",
+    "cn": "深圳一丹",
+    "en": "Shenzhen Yidan Center",
+    "image": "/images/project-covers/shenzhen-yidan-center.webp",
+    "width": 1200,
+    "height": 676,
+    "sourceFile": "docs/source/summary-images/深圳一丹.jpg",
+    "sourceUrl": "https://workbuddy-space-static.codebuddy.work/image/r5i7GZhZSQh0fdQ3Ht02Nl.jpg"
+  },
+  {
+    "slug": "sanlin-riverside-shanghai",
+    "cn": "三林滨江·上海",
+    "en": "Sanlin Riverside Shanghai",
+    "image": "/images/project-covers/sanlin-riverside-shanghai.webp",
+    "width": 1080,
+    "height": 608,
+    "sourceFile": "docs/source/summary-images/三林滨江·上海.png",
+    "sourceUrl": "https://workbuddy-space-static.codebuddy.work/image/FVkP7kP1Sqiq7vCBWVNiSH.png"
+  },
+  {
+    "slug": "taihua-mall-suzhou",
+    "cn": "泰华商城·苏州",
+    "en": "Taihua Mall Suzhou",
+    "image": "/images/project-covers/taihua-mall-suzhou.webp",
+    "width": 1200,
+    "height": 900,
+    "sourceFile": "docs/source/summary-images/泰华商城·苏州.jpg",
+    "sourceUrl": "https://workbuddy-space-static.codebuddy.work/image/YKsazyNGz1r7yG1jNTfU5U.jpg"
+  },
+  {
+    "slug": "hechang-neighborhood-center-wuxi",
+    "cn": "和畅睦邻中心·无锡",
+    "en": "Hechang Neighborhood Center Wuxi",
+    "image": "/images/project-covers/hechang-neighborhood-center-wuxi.webp",
+    "width": 800,
+    "height": 558,
+    "sourceFile": "docs/source/summary-images/和畅睦邻中心·无锡.jpg",
+    "sourceUrl": "https://workbuddy-space-static.codebuddy.work/image/9oiJNDaQWTPlt80GLftUME.jpg"
+  },
+  {
+    "slug": "shanghai-museum-east-shop",
+    "cn": "上海博物东馆纪念品商店·上海",
+    "en": "Shanghai Museum East Shop",
+    "image": "/images/project-covers/shanghai-museum-east-shop.webp",
+    "width": 800,
+    "height": 533,
+    "sourceFile": "docs/source/summary-images/上海博物东馆纪念品商店·上海.jpg",
+    "sourceUrl": "https://workbuddy-space-static.codebuddy.work/image/TiQ7Sea339UlJLnYedvGkm.jpg"
+  },
+  {
+    "slug": "xintiandi-fashion-shanghai",
+    "cn": "新天地时尚·上海",
+    "en": "Xintiandi Fashion Shanghai",
+    "image": "/images/project-covers/xintiandi-fashion-shanghai.webp",
+    "width": 1115,
+    "height": 1400,
+    "sourceFile": "docs/source/summary-images/新天地时尚·上海.jpg",
+    "sourceUrl": "https://workbuddy-space-static.codebuddy.work/image/957nYrXO63aFxSAVPaRlsJ.jpg"
+  },
+  {
+    "slug": "huamu-time-lane-scene-enhancement-shanghai",
+    "cn": "花木时光里场景提升",
+    "en": "Huamu Time Lane Scene Enhancement Shanghai",
+    "image": "/images/project-covers/huamu-time-lane-scene-enhancement-shanghai.webp",
+    "width": 1200,
+    "height": 648,
+    "sourceFile": "docs/source/summary-images/花木时光里场景提升.png",
+    "sourceUrl": "https://workbuddy-space-static.codebuddy.work/image/5XX34qs0Qla5FOBltKbcxj.png"
+  },
+  {
+    "slug": "shoukai-long-street-beijing",
+    "cn": "首开LONG街·北京",
+    "en": "Shoukai LONG Street Beijing",
+    "image": "/images/project-covers/shoukai-long-street-beijing.webp",
+    "width": 1200,
+    "height": 800,
+    "sourceFile": "docs/source/summary-images/首开LONG街·北京.jpg",
+    "sourceUrl": "https://workbuddy-space-static.codebuddy.work/image/413xM9nynMVBlbBJuuei2f.jpg"
+  },
+  {
+    "slug": "beyond-pingwu-road-shanghai",
+    "cn": "越界平武路·上海",
+    "en": "Beyond Pingwu Road Shanghai",
+    "image": "/images/project-covers/beyond-pingwu-road-shanghai.webp",
+    "width": 818,
+    "height": 1400,
+    "sourceFile": "docs/source/summary-images/越界平武路·上海.jpg",
+    "sourceUrl": "https://workbuddy-space-static.codebuddy.work/image/HquYTXYNK50ZHhpxzxhVmv.jpg"
+  },
+  {
+    "slug": "beyond-xiangde-li-shanghai",
+    "cn": "越界祥德里·上海",
+    "en": "Beyond Xiangde Li Shanghai",
+    "image": "/images/project-covers/beyond-xiangde-li-shanghai.webp",
+    "width": 1200,
+    "height": 825,
+    "sourceFile": "docs/source/summary-images/越界祥德里·上海.jpg",
+    "sourceUrl": "https://workbuddy-space-static.codebuddy.work/image/qONHDvWNfinZx1RKgGVSpA.jpg"
+  },
+  {
+    "slug": "beyond-jinhe-original-cube-shanghai",
+    "cn": "越界锦和原立方·上海",
+    "en": "Beyond Jinhe Original Cube Shanghai",
+    "image": "/images/project-covers/beyond-jinhe-original-cube-shanghai.webp",
+    "width": 1200,
+    "height": 900,
+    "sourceFile": "docs/source/summary-images/越界锦和原立方·上海.jpg",
+    "sourceUrl": "https://workbuddy-space-static.codebuddy.work/image/jRZzyrCHaAkY0A1fW8CcUP.jpg"
+  },
+  {
+    "slug": "yunchuang-mix-youth-kingdom-quzhou",
+    "cn": "云创mix青年国度·衢州",
+    "en": "Yunchuang Mix Youth Kingdom Quzhou",
+    "image": "/images/project-covers/yunchuang-mix-youth-kingdom-quzhou.webp",
+    "width": 1200,
+    "height": 1335,
+    "sourceFile": "docs/source/summary-images/云创mix青年国度·衢州.jpg",
+    "sourceUrl": "https://workbuddy-space-static.codebuddy.work/image/SAQCJWTTSTTPp1ZxU2MJNg.jpg"
+  },
+  {
+    "slug": "dongan-road-district-renewal-positioning-shanghai",
+    "cn": "上海东安路片区整体更新策划定位",
+    "en": "Dong'an Road District Renewal Positioning Shanghai",
+    "image": "/images/project-covers/dongan-road-district-renewal-positioning-shanghai.webp",
+    "width": 1200,
+    "height": 675,
+    "sourceFile": "docs/source/summary-images/上海东安路片区整体更新策划定位.jpg",
+    "sourceUrl": "https://workbuddy-space-static.codebuddy.work/image/kU3fpVwRnazuisVaXxndDw.jpg"
+  },
+  {
+    "slug": "wuna-hotel-ganzhou",
+    "cn": "雾纳酒店·赣州",
+    "en": "Wuna Hotel Ganzhou",
+    "image": "/images/project-covers/wuna-hotel-ganzhou.webp",
+    "width": 1200,
+    "height": 675,
+    "sourceFile": "docs/source/summary-images/雾纳酒店·赣州.jpg",
+    "sourceUrl": "https://workbuddy-space-static.codebuddy.work/image/hDPNTMNO4LDP1zXWB7cxpR.jpg"
+  },
+  {
+    "slug": "new-century-department-store-changzhou",
+    "cn": "新世纪百货·常州",
+    "en": "New Century Department Store Changzhou",
+    "image": "/images/project-covers/new-century-department-store-changzhou.webp",
+    "width": 1200,
+    "height": 1027,
+    "sourceFile": "docs/source/summary-images/新世纪百货·常州.jpg",
+    "sourceUrl": "https://workbuddy-space-static.codebuddy.work/image/52qE8nYo7FxWMAr0QOylQq.jpg"
+  },
+  {
+    "slug": "pinghu-intime-department-store",
+    "cn": "平湖银泰百货·嘉兴",
+    "en": "Pinghu Intime Department Store",
+    "image": "/images/project-covers/pinghu-intime-department-store.webp",
+    "width": 1200,
+    "height": 1264,
+    "sourceFile": "docs/source/summary-images/平湖银泰百货·嘉兴.jpg",
+    "sourceUrl": "https://workbuddy-space-static.codebuddy.work/image/ZYfuWBhwVawDkqXb4hEtd7.jpg"
+  },
+  {
+    "slug": "yangcheng-fanhua-li-suzhou",
+    "cn": "阳澄繁花里·苏州",
+    "en": "Yangcheng Fanhua Li Suzhou",
+    "image": "/images/project-covers/yangcheng-fanhua-li-suzhou.webp",
+    "width": 1200,
+    "height": 899,
+    "sourceFile": "docs/source/summary-images/阳澄繁花里·苏州.jpg",
+    "sourceUrl": "https://workbuddy-space-static.codebuddy.work/image/62dln6Y38tnX0gn4BZLqe6.jpg"
+  },
+  {
+    "slug": "tianyuan-hui-nantong",
+    "cn": "天元汇·南通",
+    "en": "Tianyuan Hui Nantong",
+    "image": "/images/project-covers/tianyuan-hui-nantong.webp",
+    "width": 1200,
+    "height": 800,
+    "sourceFile": "docs/source/summary-images/天元汇·南通.jpg",
+    "sourceUrl": "https://workbuddy-space-static.codebuddy.work/image/b6Cq8UKJqSFBuGFE0xsBbh.jpg"
+  },
+  {
+    "slug": "yunli-smart-park-shenzhen",
+    "cn": "云里智能园·深圳",
+    "en": "Yunli Smart Park Shenzhen",
+    "image": "/images/project-covers/yunli-smart-park-shenzhen.webp",
+    "width": 1200,
+    "height": 801,
+    "sourceFile": "docs/source/summary-images/云里智能园·深圳.jpg",
+    "sourceUrl": "https://workbuddy-space-static.codebuddy.work/image/0lJfkawQ8QY8CwXpJT5NIa.jpg"
+  },
+  {
+    "slug": "dehua-winery-quanzhou",
+    "cn": "德化酒庄·泉州",
+    "en": "Dehua Winery Quanzhou",
+    "image": "/images/project-covers/dehua-winery-quanzhou.webp",
+    "width": 800,
+    "height": 410,
+    "sourceFile": "docs/source/summary-images/德化酒庄·泉州.jpg",
+    "sourceUrl": "https://workbuddy-space-static.codebuddy.work/image/hpQNE43e1BHgKumPzWfEGQ.jpg"
+  }
+]

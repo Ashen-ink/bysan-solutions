@@ -47,3 +47,4 @@ next-env.d.ts
 # third-party source downloaded for reference analysis (local only)
 /docs/参考分析/*/源码/
 docs
+AGENTS.md

@@ -1,0 +1,93 @@
+.project-ribbon {
+  --ribbon-width: clamp(148px, 15.5vw, 296px);
+  --ribbon-height: calc(var(--ribbon-width) * 2 / 3);
+  --ribbon-gap: clamp(8px, .8vw, 16px);
+  position: absolute;
+  top: 43%;
+  left: 0;
+  right: 0;
+  height: calc(var(--ribbon-height) + 72px);
+  transform: translateY(-50%);
+  pointer-events: auto;
+}
+
+.project-ribbon-viewport {
+  height: 100%;
+  overflow-x: auto;
+  overflow-y: hidden;
+  scrollbar-width: none;
+  cursor: grab;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.project-ribbon-viewport::-webkit-scrollbar { display: none; }
+.project-ribbon-viewport[data-lenis-prevent-horizontal] { overscroll-behavior: contain auto; }
+.project-ribbon-viewport:focus { outline: none; }
+.project-ribbon[data-dragging="true"] .project-ribbon-viewport { cursor: grabbing; }
+
+.project-ribbon-track {
+  display: flex;
+  width: max-content;
+  padding-block: 36px;
+}
+
+.project-ribbon-group {
+  display: flex;
+  flex: none;
+  gap: var(--ribbon-gap);
+  padding-right: var(--ribbon-gap);
+}
+
+.project-ribbon-card {
+  position: relative;
+  flex: none;
+  width: var(--ribbon-width);
+  height: var(--ribbon-height);
+  margin: 0;
+}
+
+.project-ribbon-image {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  background: #f4f4f4;
+  pointer-events: none;
+}
+
+.project-ribbon-card figcaption {
+  position: absolute;
+  z-index: 2;
+  bottom: calc(100% + 7px);
+  left: 0;
+  right: 0;
+  overflow: hidden;
+  color: #000;
+  font-size: 10px;
+  line-height: 1.4;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  opacity: 0;
+  transform: translateY(4px);
+  transition: opacity .2s ease-out, transform .3s cubic-bezier(.16, 1, .3, 1);
+}
+
+.project-ribbon-card:hover figcaption { opacity: 1; transform: translateY(0); }
+.project-ribbon[data-dragging="true"] figcaption { opacity: 0; }
+
+.js .home-experience:has(.brand-intro:not([data-phase="leaving"])) .project-ribbon { opacity: 0; }
+
+.js .home-experience:not(:has(.brand-intro:not([data-phase="leaving"]))) .project-ribbon {
+  animation: project-ribbon-enter 1.3s cubic-bezier(.16, 1, .3, 1) both;
+}
+
+@keyframes project-ribbon-enter {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .js .home-experience:not(:has(.brand-intro:not([data-phase="leaving"]))) .project-ribbon { animation: none; }
+  .project-ribbon-card figcaption { transition: none; }
+}

@@ -1,5 +1,7 @@
 import projectsData from "@/lib/data/projects.json";
 
+export { capabilities, renewal } from "./v4/content";
+
 export type Project = Extract<(typeof projectsData)[number], { image: string }>;
 
 const bySlug = new Map(projectsData.map((p) => [p.slug, p]));
@@ -88,56 +90,6 @@ export const about = {
     { value: 30, suffix: "+", cn: "城市探索", en: "Cities" },
     { value: 20, suffix: "+", cn: "合作伙伴", en: "Partners" },
     { value: 25137, suffix: "", cn: "公众号读者", en: "Readers" },
-  ],
-};
-
-export const renewal = {
-  client: "招商蛇口",
-  views: { before: "原貌", after: "现状" },
-  statement: [
-    "彼山设计为老业态实现商业复兴。",
-    "我们研究建筑的历史与现状，重新制定运营模式与商业定位，让旧建筑重新成为近悦远来之地。",
-  ],
-  projects: [
-    {
-      name: "南海意库",
-      before: "/images/projects/nanhai-yiku-sanyo-factory-1980s.jpg",
-      after: "/images/projects/nanhai-yiku-green-facade.jpg",
-    },
-    {
-      name: "明华轮",
-      before: "/images/projects/minghua-ship-1980s.jpg",
-      after: "/images/projects/minghua-ship-haishang-shijie.jpg",
-    },
-  ],
-};
-
-export const capabilities = {
-  client: "瑞安集团",
-  period: "2022—2026",
-  controls: { previous: "上一张", next: "下一张" },
-  disciplines: [
-    {
-      name: "片区规划",
-      english: "District Planning",
-      summary: "面向城市片区与大型综合开发，探索区域发展定位、空间结构与整体发展策略。",
-    },
-    {
-      name: "项目策略",
-      english: "Project Strategy",
-      summary: "面向具体开发项目，构建项目定位、功能组合、业态规划与空间场景策略。",
-    },
-  ],
-  statement: [
-    "彼山设计为大型开发集团提供长期服务。",
-    "我们从前期研究开始参与，并在定位、规划和运营的各个阶段持续与开发方合作。",
-  ],
-  projects: [
-    { name: "奉贤南桥新天地", period: "2022—2025", area: "49.7 万㎡", image: "/images/projects/fengxian-nanqiao-xintiandi-shanghai.jpg", width: 1600, height: 1200 },
-    { name: "瑞安徐泾", period: "2022", area: null, image: "/images/projects/xujing-panlong-aerial-shanghai.jpg", width: 2000, height: 1331 },
-    { name: "杨浦滨江", period: "2023", area: "89.3 万㎡", image: "/images/projects/yangpu-riverside-night-shanghai.jpg", width: 1920, height: 1077 },
-    { name: "青浦新城", period: "2023", area: "42.8 万㎡", image: "/images/projects/qingpu-new-city-project-shanghai.jpg", width: 1500, height: 1125 },
-    { name: "三林新天地", period: "2025—2026", area: "72.4 万㎡", image: "/images/projects/sanlin-xintiandi-shanghai.jpg", width: 1600, height: 1200 },
   ],
 };
 

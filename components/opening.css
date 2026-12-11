@@ -1,0 +1,102 @@
+.home-experience {
+  --home-glass-radius: 4px;
+  --home-edge: clamp(24px, 2.5vw, 48px);
+  --home-columns: repeat(12, minmax(0, 1fr));
+  --home-grid-gap: clamp(12px, 1.25vw, 24px);
+  min-height: 100svh;
+  background: #000;
+  color: #fff;
+}
+
+body:has(.home-experience) { background: #000; }
+
+.js .home-experience .brand-header {
+  position: fixed;
+}
+
+.home-experience :focus-visible { outline: none; }
+
+.home-experience .brand-home > img { filter: invert(1); }
+
+.home-experience .brand-home-cover {
+  display: block;
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  clip-path: inset(0 0 clamp(0px, calc(100% + var(--brand-edge) - var(--opening-cover-bottom, 100svh)), 100%) 0);
+}
+
+.opening {
+  position: relative;
+  height: 100svh;
+  overflow: hidden;
+  isolation: isolate;
+  background: #000;
+}
+
+.opening-cover {
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  clip-path: inset(0 0 var(--opening-cut, 0%) 0);
+  background: #fff;
+  pointer-events: none;
+  will-change: clip-path;
+}
+
+.opening-slogan {
+  position: absolute;
+  z-index: 2;
+  left: var(--home-edge);
+  right: var(--home-edge);
+  bottom: clamp(32px, 5vw, 96px);
+  margin: 0;
+  color: #fff;
+  mix-blend-mode: difference;
+  font-size: clamp(32px, 5vw, 94px);
+  font-weight: 500;
+  line-height: 1.15;
+  letter-spacing: -.035em;
+}
+
+.opening-line {
+  display: block;
+  width: fit-content;
+  overflow: hidden;
+}
+
+.opening-line > span { display: block; }
+
+.js .home-experience:has(.brand-intro:not([data-phase="leaving"])) .opening-line > span { transform: translateY(105%); }
+
+.js .home-experience:not(:has(.brand-intro:not([data-phase="leaving"]))) .opening-line > span {
+  animation: opening-line-in 1s cubic-bezier(.16, 1, .3, 1) both;
+}
+
+.js .home-experience:not(:has(.brand-intro:not([data-phase="leaving"]))) .opening-line:nth-child(2) > span { animation-delay: .12s; }
+
+@keyframes opening-line-in {
+  from { transform: translateY(105%); }
+  to { transform: translateY(0); }
+}
+
+@media (max-width: 600px) {
+  .opening-slogan {
+    bottom: 40px;
+    font-size: clamp(22px, 6.6vw, 40px);
+    line-height: 1.3;
+    letter-spacing: -.035em;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .opening-cover { will-change: auto; }
+
+  .js .home-experience:not(:has(.brand-intro:not([data-phase="leaving"]))) .opening-line > span { animation: none; }
+}
+
+.opening[data-language="en"] .opening-slogan {
+  font-size: clamp(28px, 3.5vw, 64px);
+  line-height: 1.2;
+  letter-spacing: -.03em;
+}
