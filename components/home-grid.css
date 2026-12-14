@@ -35,17 +35,9 @@
 }
 
 .home-grid-cell img {
-  position: absolute;
-  inset: 0;
-  margin: auto;
-  width: 72%;
-  height: 48%;
+  padding: 15% 22.5%;
   object-fit: contain;
   filter: grayscale(1) invert(1) contrast(.2) brightness(1.24);
-}
-
-.home-next-placeholder {
-  height: 100svh;
 }
 
 .home-grid-trail {

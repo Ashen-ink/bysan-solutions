@@ -68,8 +68,9 @@ export default function BrandEntry() {
     const enter = async () => {
       const layers = Array.from(logo.querySelectorAll<HTMLElement>(".brand-intro-layer"));
 
-      if (motion.matches) {
-        await ready;
+      const section = document.querySelector(".home-experience main :target");
+      if (motion.matches || section) {
+        await (section ? document.fonts.ready : ready);
         if (cancelled) return;
         await animate(panel, [{ opacity: 1 }, { opacity: 0 }], { duration: 180, easing: "ease-out" });
         finish();
@@ -136,10 +137,7 @@ export default function BrandEntry() {
     <>
       <header className="brand-header" data-entering={present}>
         <Link ref={destination} href="/" className="brand-home" aria-label={brand.name}>
-          <Image src={brand.image} width={brand.width} height={brand.height} alt="" loading="eager" unoptimized />
-          <span className="brand-home-cover" aria-hidden="true">
-            <Image src={brand.image} width={brand.width} height={brand.height} alt="" loading="eager" unoptimized />
-          </span>
+          <span className="brand-ink" style={{ maskImage: `url(${brand.image})` }} />
         </Link>
       </header>
       {present && (

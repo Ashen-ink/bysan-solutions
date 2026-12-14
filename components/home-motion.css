@@ -1,0 +1,70 @@
+[data-reveal="lines"] > span { display: block; }
+[data-reveal="photo"] { overflow: hidden; }
+
+@keyframes home-typeset {
+  from { opacity: 0; clip-path: inset(0 0 95% 0); transform: translateY(.8em); }
+  to { opacity: 1; clip-path: inset(0); transform: none; }
+}
+
+@keyframes home-lift {
+  from { opacity: 0; transform: translateY(1.3em); }
+  to { opacity: 1; transform: none; }
+}
+
+@keyframes home-image-in {
+  from { opacity: .15; transform: scale(1.07); }
+  to { opacity: 1; transform: none; }
+}
+
+@keyframes clear-wordmark {
+  from { mask-position: 0 100%; }
+  to { mask-position: 0 0; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  [data-reveal].is-upcoming { opacity: 0; }
+
+  [data-reveal="lines"].has-entered > span,
+  [data-reveal="line"].has-entered {
+    --enter-copy: home-typeset .95s var(--ease-expo) backwards;
+    animation: var(--enter-copy);
+  }
+
+  [data-reveal="lines"].has-entered > span:nth-child(2) { animation-delay: 80ms; }
+  [data-reveal="lines"].has-entered > span:nth-child(3) { animation-delay: 160ms; }
+
+  [data-reveal="copy"].has-entered {
+    --enter-copy: home-lift .85s var(--ease-expo) var(--delay, .12s) backwards;
+    animation: var(--enter-copy);
+  }
+
+  [data-reveal="photo"].has-entered > img {
+    animation: home-image-in 1.3s var(--ease-expo) var(--delay, 0s) backwards;
+  }
+
+  .practice-detail, .practice-museum figure:nth-of-type(2) { --delay: 80ms; }
+  .practice-museum figure:nth-of-type(3) { --delay: 160ms; }
+
+  [data-reveal="logo"].has-entered {
+    animation: home-lift .8s var(--ease-expo) var(--delay, 0s) backwards;
+  }
+
+  .home-grid-cell:nth-child(5n + 2) { --delay: 45ms; }
+  .home-grid-cell:nth-child(5n + 3) { --delay: 90ms; }
+  .home-grid-cell:nth-child(5n + 4) { --delay: 135ms; }
+  .home-grid-cell:nth-child(5n) { --delay: 180ms; }
+}
+
+@supports (animation-timeline: view()) {
+  .js .home-experience :is(#method-title, .method-page:first-child h3,
+    .home-grid-cell:nth-child(5n + 1) img, .paper-heading, .practice-museum h3,
+    .practice-museum figure:first-of-type figcaption, .project-archive, .journal-archive,
+    .home-research[data-page="2"] .journal-title, .team-introduction) {
+    mask-image: linear-gradient(transparent calc(50% - 11px), black calc(50% + 11px));
+    mask-size: 100% calc(200% + 22px);
+    mask-repeat: no-repeat;
+    animation: var(--enter-copy, none), clear-wordmark linear both;
+    animation-timeline: auto, view(block var(--home-logo-clearance) 0px);
+    animation-range: normal, exit-crossing 0% exit-crossing 100%;
+  }
+}

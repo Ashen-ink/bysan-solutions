@@ -12,7 +12,9 @@ export default function Opening({ language }: { language: HomeLanguage }) {
   useEffect(() => {
     const section = root.current;
     if (!section) return;
-    const experience = section.closest<HTMLElement>(".home-experience");
+    const experience = section.closest<HTMLElement>(".home-experience")!;
+    const paper = experience.querySelector<HTMLElement>(".home-paper");
+    const spreads = Array.from(experience.querySelectorAll<HTMLElement>("[data-white-logo]"));
     const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
     let frame = 0;
 
@@ -22,8 +24,20 @@ export default function Opening({ language }: { language: HomeLanguage }) {
       const progress = Math.min(1, Math.max(0, -top / Math.max(1, height)));
       const reveal = Math.min(1, progress / .85);
       const cut = motion.matches ? 0 : reveal * reveal * (3 - 2 * reveal);
+      const cover = top + height > 0;
+      const bounds = cover ? null : paper?.getBoundingClientRect();
+      let start = cover ? 0 : (bounds?.top ?? height);
+      let end = cover ? top + height * (1 - cut) : (bounds?.bottom ?? height);
+      if (bounds && bounds.top < height && bounds.bottom > 0) {
+        for (const spread of spreads) {
+          const rect = spread.getBoundingClientRect();
+          if (rect.top > 0) end = Math.min(end, rect.top);
+          else start = Math.max(start, rect.bottom);
+        }
+      }
       section.style.setProperty("--opening-cut", `${cut * 100}%`);
-      experience?.style.setProperty("--opening-cover-bottom", `${Math.max(0, top + height * (1 - cut))}px`);
+      experience.style.setProperty("--paper-top", `${Math.min(height, Math.max(0, start))}px`);
+      experience.style.setProperty("--paper-bottom", `${Math.min(height, Math.max(0, end))}px`);
     };
 
     const requestUpdate = () => {
@@ -40,7 +54,8 @@ export default function Opening({ language }: { language: HomeLanguage }) {
       window.removeEventListener("scroll", requestUpdate);
       window.removeEventListener("resize", requestUpdate);
       motion.removeEventListener("change", requestUpdate);
-      experience?.style.removeProperty("--opening-cover-bottom");
+      experience.style.removeProperty("--paper-top");
+      experience.style.removeProperty("--paper-bottom");
     };
   }, []);
 

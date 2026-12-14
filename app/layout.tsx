@@ -18,7 +18,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <script
           dangerouslySetInnerHTML={{
             __html:
-              "document.documentElement.classList.add('js');history.scrollRestoration='manual';if(location.hash)history.replaceState(history.state,'',location.pathname+location.search)",
+              "document.documentElement.classList.add('js');history.scrollRestoration='manual';if(location.hash&&location.pathname!=='/')history.replaceState(history.state,'',location.pathname+location.search)",
           }}
         />
       </head>

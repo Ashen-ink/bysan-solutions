@@ -4,8 +4,8 @@ import "./home-introduction.css";
 
 export default function HomeIntroduction() {
   return (
-    <section className="home-introduction" aria-labelledby="home-introduction-heading">
-      <h2 id="home-introduction-heading">{homeIntroduction.heading}</h2>
+    <section id="about" className="home-introduction" aria-labelledby="home-introduction-heading">
+      <h2 id="home-introduction-heading" data-reveal="copy">{homeIntroduction.heading}</h2>
       <AboutText />
     </section>
   );

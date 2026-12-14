@@ -1,0 +1,141 @@
+.home-projects { padding-top: clamp(124px, 11.5vw, 232px); }
+
+.practice-work {
+  display: grid;
+  grid-column: 1 / -1;
+  grid-template-columns: subgrid;
+  margin-top: var(--paper-gutter);
+}
+
+.practice-garden { grid-template-rows: auto auto 1fr; }
+
+.practice-scene, .practice-detail {
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: 3 / 2;
+}
+
+.practice-garden .practice-scene {
+  grid-column: 1 / 9;
+  grid-row: 1 / 4;
+}
+
+.practice-garden :is(.practice-detail, h3, p) {
+  grid-column: 9 / -1;
+}
+
+.practice-work img { object-fit: cover; }
+
+.practice-work h3 {
+  display: flex;
+  align-items: baseline;
+  gap: .8em;
+  margin-top: .85em;
+  font-size: clamp(22px, 2.1vw, 40px);
+  line-height: 1.25;
+  letter-spacing: -.025em;
+  font-weight: 450;
+}
+
+.practice-work h3 span {
+  color: #666;
+  font-size: var(--paper-label);
+  font-weight: 400;
+}
+
+.practice-work p {
+  color: #555;
+  text-wrap: balance;
+}
+
+.practice-garden p {
+  align-self: end;
+  margin-top: 1.5em;
+}
+
+.practice-work strong {
+  display: block;
+  color: #111;
+  font-weight: 450;
+  margin-bottom: .7em;
+}
+
+.practice-museum { align-items: start; margin-top: calc(var(--paper-gutter) * 1.75); }
+
+.practice-museum .practice-scene {
+  grid-column: 1 / -1;
+  margin-inline: calc(-1 * var(--home-edge));
+  aspect-ratio: 1.82;
+  overflow: clip;
+}
+
+.practice-museum .practice-scene img {
+  position: absolute;
+  top: 50%;
+  width: 100%;
+  height: auto;
+  transform: translateY(-50%);
+}
+
+.practice-museum h3 { grid-column: 1 / 5; margin-top: 1.25em; }
+.practice-museum p {
+  grid-column: 5 / -1;
+  margin-top: 2.05em;
+}
+
+.practice-museum figure {
+  grid-column: span 4;
+  margin-top: var(--paper-gutter);
+}
+
+.practice-museum figure img {
+  width: 100%;
+  aspect-ratio: 3 / 2;
+}
+
+.practice-museum figcaption {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 1.15em;
+  margin-left: -.48em;
+  font-size: var(--paper-label);
+}
+
+.practice-museum time {
+  color: #666;
+  font-variant-numeric: tabular-nums;
+}
+
+.practice-work h3 a { transition: color .32s ease; }
+.practice-work h3 a:is(:hover, :focus-visible) { color: #666; }
+
+.project-archive {
+  grid-column: 1 / -1;
+  justify-self: start;
+  margin-top: var(--paper-gutter);
+}
+
+@keyframes open-atrium {
+  from { clip-path: inset(0 var(--home-edge)); }
+  to { clip-path: inset(0); }
+}
+
+@keyframes atrium-depth {
+  from { transform: translateY(-63%); }
+  to { transform: translateY(-37%); }
+}
+
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .practice-museum .practice-scene {
+      animation: open-atrium linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 80%;
+      view-timeline-name: --atrium;
+    }
+    .practice-museum .practice-scene img {
+      animation: atrium-depth linear both;
+      animation-timeline: --atrium;
+    }
+  }
+}

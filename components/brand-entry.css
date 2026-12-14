@@ -1,5 +1,5 @@
 .brand-header {
-  --brand-edge: clamp(24px, 2.5vw, 48px);
+  --brand-edge: var(--home-edge);
   position: absolute;
   z-index: 10;
   inset: var(--brand-edge) var(--brand-edge) auto;
@@ -12,18 +12,24 @@
 .brand-home {
   position: relative;
   display: block;
-  width: clamp(82px, 7.5vw, 108px);
+  width: var(--home-logo-width);
   aspect-ratio: 476.75 / 258.75;
   pointer-events: auto;
 }
 
-.brand-home-cover { display: none; }
-
-.brand-home img,
+.brand-ink,
 .brand-intro-layer img {
   display: block;
   width: 100%;
   height: 100%;
+}
+
+.brand-ink {
+  --ink-start: calc(var(--paper-top, 0px) - var(--brand-edge));
+  --ink-end: calc(var(--paper-bottom, 100svh) - var(--brand-edge));
+  mask-size: 100% 100%;
+  mask-repeat: no-repeat;
+  background: linear-gradient(white var(--ink-start), black var(--ink-start) var(--ink-end), white var(--ink-end));
 }
 
 .brand-header[data-entering="true"] .brand-home { visibility: hidden; }

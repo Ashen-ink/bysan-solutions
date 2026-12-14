@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState, type ReactNode } from "react";
 import BrandEntry from "@/components/brand-entry";
 import MethodReader from "@/components/method-reader";
 import HomeNavigation, { type ReaderMenuState } from "@/components/home-navigation";
@@ -9,9 +9,11 @@ import HomeGrid from "@/components/home-grid";
 import HomeMethod from "@/components/home-method";
 import Opening from "@/components/opening";
 import type { HomeLanguage } from "@/lib/home";
+import "./home-motion.css";
 
-export default function HomeExperience() {
+export default function HomeExperience({ children }: { children: ReactNode }) {
   const [language, setLanguage] = useState<HomeLanguage>("zh");
+  const main = useRef<HTMLElement>(null);
 
   const cards = useRef<HTMLDivElement>(null);
   const [opened, setOpened] = useState<number | null>(null);
@@ -27,15 +29,31 @@ export default function HomeExperience() {
     return () => { document.documentElement.lang = previous; };
   }, [language]);
 
+  useEffect(() => {
+    const observer = new IntersectionObserver(entries => {
+      for (const entry of entries) {
+        if (!entry.isIntersecting) {
+          if (entry.boundingClientRect.top > 0) entry.target.classList.add("is-upcoming");
+          continue;
+        }
+        observer.unobserve(entry.target);
+        entry.target.classList.remove("is-upcoming");
+        if (entry.boundingClientRect.bottom > 0) entry.target.classList.add("has-entered");
+      }
+    }, { rootMargin: "0px 0px -36px" });
+    main.current?.querySelectorAll("[data-reveal]").forEach(item => observer.observe(item));
+    return () => observer.disconnect();
+  }, []);
+
   return (
-    <div className="home-experience">
+    <div className="home-experience" id="top">
       <BrandEntry />
-      <main>
+      <main ref={main}>
         <Opening language={language} />
         <HomeIntroduction />
         <HomeMethod reading={!!reader && !reader.closing} cards={cards} onOpen={setOpened} />
         <HomeGrid />
-        <div className="home-next-placeholder" aria-hidden="true" />
+        {children}
       </main>
       <dialog open className={opened === null ? "home-menu-layer" : "home-menu-layer method-reader"}
         role={opened === null ? "presentation" : "dialog"}

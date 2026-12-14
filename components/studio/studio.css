@@ -1,0 +1,77 @@
+.studio {
+  --ease: cubic-bezier(.22, 1, .36, 1);
+  font-family: var(--grotesk), "Helvetica Neue", "PingFang SC", "Microsoft YaHei", sans-serif;
+  font-size: clamp(15px, 1.18vw, 20px);
+  font-weight: 400;
+  line-height: 1.45;
+  color: var(--ink);
+  background: var(--paper);
+  overflow: clip;
+}
+
+.studio :is(a, button) { color: inherit; cursor: pointer; }
+.studio a { text-decoration: none; }
+.studio button { font: inherit; }
+.studio :where(h1,h2,h3,p,figure,ul) { margin: 0; }
+.studio :focus { outline: none; }
+:where(.studio) svg { width: 1.15em; height: 1.15em; flex-shrink: 0; }
+.studio-grid {
+  display: grid;
+  grid-template-columns: var(--home-columns);
+  gap: 0 var(--gap);
+  padding-inline: var(--edge);
+}
+.studio-link {
+  position: relative;
+  display: inline-flex;
+  width: fit-content;
+  gap: .25em;
+  align-items: center;
+  line-height: 1.35;
+}
+.studio-link::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 -.2em;
+  height: 1px;
+  background: currentColor;
+  transform-origin: right;
+  transform: scaleX(0);
+  transition: transform .45s var(--ease);
+}
+.studio-link:is(:hover,:focus-visible)::after {
+  transform-origin: left;
+  transform: none;
+}
+.studio-footer {
+  position: relative;
+  background: black;
+  color: #f7f7f3;
+  height: 100svh;
+  isolation: isolate;
+}
+.studio-landscape { display: block; width: 100%; height: 86%; }
+.shoreline {
+  width: 100%;
+  position: absolute;
+  bottom: max(64px, 5vw);
+  align-items: center;
+}
+.shoreline > a:first-child { grid-column: 1 / 4; }
+.shoreline > a:last-child { grid-column: 10 / -1; justify-self: end; }
+.shoreline > a svg { transition: translate .5s var(--ease); }
+.shoreline > a:hover svg { translate: 0 -.28em; }
+.footer-mail {
+  grid-column: 4 / 10;
+  justify-self: center;
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+#studio-email { font-size: clamp(24px, 2.35vw, 42px); font-weight: 425; letter-spacing: -.03em; }
+.copy-address { position: absolute; left: calc(100% + .4vw); padding: 8px; transition: transform .4s var(--ease); }
+.copy-address:hover { transform: rotate(-8deg) scale(1.12); }
+.copy-address span { position: absolute; left: 50%; top: 100%; transform: translateX(-50%); white-space: nowrap; font-size: .82em; }
+@media (prefers-reduced-motion: reduce) {
+  .studio *, .studio *::before, .studio *::after { animation: none !important; transition: none !important; }
+}

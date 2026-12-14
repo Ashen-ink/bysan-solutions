@@ -38,7 +38,6 @@
   inset: 0;
   display: flex;
   flex-direction: column;
-  padding: calc(var(--home-edge) + 36px) var(--home-edge) var(--home-edge);
   background: rgb(23 23 22 / 93%);
   -webkit-backdrop-filter: blur(8px);
   backdrop-filter: blur(8px);
@@ -60,7 +59,7 @@
   align-items: start;
   align-content: start;
   min-height: 100cqh;
-  padding-block: clamp(48px, 8cqh, 100px) clamp(72px, 10vw, 160px);
+  padding: calc(var(--home-edge) + 36px + clamp(48px, 8cqh, 100px)) var(--home-edge) clamp(72px, 10vw, 160px);
 }
 
 .reader-sheet :is(h3, p, blockquote, figure) { margin: 0; }

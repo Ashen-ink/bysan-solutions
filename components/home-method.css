@@ -2,25 +2,36 @@
   padding: clamp(64px, 10vh, 128px) var(--home-edge) clamp(88px, 13vh, 160px);
   font-family: var(--font-sans);
   overflow: clip;
-}
-
-.method-field {
-  position: relative;
   display: grid;
   grid-template-columns: var(--home-columns);
-  column-gap: var(--home-grid-gap);
-  row-gap: 16px;
-  align-items: start;
+  gap: clamp(24px, 2.5vw, 40px) var(--home-grid-gap);
+  align-items: baseline;
+}
+
+.home-method h2 {
+  grid-column: 1 / 5;
+  margin: 0;
+  font-size: clamp(13px, 1vw, 16px);
+  font-weight: 450;
+  line-height: 1.5;
+  letter-spacing: .04em;
 }
 
 .method-intro {
-  grid-column: 1 / -1;
+  grid-column: 5 / -1;
   margin: 0;
-  color: #c4c4bf;
-  font-size: 14px;
-  font-weight: 400;
-  line-height: 1.5;
-  text-align: left;
+  font-size: clamp(24px, 2.5vw, 44px);
+  font-weight: 450;
+  line-height: 1.25;
+  letter-spacing: -.025em;
+  text-align: right;
+}
+
+.method-field {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: subgrid;
+  align-items: start;
 }
 
 .method-page {

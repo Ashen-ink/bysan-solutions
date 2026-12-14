@@ -6,26 +6,26 @@ import covers from "@/lib/data/project-covers.json";
 import "./home-grid.css";
 
 const logos = [
-  { name: "瑞安房地产", file: "shui-on-land.svg", width: 440, height: 308 },
-  { name: "万科", file: "vanke.svg", width: 440, height: 103 },
-  { name: "龙湖集团", file: "longfor-group.svg", width: 591, height: 92 },
-  { name: "保利地产", file: "poly-real-estate.svg", width: 525, height: 113 },
-  { name: "招商蛇口", file: "china-merchants-shekou.svg", width: 440, height: 109 },
-  { name: "上海地产集团", file: "shanghai-land-group.svg", width: 390, height: 420 },
-  { name: "陆家嘴集团", file: "lujiazui-group.svg", width: 446, height: 176 },
-  { name: "张江集团", file: "zhangjiang-group.svg", width: 440, height: 80 },
-  { name: "新长宁集团", file: "xin-changning-group.svg", width: 506, height: 182 },
-  { name: "首开", file: "shokai.svg", width: 439, height: 211 },
-  { name: "阿里巴巴", file: "alibaba.svg", width: 441, height: 160 },
-  { name: "美团", file: "meituan.svg", width: 440, height: 160 },
-  { name: "银泰商业", file: "intime-retail.svg", width: 440, height: 324 },
-  { name: "东原", file: "dongyuan.svg", width: 410, height: 112 },
-  { name: "麓湖", file: "luxelakes.svg", width: 439, height: 382 },
-  { name: "上海博物馆", file: "shanghai-museum.svg", width: 441, height: 121 },
-  { name: "上海当代艺术博览会", file: "art021.svg", width: 415, height: 280 },
-  { name: "陈一丹集团", file: "chen-yidan-group.svg", width: 440, height: 216 },
-  { name: "天津轨道交通", file: "tianjin-rail-transit.svg", width: 448, height: 217 },
-  { name: "中国建筑五局", file: "china-construction-fifth-engineering-bureau.svg", width: 436, height: 285 },
+  { name: "瑞安房地产", file: "shui-on-land.svg" },
+  { name: "万科", file: "vanke.svg" },
+  { name: "龙湖集团", file: "longfor-group.svg" },
+  { name: "保利地产", file: "poly-real-estate.svg" },
+  { name: "招商蛇口", file: "china-merchants-shekou.svg" },
+  { name: "上海地产集团", file: "shanghai-land-group.svg" },
+  { name: "陆家嘴集团", file: "lujiazui-group.svg" },
+  { name: "张江集团", file: "zhangjiang-group.svg" },
+  { name: "新长宁集团", file: "xin-changning-group.svg" },
+  { name: "首开", file: "shokai.svg" },
+  { name: "阿里巴巴", file: "alibaba.svg" },
+  { name: "美团", file: "meituan.svg" },
+  { name: "银泰商业", file: "intime-retail.svg" },
+  { name: "东原", file: "dongyuan.svg" },
+  { name: "麓湖", file: "luxelakes.svg" },
+  { name: "上海博物馆", file: "shanghai-museum.svg" },
+  { name: "上海当代艺术博览会", file: "art021.svg" },
+  { name: "陈一丹集团", file: "chen-yidan-group.svg" },
+  { name: "天津轨道交通", file: "tianjin-rail-transit.svg" },
+  { name: "中国建筑五局", file: "china-construction-fifth-engineering-bureau.svg" },
 ];
 
 export default function HomeGrid() {
@@ -109,12 +109,12 @@ export default function HomeGrid() {
 
   return (
     <section className="home-partners" aria-labelledby="partners-heading">
-      <h2 id="partners-heading">与行业领先者同行</h2>
+      <h2 id="partners-heading" data-reveal="line">与行业领先者同行</h2>
       <div className="home-grid-stage">
         <ul className="home-grid">
-          {logos.map(({ name, file, width, height }) => (
-            <li className="home-grid-cell" key={name}>
-              <Image src={`/images/partner-logos/${file}`} alt={name} width={width} height={height} unoptimized />
+          {logos.map(({ name, file }) => (
+            <li className="home-grid-cell" data-reveal="logo" key={name}>
+              <Image src={`/images/partner-logos/${file}`} alt={name} fill unoptimized />
             </li>
           ))}
         </ul>

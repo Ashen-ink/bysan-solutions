@@ -1,0 +1,67 @@
+.home-paper, .home-footer {
+  --paper-label: clamp(13px, 1vw, 16px);
+  --paper-copy: clamp(15px, 1.27vw, 23px);
+  --paper-space: clamp(144px, 14vw, 288px);
+  --paper-gutter: clamp(52px, 5.4vw, 108px);
+  font-size: var(--paper-copy);
+  line-height: 1.7;
+  letter-spacing: -.018em;
+  line-break: strict;
+}
+
+.home-paper {
+  color: #111;
+  background: #fff;
+  padding-bottom: var(--paper-space);
+}
+
+.paper-grid {
+  display: grid;
+  grid-template-columns: var(--home-columns);
+  column-gap: var(--home-grid-gap);
+  padding-inline: var(--home-edge);
+  align-items: start;
+}
+
+.paper-label {
+  font-size: var(--paper-label);
+  font-weight: 450;
+  letter-spacing: .04em;
+}
+
+.paper-heading {
+  grid-column: 1 / 9;
+  font-size: clamp(40px, 4.35vw, 86px);
+  line-height: 1.22;
+  letter-spacing: -.045em;
+  font-weight: 400;
+}
+
+.paper-heading .paper-label {
+  display: block;
+  margin-bottom: clamp(36px, 3.5vw, 70px);
+}
+
+.paper-description {
+  grid-column: 9 / -1;
+  align-self: end;
+  text-wrap: balance;
+}
+
+.paper-grid :where(a, button) { cursor: pointer; }
+.paper-grid :is(a, button):focus-visible { outline: 1px solid currentColor; outline-offset: 4px; }
+.paper-link {
+  width: fit-content;
+  background: linear-gradient(currentColor, currentColor) no-repeat left bottom / 100% 1px;
+  transition: background-size .45s var(--ease-expo);
+}
+.paper-link:hover {
+  background-position: right bottom;
+  background-size: 0 1px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .paper-grid *, .paper-grid *::before, .paper-grid *::after {
+    transition: none !important;
+  }
+}

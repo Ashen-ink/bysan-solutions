@@ -142,10 +142,10 @@ export default function HomeNavigation({ language, onLanguageChange, reader }: {
           <span className="glass-label">{copy.menuLabel}</span>
         </button>
         <div ref={expanded} id="home-navigation-expanded" className="navigation-group" inert={!open}>
-          {copy.items.map((label) => (
-            <button key={label} type="button" className="glass-button" aria-label={label} disabled>
+          {copy.items.map(({ label, href }) => (
+            <a key={href} href={href} className="glass-button" onClick={closeMenu}>
               <span className="glass-label">{label}</span>
-            </button>
+            </a>
           ))}
         </div>
         <div ref={stages} className="stage-group" inert={!reading}>

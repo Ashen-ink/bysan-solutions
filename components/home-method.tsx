@@ -46,6 +46,8 @@ export default function HomeMethod({ cards, reading, onOpen }: {
 
   return (
     <section ref={section} id="method" className="home-method" aria-labelledby="method-title">
+      <h2 id="method-title" data-reveal="copy">工作方式</h2>
+      <p className="method-intro" data-reveal="line">{methodHeading}</p>
       <div ref={cards} className="method-field" data-reading={reading || undefined}>
         {methodChapters.map((chapter, index) => (
           <article key={chapter.key} className="method-page"
@@ -66,7 +68,6 @@ export default function HomeMethod({ cards, reading, onOpen }: {
             </button>
           </article>
         ))}
-        <h2 id="method-title" className="method-intro">{methodHeading}</h2>
       </div>
     </section>
   );

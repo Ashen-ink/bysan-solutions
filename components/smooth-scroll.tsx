@@ -12,7 +12,9 @@ export default function SmoothScroll({
   const lenisRef = useRef<LenisRef>(null);
 
   useEffect(() => {
-    window.scrollTo(0, 0);
+    const section = document.querySelector<HTMLElement>(".home-experience main :target");
+    if (section) section.scrollIntoView({ behavior: "instant" });
+    else window.scrollTo(0, 0);
     const update = (time: number) => lenisRef.current?.lenis?.raf(time * 1000);
     gsap.ticker.add(update);
     return () => gsap.ticker.remove(update);
