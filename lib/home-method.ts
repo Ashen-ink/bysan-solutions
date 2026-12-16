@@ -12,8 +12,8 @@ export const methodChapters = [
       "我们通过本地市场研判、品牌访谈与案例研究，持续观察商业业态和人群需求的变化。这些积累为我们理解本地市场、判断商业趋势提供了更长远的趋势。",
     ],
     figures: [
-      { file: "community-workshop", caption: "武汉华中科学生态城 · 家校社工作坊" },
-      { file: "wuhan-interview", caption: "潜在客群访谈" },
+      { image: "/images/method/community-workshop.webp", caption: "武汉华中科学生态城 · 家校社工作坊" },
+      { image: "/images/method/wuhan-interview.webp", caption: "潜在客群访谈" },
     ],
   },
   {
@@ -26,8 +26,8 @@ export const methodChapters = [
       "我们通过研究明确项目定位，开展内容、体验与空间策划，为后续设计和运营提供依据。",
     ],
     figures: [
-      { file: "qingpu-aerial", caption: "上海青浦新城 · 前期策划方案" },
-      { file: "qingpu-zoning", caption: "片区功能分区" },
+      { image: "/images/method/qingpu-aerial.webp", caption: "上海青浦新城 · 前期策划方案" },
+      { image: "/images/method/qingpu-zoning.webp", caption: "片区功能分区" },
     ],
   },
   {
@@ -41,8 +41,8 @@ export const methodChapters = [
     ],
     quote: "在上海衡山集，店铺从原有的建筑边界向内退让，给沿街的人留出一段可以停留的公共空间。首层平面上的这处调整，也改变了建筑与衡山路相接的方式。",
     figures: [
-      { file: "hengshan-ground-floor", caption: "上海衡山集 · 首层平面" },
-      { file: "hengshan-street", caption: "衡山路沿街立面 · 设计效果图" },
+      { image: "/images/method/hengshan-ground-floor.webp", caption: "上海衡山集 · 首层平面" },
+      { image: "/images/method/hengshan-street.webp", caption: "衡山路沿街立面 · 设计效果图" },
     ],
   },
   {
@@ -55,8 +55,8 @@ export const methodChapters = [
       "我们为具体空间匹配品牌与商业内容，与客户一起细化经营场景，制定运营计划。",
     ],
     figures: [
-      { file: "between-interior", caption: "上海彼屯 Between · 一楼设计师商店" },
-      { file: "between-audience", caption: "彼屯音乐会现场" },
+      { image: "/images/method/between-interior.webp", caption: "上海彼屯 Between · 一楼设计师商店" },
+      { image: "/images/method/between-audience.webp", caption: "彼屯音乐会现场" },
     ],
   },
 ];

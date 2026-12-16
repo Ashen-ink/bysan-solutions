@@ -3,12 +3,12 @@
 import { useEffect, useRef } from "react";
 import Image from "next/image";
 import { brand } from "@/lib/brand";
-import type { RidgeMotion } from "@/lib/gl/ridgeline";
+import { createRidges, drawStill, type RidgeMotion } from "@/lib/gl/ridgeline";
 
 const entranceDuration = 2.1;
 const revealThreshold = .26;
 
-function mountTerrain(root: HTMLElement, signal: AbortSignal, { createRidges, drawStill }: typeof import("@/lib/gl/ridgeline")) {
+function mountTerrain(root: HTMLElement, signal: AbortSignal) {
   const reduced = matchMedia("(prefers-reduced-motion: reduce)");
   const canvas = document.createElement("canvas");
   canvas.setAttribute("aria-hidden", "true");
@@ -148,11 +148,10 @@ export default function FooterTerrain() {
     const root = scene.current!;
     const controller = new AbortController();
     const { signal } = controller;
-    const preload = new IntersectionObserver(async ([entry]) => {
+    const preload = new IntersectionObserver(([entry]) => {
       if (!entry.isIntersecting) return;
       preload.disconnect();
-      const ridges = await import("@/lib/gl/ridgeline");
-      if (!signal.aborted) mountTerrain(root, signal, ridges);
+      if (!signal.aborted) mountTerrain(root, signal);
     }, { rootMargin: "400px" });
 
     preload.observe(root);

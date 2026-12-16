@@ -63,6 +63,10 @@
 
 .journal-title span { display: block; width: fit-content; pointer-events: auto; }
 
+.home-research[data-page="0"] .journal-title {
+  font-size: clamp(40px, 4.2vw, 92px);
+}
+
 .home-research[data-page="1"] .journal-title {
   grid-column: 9 / -1;
   margin-top: 8.5vw;
@@ -99,12 +103,24 @@
 .journal-index button {
   position: relative;
   opacity: .58;
-  transition: opacity .3s, background-size .5s var(--ease-expo);
-  background: linear-gradient(currentColor, currentColor) no-repeat left bottom / 0 1px;
+  transition: opacity .3s;
 }
 .journal-index button::before { content: ""; position: absolute; inset: -.6em; }
-.journal-index button[aria-pressed="true"] { background-size: 100% 1px; cursor: default; }
+.journal-index button[aria-pressed="true"] { box-shadow: inset 0 -1px #fff5; cursor: default; }
+.journal-index button[aria-pressed="true"]::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0;
+  height: 1px;
+  background: currentColor;
+  transform-origin: left;
+}
 .journal-index button:is(:hover, [aria-pressed="true"]) { opacity: 1; }
+
+@keyframes journal-progress {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
 
 @keyframes turn-plate {
   from { clip-path: inset(0 0 0 100%); }
@@ -124,6 +140,10 @@
 @media (prefers-reduced-motion: no-preference) {
   .home-research { --turn-duration: .85s; }
   .journal-image[aria-hidden="true"] { transition: visibility 0s var(--turn-duration); }
+
+  .home-experience:not(:has(.brand-intro)) .journal-index[data-playing="true"] button[aria-pressed="true"]::after {
+    animation: journal-progress 6s linear both;
+  }
 
   @supports (animation-timeline: view()) {
     .journal-plate {

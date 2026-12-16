@@ -6,8 +6,6 @@ export const brand = {
 };
 
 export const brandEntryTiming = {
-  mockDelayMs: 2200,
   revealMs: 1050,
   dockMs: 1400,
-  resourceTimeoutMs: 8000,
 };

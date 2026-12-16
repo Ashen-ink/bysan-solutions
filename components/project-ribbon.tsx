@@ -18,8 +18,7 @@ export default function ProjectRibbon({ language }: { language: HomeLanguage }) 
         <div className="project-ribbon-track">
           {[0, 1, 2].map((copy) => (
             <div key={copy} className="project-ribbon-group" aria-hidden={copy !== 1 || undefined}>
-              {covers.map((cover, index) => {
-                const entryResource = (copy === 0 && index >= covers.length - 4) || (copy === 1 && index < 4);
+              {covers.map((cover) => {
                 const title = language === "zh" ? cover.cn : cover.en;
                 return (
                   <figure key={cover.slug} className="project-ribbon-card">
@@ -29,8 +28,7 @@ export default function ProjectRibbon({ language }: { language: HomeLanguage }) 
                       width={cover.width}
                       height={cover.height}
                       alt={copy === 1 ? title : ""}
-                      loading={entryResource ? "eager" : "lazy"}
-                      data-entry-resource={entryResource ? "" : undefined}
+                      loading={copy === 1 ? "eager" : "lazy"}
                       unoptimized
                       draggable={false}
                     />

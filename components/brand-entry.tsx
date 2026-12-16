@@ -5,6 +5,7 @@ import Link from "next/link";
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { useLenis } from "lenis/react";
 import { brand, brandEntryTiming } from "@/lib/brand";
+import { loadHomeAssets } from "@/lib/home-assets";
 import "./brand-entry.css";
 
 export default function BrandEntry() {
@@ -12,6 +13,7 @@ export default function BrandEntry() {
   const overlay = useRef<HTMLDivElement>(null);
   const mark = useRef<HTMLDivElement>(null);
   const [present, setPresent] = useState(true);
+  const [failed, setFailed] = useState(false);
   const lenis = useLenis();
 
   useEffect(() => {
@@ -33,14 +35,13 @@ export default function BrandEntry() {
     const target = destination.current;
     if (!panel || !logo || !target) return;
 
+    const root = panel.closest<HTMLElement>(".home-experience")!;
+    const content = root.querySelectorAll<HTMLElement>("main, dialog");
+    content.forEach(element => { element.inert = true; });
+    const controller = new AbortController();
+    const { signal } = controller;
     const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
     const animations: Animation[] = [];
-    const timers: number[] = [];
-    let cancelled = false;
-
-    const wait = (duration: number) => new Promise<void>((resolve) => {
-      timers.push(window.setTimeout(resolve, duration));
-    });
 
     const animate = (element: Element, frames: Keyframe[], options: KeyframeAnimationOptions) => {
       const animation = element.animate(frames, { fill: "both", ...options });
@@ -48,36 +49,11 @@ export default function BrandEntry() {
       return animation.finished.catch(() => {});
     };
 
-    const finish = () => {
-      if (cancelled) return;
-      timers.forEach(window.clearTimeout);
-      window.removeEventListener("resize", interrupt);
-      motion.removeEventListener("change", interrupt);
-      setPresent(false);
-    };
-
-    const ready = Promise.race([
-      Promise.allSettled([
-        document.fonts.ready,
-        ...Array.from(logo.querySelectorAll("img")).map((image) => image.decode()),
-        ...Array.from(document.querySelectorAll<HTMLImageElement>("img[data-entry-resource]")).map((image) => image.decode()),
-      ]),
-      wait(brandEntryTiming.resourceTimeoutMs),
-    ]);
-
     const enter = async () => {
+      const ready = loadHomeAssets(root, signal, value => panel.style.setProperty("--entry-progress", String(value)));
+      const fade = motion.matches || root.querySelector("main :target");
       const layers = Array.from(logo.querySelectorAll<HTMLElement>(".brand-intro-layer"));
-
-      const section = document.querySelector(".home-experience main :target");
-      if (motion.matches || section) {
-        await (section ? document.fonts.ready : ready);
-        if (cancelled) return;
-        await animate(panel, [{ opacity: 1 }, { opacity: 0 }], { duration: 180, easing: "ease-out" });
-        finish();
-        return;
-      }
-
-      const reveal = layers.map((layer, index) => animate(layer, [
+      const reveal = fade ? [] : layers.map((layer, index) => animate(layer, [
         { clipPath: index === 0 ? "inset(72% 0 28% 0)" : "inset(100% 0 0 0)", transform: "translateY(12px)", opacity: 0 },
         { clipPath: index === 0 ? "inset(0 0 28% 0)" : "inset(72% 0 0 0)", transform: "translateY(0)", opacity: 1 },
       ], {
@@ -86,8 +62,19 @@ export default function BrandEntry() {
         easing: "cubic-bezier(.16, 1, .3, 1)",
       }));
 
-      await Promise.all([ready, wait(brandEntryTiming.mockDelayMs), ...reveal]);
-      if (cancelled) return;
+      if (fade) panel.dataset.phase = "waiting";
+      try {
+        await Promise.all([ready, ...reveal]);
+      } catch {
+        if (!signal.aborted) setFailed(true);
+        return;
+      }
+      if (signal.aborted) return;
+      if (fade || motion.matches) {
+        await animate(panel, [{ opacity: 1 }, { opacity: 0 }], { duration: 180, easing: "ease-out" });
+        if (!signal.aborted) setPresent(false);
+        return;
+      }
 
       const from = logo.getBoundingClientRect();
       const to = target.getBoundingClientRect();
@@ -95,6 +82,9 @@ export default function BrandEntry() {
       logo.style.top = `${from.top}px`;
       logo.style.transform = "none";
       panel.dataset.phase = "leaving";
+      const finish = () => setPresent(false);
+      window.addEventListener("resize", finish, { signal });
+      motion.addEventListener("change", finish, { signal });
 
       await Promise.all([
         animate(logo, [
@@ -106,32 +96,21 @@ export default function BrandEntry() {
           { clipPath: "inset(0 0 100% 0)" },
         ], { duration: brandEntryTiming.dockMs, easing: "cubic-bezier(.76, 0, .18, 1)" }),
       ]);
-      finish();
-    };
-
-    const interrupt = () => {
-      cancelled = true;
-      animations.forEach((animation) => animation.cancel());
-      timers.forEach(window.clearTimeout);
-      setPresent(false);
+      if (!signal.aborted) finish();
     };
 
     void enter();
-    window.addEventListener("resize", interrupt);
-    motion.addEventListener("change", interrupt);
 
     return () => {
-      cancelled = true;
+      controller.abort();
+      content.forEach(element => { element.inert = false; });
       animations.forEach((animation) => animation.cancel());
-      timers.forEach(window.clearTimeout);
       logo.style.removeProperty("left");
       logo.style.removeProperty("top");
       logo.style.removeProperty("transform");
       delete panel.dataset.phase;
-      window.removeEventListener("resize", interrupt);
-      motion.removeEventListener("change", interrupt);
     };
-  }, []);
+  }, [present]);
 
   return (
     <>
@@ -141,7 +120,7 @@ export default function BrandEntry() {
         </Link>
       </header>
       {present && (
-        <div ref={overlay} className="brand-intro" role="status" aria-label={brand.name}>
+        <div ref={overlay} className="brand-intro" role="status" aria-label="正在加载彼山网站">
           <div className="brand-intro-curtain" />
           <div ref={mark} className="brand-intro-mark" aria-hidden="true">
             {["chinese", "english"].map((part) => (
@@ -150,6 +129,11 @@ export default function BrandEntry() {
               </div>
             ))}
           </div>
+          {failed && (
+            <button type="button" className="brand-retry" onClick={() => window.location.reload()}>
+              资源加载失败，点击重试
+            </button>
+          )}
         </div>
       )}
       <noscript><style>{".brand-intro{display:none}.brand-header[data-entering=true] .brand-home{visibility:visible}"}</style></noscript>

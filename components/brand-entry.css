@@ -48,6 +48,31 @@
   background: #f3f3ef;
 }
 
+.brand-intro-curtain::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0;
+  height: 2px;
+  background: #111;
+  transform: scaleX(var(--entry-progress, 0));
+  transform-origin: left;
+  transition: transform .24s ease-out;
+}
+
+.brand-retry {
+  position: absolute;
+  bottom: var(--home-edge);
+  right: var(--home-edge);
+  padding-block: .5em;
+  font-size: 14px;
+  color: #111;
+  text-decoration: underline;
+  text-underline-offset: .35em;
+  cursor: pointer;
+}
+
+.brand-intro .brand-retry:focus-visible { outline: 1px solid currentColor; }
+
 .brand-intro-mark {
   position: absolute;
   left: 50%;
@@ -66,7 +91,9 @@
 
 .brand-intro-chinese { clip-path: inset(0 0 28% 0); }
 .brand-intro-english { clip-path: inset(72% 0 0 0); }
+.brand-intro[data-phase="waiting"] .brand-intro-layer { opacity: 1; }
 
 @media (prefers-reduced-motion: reduce) {
   .brand-intro-layer { opacity: 1; }
+  .brand-intro-curtain::after { transition: none; }
 }

@@ -123,10 +123,10 @@ export default function MethodReader({ initial, cards, onClose, onMenu }: Reader
                 </div>
               </header>
               {chapter.quote && <blockquote className="reader-quote">{chapter.quote}</blockquote>}
-              {chapter.figures.map(({ file, caption }) => (
-                <figure className="reader-figure" key={file}>
+              {chapter.figures.map(({ image, caption }) => (
+                <figure className="reader-figure" key={image}>
                   <div className="reader-frame">
-                    <Image src={`/images/method/${file}.webp`} alt={caption} fill unoptimized sizes="64vw" />
+                    <Image src={image} alt={caption} fill unoptimized sizes="64vw" />
                   </div>
                   <figcaption>{caption}</figcaption>
                 </figure>
