@@ -9,7 +9,7 @@ const exhibitions = [
 
 export default function HomeProjects() {
   return (
-    <section id="projects" className="paper-grid home-projects" aria-labelledby="projects-heading">
+    <section id="projects" className="paper-grid home-paper home-projects" aria-labelledby="projects-heading" lang="zh-CN">
       <h2 className="paper-heading" id="projects-heading" data-reveal="lines">
         <span className="paper-label">项目与实践</span>
         <span>多元项目实践，</span>

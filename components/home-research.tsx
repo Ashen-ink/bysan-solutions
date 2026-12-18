@@ -1,110 +1,122 @@
 "use client";
 
 import Image from "next/image";
-import { useEffect, useRef, useState, type KeyboardEvent } from "react";
+import { useLayoutEffect, useRef } from "react";
+import { Splide } from "@splidejs/splide";
+import { SplitText } from "gsap/SplitText";
+import { gsap } from "@/lib/gsap";
 import { homeArticles } from "@/lib/home-research";
+import { bindNewsTrackpad } from "@/lib/news-trackpad";
+import "@splidejs/splide/css/core";
 import "./home-research.css";
 
-const count = homeArticles.length;
-const visibleRatio = .6;
+gsap.registerPlugin(SplitText);
+
+const dateFormat = new Intl.DateTimeFormat("zh-CN", { dateStyle: "long", timeZone: "UTC" });
 
 export default function HomeResearch() {
-  const [page, setPage] = useState(0);
-  const [canPlay, setCanPlay] = useState(false);
-  const [hovered, setHovered] = useState(false);
-  const [focused, setFocused] = useState(false);
-  const [dragStart, setDragStart] = useState<number | null>(null);
-  const section = useRef<HTMLElement>(null);
-  const plate = useRef<HTMLDivElement>(null);
-  const pages = useRef<HTMLDivElement>(null);
-  const article = homeArticles[page];
-  const playing = canPlay && !hovered && !focused && dragStart === null;
-  const pauseOnHover = {
-    onPointerEnter: () => setHovered(true),
-    onPointerLeave: () => setHovered(false),
-  };
+  const carousel = useRef<HTMLDivElement>(null);
 
-  useEffect(() => {
-    const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
-    let visible = false;
-    const sync = () => setCanPlay(visible && !document.hidden && !motion.matches);
-    const observer = new IntersectionObserver(([entry]) => {
-      visible = entry.intersectionRatio >= visibleRatio;
-      sync();
-    }, { threshold: visibleRatio });
-    observer.observe(section.current!);
-    document.addEventListener("visibilitychange", sync);
-    motion.addEventListener("change", sync);
+  useLayoutEffect(() => {
+    const root = carousel.current!;
+    const splide = new Splide(root, {
+      perPage: 2,
+      gap: 20,
+      pagination: false,
+      autoplay: "pause",
+      interval: 6000,
+      rewind: true,
+      waitForTransition: true,
+      breakpoints: { 500: { perPage: 1, gap: 10 } },
+      i18n: { prev: "上一页", next: "下一页", carousel: "文章轮播", slide: "文章", slideLabel: "第 %s 篇，共 %s 篇" },
+    });
+    splide.mount();
+    const unbind = bindNewsTrackpad(splide);
+
+    const media = gsap.matchMedia();
+    media.add("(prefers-reduced-motion: no-preference)", () => {
+      const { Autoplay } = splide.Components;
+      let visible = false;
+      const syncPlayback = () => {
+        if (visible && !document.hidden) Autoplay.play();
+        else Autoplay.pause();
+      };
+      const observer = new IntersectionObserver(([entry]) => {
+        visible = entry.intersectionRatio >= .6;
+        syncPlayback();
+      }, { threshold: .6 });
+      observer.observe(root);
+      document.addEventListener("visibilitychange", syncPlayback);
+
+      const titles = Array.from(root.querySelectorAll<HTMLElement>(".c-card-insight_title"), title =>
+        SplitText.create(title, {
+          type: "lines", tag: "span", linesClass: "journal-line", wordDelimiter: "", autoSplit: true,
+          onSplit: ({ lines }) => {
+            lines.forEach((line, index) => { (line as HTMLElement).style.transitionDelay = `${.35 + index * .15}s`; });
+          },
+        })
+      );
+      return () => {
+        observer.disconnect();
+        document.removeEventListener("visibilitychange", syncPlayback);
+        Autoplay.pause();
+        titles.forEach(title => title.revert());
+      };
+    });
+
     return () => {
-      observer.disconnect();
-      document.removeEventListener("visibilitychange", sync);
-      motion.removeEventListener("change", sync);
+      media.revert();
+      unbind();
+      splide.destroy(true);
     };
   }, []);
 
-  function turn(index: number) {
-    const cover = plate.current?.children[page];
-    const turning = cover?.getAnimations({ subtree: true }).some(animation => animation.playState === "running");
-    const next = turning ? page : (index + count) % count;
-    if (pages.current?.contains(document.activeElement)) {
-      pages.current.querySelectorAll("button")[next].focus({ preventScroll: true });
-    }
-    if (next !== page) setPage(next);
-  }
-
-  function changePage(event: KeyboardEvent<HTMLElement>) {
-    setFocused(true);
-    if (event.key !== "ArrowRight" && event.key !== "ArrowLeft") return;
-    event.preventDefault();
-    if (!event.repeat) turn(page + (event.key === "ArrowRight" ? 1 : -1));
-  }
-
   return (
-    <section ref={section} id="research" className="paper-grid home-research" aria-labelledby="research-heading"
-      onFocus={event => setFocused(event.target.matches(":focus-visible"))} onBlur={() => setFocused(false)}
-      onPointerDownCapture={() => setFocused(false)}
-      data-page={page} data-reveal="journal" data-white-logo onKeyDown={changePage}>
-      <div className="journal-plate" ref={plate}
-        onPointerDown={event => {
-          if (!event.isPrimary || event.button !== 0) return;
-          setDragStart(event.clientX);
-          event.currentTarget.setPointerCapture(event.pointerId);
-        }}
-        onPointerUp={event => {
-          if (!event.isPrimary || dragStart === null) return;
-          const distance = event.clientX - dragStart;
-          setDragStart(null);
-          if (Math.abs(distance) > 40) turn(page - Math.sign(distance));
-        }}
-        onLostPointerCapture={() => setDragStart(null)}>
-        {homeArticles.map((item, index) => (
-          <div key={item.image} className="journal-image" aria-hidden={index !== page}>
-            <Image src={item.image} alt={item.alt} fill unoptimized draggable={false} />
+    <section id="research" className="home-research c-carousel" data-carousel-type="insights">
+      <div className="c-carousel_container">
+        <div ref={carousel} className="splide c-carousel_el u-anim-parent" aria-labelledby="research-heading" data-reveal="journal">
+          <div className="c-carousel_header">
+            <h2 className="c-text -body-large u-line-mask-anim -parent" id="research-heading"><span className="journal-line">研究与表达</span></h2>
+            <div className="splide__arrows c-carousel_arrows u-anim-scroll">
+              {["prev", "next"].map(direction => (
+                <button key={direction} type="button" className={"splide__arrow splide__arrow--" + direction}
+                  aria-label={direction === "prev" ? "上一页" : "下一页"}>
+                  <svg width="38" height="18" viewBox="0 0 38 18" fill="none" stroke="currentColor" strokeWidth="1" aria-hidden="true">
+                    <path d="M.75 9H36.5M28.5 1L36.5 9L28.5 17" vectorEffect="non-scaling-stroke" />
+                  </svg>
+                </button>
+              ))}
+            </div>
+            <a className="c-carousel_all u-anim-scroll" href="https://www.workbuddy.link/p/kfJCVZSw6LJZGaKxRl1cVs" target="_blank" rel="noreferrer">
+              查看全部
+            </a>
           </div>
-        ))}
-      </div>
-
-      <h2 className="journal-archive" id="research-heading" data-reveal="copy">
-        <a {...pauseOnHover} className="paper-link" href="https://www.workbuddy.link/p/kfJCVZSw6LJZGaKxRl1cVs" target="_blank" rel="noreferrer">
-          研究与表达
-        </a>
-      </h2>
-      <h3 className="journal-title" aria-live={playing ? "off" : "polite"} aria-atomic="true">
-        <a {...pauseOnHover} href={article.link} target="_blank" rel="noreferrer" aria-label={article.title.join("") + "，" + article.name}>
-          {article.title.map(line => <span key={line}>{line}</span>)}
-        </a>
-      </h3>
-      <div {...pauseOnHover} className="journal-index" ref={pages} role="group" aria-label="选择研究文章"
-        data-reveal="copy" data-playing={playing}>
-        {homeArticles.map((item, index) => (
-          <button type="button" key={item.link} aria-pressed={index === page}
-            onAnimationEnd={event => {
-              if (event.animationName === "journal-progress" && playing && index === page) setPage((page + 1) % count);
-            }}
-            aria-label={item.title.join("")} onClick={() => turn(index)}>
-            {String(index + 1).padStart(2, "0")}
-          </button>
-        ))}
+          <div className="splide__track c-carousel_track" data-lenis-prevent-horizontal>
+            <div className="splide__list">
+              {homeArticles.map((article, index) => (
+                <div className={`splide__slide c-carousel_track_item u-translate-anim -parent -i-${index + 1}`} key={article.link}>
+                  <article className="c-card-insight">
+                    <p className="c-card-insight_tag c-tag -dark">{article.tags.join(" · ")}</p>
+                    <div className="c-card-insight_image_wrapper">
+                      <div className="c-image -cover u-scale-anim -parent -ratio">
+                        <picture className="c-image_inner">
+                          <Image className="c-image_img" src={article.cover} width={1200} height={675} alt="" unoptimized draggable={false} />
+                        </picture>
+                      </div>
+                    </div>
+                    <div className="c-card-insight_content">
+                      <time className="c-text -body-small u-anim-scroll -delay-3 -parent" dateTime={article.date}>
+                        {dateFormat.format(new Date(article.date))}
+                      </time>
+                      <h3 className="c-card-insight_title c-heading -h6 u-line-mask-anim -parent">{article.title}</h3>
+                      <a className="c-card-insight_link" href={article.link} aria-label={article.title} target="_blank" rel="noreferrer" draggable={false} />
+                    </div>
+                  </article>
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
       </div>
     </section>
   );

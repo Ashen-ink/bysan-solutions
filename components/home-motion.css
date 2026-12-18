@@ -56,10 +56,8 @@
 }
 
 @supports (animation-timeline: view()) {
-  .js .home-experience :is(#method-title, .method-page:first-child h3,
-    .home-grid-cell:nth-child(5n + 1) img, .paper-heading, .practice-museum h3,
-    .practice-museum figure:first-of-type figcaption, .project-archive, .journal-archive,
-    .home-research[data-page="2"] .journal-title, .team-introduction) {
+  .js .home-experience :is(.home-grid-cell:nth-child(5n + 1) img, .paper-heading, .practice-museum h3,
+    .practice-museum figure:first-of-type figcaption, .project-archive, .team-introduction) {
     mask-image: linear-gradient(transparent calc(50% - 11px), black calc(50% + 11px));
     mask-size: 100% calc(200% + 22px);
     mask-repeat: no-repeat;

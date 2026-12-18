@@ -13,7 +13,7 @@ export default function Opening({ language }: { language: HomeLanguage }) {
     const section = root.current;
     if (!section) return;
     const experience = section.closest<HTMLElement>(".home-experience")!;
-    const paper = experience.querySelector<HTMLElement>(".home-paper");
+    const papers = Array.from(experience.querySelectorAll<HTMLElement>(".approach-chapters, .home-paper"));
     const spreads = Array.from(experience.querySelectorAll<HTMLElement>("[data-white-logo]"));
     const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
     let frame = 0;
@@ -25,7 +25,8 @@ export default function Opening({ language }: { language: HomeLanguage }) {
       const reveal = Math.min(1, progress / .85);
       const cut = motion.matches ? 0 : reveal * reveal * (3 - 2 * reveal);
       const cover = top + height > 0;
-      const bounds = cover ? null : paper?.getBoundingClientRect();
+      const bounds = cover ? null : papers.filter(paper => !paper.closest(".approach[data-running]")).map(paper => paper.getBoundingClientRect())
+        .find(rect => rect.top < height && rect.bottom > 0);
       let start = cover ? 0 : (bounds?.top ?? height);
       let end = cover ? top + height * (1 - cut) : (bounds?.bottom ?? height);
       if (bounds && bounds.top < height && bounds.bottom > 0) {

@@ -3,22 +3,11 @@
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import type { HomeLanguage } from "@/lib/home";
 import { homeNavigation } from "@/lib/home-navigation";
-import { methodChapters } from "@/lib/home-method";
 import "./home-navigation.css";
 
-const chapterLabels = ["研究", "策划", "设计", "运营"];
-
-export type ReaderMenuState = {
-  index: number;
-  closing: boolean;
-  select: (index: number) => void;
-  close: () => void;
-};
-
-export default function HomeNavigation({ language, onLanguageChange, reader }: {
+export default function HomeNavigation({ language, onLanguageChange }: {
   language: HomeLanguage;
   onLanguageChange: (language: HomeLanguage) => void;
-  reader?: ReaderMenuState | null;
 }) {
   const copy = homeNavigation[language];
   const [phase, setPhase] = useState<"closed" | "open" | "closing">("closed");
@@ -26,28 +15,23 @@ export default function HomeNavigation({ language, onLanguageChange, reader }: {
   const trigger = useRef<HTMLButtonElement>(null);
   const languages = useRef<HTMLDivElement>(null);
   const expanded = useRef<HTMLDivElement>(null);
-  const stages = useRef<HTMLDivElement>(null);
   const closeTimer = useRef<number | null>(null);
   const returnFocus = useRef(false);
   const keyboardOpen = useRef(false);
-  const open = !reader && phase === "open";
-  const reading = Boolean(reader && !reader.closing);
-  if (reader && phase !== "closed") setPhase("closed");
+  const open = phase === "open";
 
   useLayoutEffect(() => {
     const nav = root.current;
     const button = trigger.current;
     const items = expanded.current;
-    const chapters = stages.current;
-    if (!nav || !button || !items || !chapters) return;
+    if (!nav || !button || !items) return;
     const measure = () => {
       nav.style.setProperty("--menu-trigger-width", `${button.getBoundingClientRect().width}px`);
       nav.style.setProperty("--menu-items-width", `${items.getBoundingClientRect().width}px`);
-      nav.style.setProperty("--menu-stages-width", `${chapters.getBoundingClientRect().width}px`);
     };
     measure();
     const observer = new ResizeObserver(measure);
-    [button, items, chapters].forEach((element) => observer.observe(element));
+    [button, items].forEach((element) => observer.observe(element));
     return () => observer.disconnect();
   }, []);
 
@@ -96,9 +80,8 @@ export default function HomeNavigation({ language, onLanguageChange, reader }: {
     <nav
       ref={root}
       className="home-navigation glass-toolbar"
-      aria-label={reader ? "工作阶段" : copy.label}
-      data-phase={reader ? reading ? "reader" : "closing" : phase}
-      data-reading={reader ? "" : undefined}
+      aria-label={copy.label}
+      data-phase={phase}
       onPointerEnter={keepOpen}
       onPointerLeave={scheduleClose}
       onFocusCapture={keepOpen}
@@ -106,7 +89,7 @@ export default function HomeNavigation({ language, onLanguageChange, reader }: {
         if (!event.currentTarget.contains(event.relatedTarget)) scheduleClose();
       }}
       onKeyDown={(event) => {
-        if (!reader && event.key === "Escape" && phase !== "closed") {
+        if (event.key === "Escape" && phase !== "closed") {
           event.preventDefault();
           closeMenu();
         }
@@ -128,7 +111,7 @@ export default function HomeNavigation({ language, onLanguageChange, reader }: {
           ref={trigger}
           type="button"
           className="menu-trigger"
-          inert={open || !!reader}
+          inert={open}
           aria-label={copy.menuLabel}
           aria-expanded={open}
           aria-controls="home-navigation-expanded"
@@ -148,19 +131,6 @@ export default function HomeNavigation({ language, onLanguageChange, reader }: {
             </a>
           ))}
         </div>
-        <div ref={stages} className="stage-group" inert={!reading}>
-          {methodChapters.map((chapter, i) => (
-            <button key={chapter.key} type="button" className="glass-button" aria-label={chapter.title}
-              aria-current={i === reader?.index ? "step" : undefined} onClick={() => reader?.select(i)}>
-              <span className="glass-label">{chapterLabels[i]}</span>
-            </button>
-          ))}
-        </div>
-      </div>
-      <div className="glass-group close-shell" inert={!reading}>
-        <button type="button" className="glass-button close-reader" onClick={() => reader?.close()}>
-          <span className="glass-label">关闭</span>
-        </button>
       </div>
     </nav>
   );

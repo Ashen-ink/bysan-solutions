@@ -7,6 +7,7 @@ export const homeNavigation = {
     items: [
       { label: "项目", href: "#projects" },
       { label: "研究", href: "#research" },
+      { label: "工作方式", href: "#method" },
       { label: "联系我们", href: "#contact" },
     ],
   },
@@ -18,6 +19,7 @@ export const homeNavigation = {
     items: [
       { label: "Projects", href: "#projects" },
       { label: "Research", href: "#research" },
+      { label: "Approach", href: "#method" },
       { label: "Contact", href: "#contact" },
     ],
   },

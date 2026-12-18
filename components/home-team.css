@@ -1,4 +1,8 @@
-.home-team { padding-top: var(--paper-space); }
+.home-team {
+  padding-block: var(--paper-space);
+  background: #000;
+  color: #fff;
+}
 
 .team-introduction, .partner-profile { grid-column: span 4; }
 
@@ -21,7 +25,7 @@
 
 .partner-portrait {
   aspect-ratio: 1.14;
-  background: #f2f2f0;
+  background: #fff;
 }
 
 .partner-portrait img {
@@ -49,7 +53,7 @@
 
 .partner-profile > p, .partner-profile ul {
   font-size: var(--paper-label);
-  color: #555;
+  color: #aaa;
 }
 
 .partner-bio { margin-block: 1.75em; text-wrap: pretty; }

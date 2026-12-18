@@ -36,7 +36,7 @@ export default function BrandEntry() {
     if (!panel || !logo || !target) return;
 
     const root = panel.closest<HTMLElement>(".home-experience")!;
-    const content = root.querySelectorAll<HTMLElement>("main, dialog");
+    const content = root.querySelectorAll<HTMLElement>("main, .home-navigation");
     content.forEach(element => { element.inert = true; });
     const controller = new AbortController();
     const { signal } = controller;
@@ -71,6 +71,7 @@ export default function BrandEntry() {
       }
       if (signal.aborted) return;
       if (fade || motion.matches) {
+        root.querySelector<HTMLElement>("#method:target")?.scrollIntoView({ behavior: "instant" });
         await animate(panel, [{ opacity: 1 }, { opacity: 0 }], { duration: 180, easing: "ease-out" });
         if (!signal.aborted) setPresent(false);
         return;

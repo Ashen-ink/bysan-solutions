@@ -1,0 +1,454 @@
+.approach {
+  --page: #f6f5f1;
+  --margin: var(--home-edge, clamp(24px, 2.5vw, 48px));
+  --gutter: var(--home-grid-gap, clamp(12px, 1.25vw, 24px));
+  --columns: var(--home-columns, repeat(12, minmax(0, 1fr)));
+  background: #000;
+  color: #faf9f6;
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  font: 400 clamp(18px, 1.527778vw, 26px) / 1.45 var(--font-sans);
+  text-align: left;
+  line-break: strict;
+  overflow-wrap: break-word;
+  -webkit-font-smoothing: antialiased;
+}
+.approach :where(h2, h3, p, figure) {
+  color: inherit;
+  font: inherit;
+  margin: 0;
+}
+.approach-intro {
+  display: grid;
+  grid-template-columns: var(--columns);
+  column-gap: var(--gutter);
+  align-items: first baseline;
+  align-content: start;
+  padding: max(15svh, 112px) var(--margin) clamp(96px, 12svh, 180px);
+}
+.approach-intro h2 {
+  grid-column: 1 / span 4;
+}
+.approach-intro p {
+  grid-column: 5 / -1;
+  font-size: clamp(30px, 3.33333vw, 64px);
+  line-height: 1.3;
+  letter-spacing: -0.024em;
+  text-wrap: balance;
+}
+
+.approach-stage {
+  --body: clamp(15px, min(1.16vw, 2.07svh), 22px);
+  --lead: clamp(19px, min(1.85vw, 3.25svh), 38px);
+  --space: clamp(12px, 2.1svh, 32px);
+  --foot: max(4.8svh, 20px, env(safe-area-inset-bottom));
+  --head: max(calc(var(--reading-top, 80px) + 12px), 12svh);
+  position: relative;
+  color: #1a1a18;
+  background: var(--page);
+  font-size: var(--body);
+  line-height: 1.7;
+  text-wrap: pretty;
+  text-align: start;
+}
+.approach[data-language="en"] .approach-stage {
+  line-height: 1.48;
+}
+.approach-caption {
+  color: #4a4a46;
+  font-size: clamp(13px, 1vw, 18px);
+  line-height: 1.4;
+  letter-spacing: 0.025em;
+  font-weight: 500;
+}
+.approach-lead {
+  font-size: var(--lead);
+  line-height: 1.35;
+  letter-spacing: -0.024em;
+  white-space: pre-line;
+}
+.approach-lead + p,
+.approach-guidelines {
+  color: #41413e;
+}
+
+/* The heading and the first sentence share a baseline. The second row
+   picks up the heading's left edge, leaving the opposite corner open. */
+.approach-prologue {
+  display: grid;
+  align-items: center;
+  padding: 10svh var(--margin);
+  background: rgb(255 255 255 / 76%);
+}
+.approach-prologue-copy,
+.approach-site {
+  display: grid;
+  grid-template-columns: var(--columns);
+  column-gap: var(--gutter);
+  row-gap: clamp(40px, 8svh, 112px);
+  align-items: first baseline;
+}
+:is(.approach-prologue-copy, .approach-site) .approach-caption {
+  grid-area: 1 / 1 / 2 / 5;
+}
+:is(.approach-prologue-copy, .approach-site) .approach-lead {
+  grid-area: 1 / 5 / 2 / -1;
+  font-size: clamp(24px, min(3.6vw, 6.3svh), 70px);
+  line-height: 1.27;
+  letter-spacing: -0.035em;
+}
+:is(.approach-prologue-copy, .approach-site) p + p {
+  grid-area: 2 / 1 / 3 / 6;
+  white-space: pre-line;
+  line-height: 1.62;
+}
+.approach[data-language="en"] .approach-prologue-copy .approach-lead {
+  font-size: clamp(22px, min(3vw, 5svh), 62px);
+  line-height: 1.14;
+}
+
+.approach-stage :is(canvas, .approach-plates) {
+  display: none;
+}
+.approach-still {
+  width: 100%;
+  height: min(82svh, 90vw);
+  background: center / contain no-repeat;
+}
+.approach-city {
+  background-size: cover;
+}
+
+/* In ordinary document flow, each passage stays with its own drawing. */
+.approach:not([data-running]) .approach-chapters {
+  padding-bottom: 8svh;
+}
+.approach:not([data-running]) :is(.approach-site, .approach-section, .approach-guidelines, .approach-frontage) {
+  margin: clamp(44px, 9svh, 120px) var(--margin);
+}
+.approach:not([data-running]) .approach-guidelines {
+  max-width: 32em;
+}
+.approach[data-running] {
+  grid-template-rows: auto 1195svh;
+}
+.approach[data-running] .approach-stage {
+  align-self: start;
+  position: sticky;
+  top: 0;
+  overflow: hidden;
+  height: 100svh;
+}
+.approach[data-running] .approach-stage :is(canvas, .approach-plates, .approach-chapters) {
+  position: absolute;
+  display: block;
+  width: 100%;
+  height: 100%;
+  inset: 0;
+  pointer-events: none;
+}
+.approach-plates img {
+  position: absolute;
+  height: auto;
+  max-width: none;
+}
+.approach[data-running] .approach-prologue {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  padding-block: 0;
+}
+.approach[data-running] .approach-still {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  background-image: none !important;
+}
+.approach[data-running] :is(.approach-strategy, .approach-section, .approach-guidelines, .approach-frontage) {
+  isolation: isolate;
+  opacity: 0;
+}
+
+/* The empty parcel has its own six-column grid. Its origin follows
+   the projection and the slab cuts into it from the bottom. */
+.approach[data-running] .approach-strategy {
+  position: absolute;
+}
+.approach[data-running] .approach-strategy:not([data-margin]) {
+  top: 0;
+  left: 0;
+  width: var(--site-width);
+  height: var(--site-height);
+}
+.approach[data-running] .approach-strategy:not([data-margin]) .approach-site {
+  --unit: calc(var(--site-width) / 100);
+  box-sizing: border-box;
+  width: 100%;
+  min-height: var(--site-height);
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: calc(4 * var(--unit)) calc(2 * var(--unit));
+  padding: calc(5 * var(--unit)) calc(5.5 * var(--unit));
+  align-content: space-between;
+}
+.approach[data-running] .approach-strategy:not([data-margin]) .approach-caption {
+  grid-column: 1 / 3;
+  font-size: clamp(12px, calc(3.15 * var(--unit)), 19px);
+  letter-spacing: 0;
+}
+.approach[data-running] .approach-strategy:not([data-margin]) .approach-lead {
+  grid-column: 3 / -1;
+  font-size: clamp(22px, calc(7.45 * var(--unit)), 64px);
+  line-height: 1.19;
+}
+.approach[data-running] .approach-strategy:not([data-margin]) p + p {
+  grid-column: 1 / 5;
+  font-size: clamp(13px, calc(3.55 * var(--unit)), 24px);
+  line-height: 1.52;
+}
+.approach[data-language="en"][data-running] .approach-strategy:not([data-margin]) .approach-lead {
+  font-size: clamp(18px, calc(5.55 * var(--unit)), 48px);
+  line-height: 1.1;
+}
+.approach[data-language="en"][data-running] .approach-strategy:not([data-margin]) p + p {
+  grid-column: 1 / 6;
+  line-height: 1.34;
+}
+.approach[data-running] .approach-strategy[data-margin]:not([data-stamp]) {
+  inset: auto 0 0;
+  padding: 8svh var(--margin) 5svh;
+  background: linear-gradient(transparent, var(--page) 30%);
+}
+.approach-strategy[data-margin]:not([data-stamp]) .approach-site {
+  row-gap: var(--space);
+}
+.approach-strategy[data-margin]:not([data-stamp]) .approach-lead {
+  font-size: var(--lead);
+}
+
+/* Smaller parcels carry just the main sentence. The caption and
+   supporting text keep the page edges, outside the moving footprint. */
+.approach-strategy[data-stamp] {
+  inset: 0;
+  background: linear-gradient(var(--page) 0%, transparent 26%, transparent 69%, var(--page) 97%);
+}
+.approach-strategy[data-stamp] .approach-site {
+  height: 100%;
+  box-sizing: border-box;
+  padding: var(--head) var(--margin) var(--foot);
+  align-content: space-between;
+  row-gap: 0;
+}
+.approach-strategy[data-stamp] .approach-lead {
+  position: absolute;
+  grid-area: auto;
+  top: 0;
+  left: 0;
+  box-sizing: border-box;
+  width: var(--site-width);
+  height: var(--site-height);
+  display: grid;
+  align-content: center;
+  padding-inline: calc(var(--site-width) * 0.072);
+  font-size: calc(var(--site-width) * 0.098);
+  line-height: 1.23;
+}
+.approach[data-language="en"] .approach-strategy[data-stamp] .approach-lead {
+  font-size: calc(var(--site-width) * 0.074);
+  line-height: 1.14;
+}
+.approach-strategy[data-stamp] p + p {
+  grid-column: 8 / -1;
+}
+
+/* Design frames the section on the outer three columns of each side. */
+.approach[data-running] .approach-design,
+.approach-frontage {
+  display: grid;
+  grid-template-columns: var(--columns);
+  column-gap: var(--gutter);
+  align-items: first baseline;
+}
+.approach[data-running] :is(.approach-design, .approach-frontage) {
+  position: absolute;
+  inset: var(--head) var(--margin) auto;
+}
+.approach-section,
+.approach-guidelines {
+  position: relative;
+  grid-column: 1 / 4;
+}
+.approach-section .approach-lead {
+  margin-top: var(--space);
+  font-size: clamp(22px, min(2.85vw, 4.7svh), 56px);
+  line-height: 1.24;
+  letter-spacing: -0.035em;
+}
+.approach-guidelines {
+  grid-column: 10 / -1;
+  display: grid;
+  gap: var(--space);
+  line-height: 1.6;
+}
+
+/* The last two passages unfold along the same line as the lit frontage. */
+.approach-frontage .approach-caption {
+  grid-column: 1 / 4;
+}
+.approach-frontage .approach-lead {
+  grid-column: 5 / 9;
+  font-size: clamp(16px, min(1.62vw, 2.78svh), 32px);
+  line-height: 1.42;
+}
+.approach-opening {
+  grid-column: 9 / -1;
+  white-space: pre-line;
+  line-height: 1.6;
+}
+.approach[data-language="en"] .approach-frontage .approach-lead {
+  font-size: clamp(16px, min(1.41vw, 2.48svh), 28px);
+  line-height: 1.25;
+}
+
+@media (max-aspect-ratio: 19/10), (max-height: 650px) {
+  .approach[data-running] :is(.approach-section, .approach-guidelines, .approach-frontage)::after {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    inset: -3em;
+    background: var(--page);
+    opacity: 0.86;
+    mask-image: linear-gradient(to right, transparent, #000 3em, #000 calc(100% - 3em), transparent),
+      linear-gradient(transparent, #000 3em, #000 calc(100% - 3em), transparent);
+    mask-composite: intersect;
+  }
+}
+@media (max-width: 970px) {
+  .approach-prologue-copy p + p { grid-column-end: 7; }
+  .approach-frontage .approach-lead { grid-column-start: 4; }
+  .approach-frontage .approach-opening { white-space: normal; }
+}
+@media (max-width: 760px) {
+  .approach-intro { row-gap: 24px; }
+  .approach-intro h2 { grid-column: 1 / -1; }
+  .approach-intro p {
+    grid-column: 1 / -1;
+    font-size: clamp(20px, 5.8vw, 34px);
+  }
+  .approach-section .approach-lead { font-size: 3vw; }
+  .approach-prologue-copy p + p { grid-column-end: 8; }
+}
+
+/* A narrow page uses the bands above and below the architecture. */
+.approach-stage[data-portrait] {
+  --space: clamp(10px, 1.55svh, 19px);
+  --body: clamp(14px, min(3.9vw, 2svh), 18px);
+  --lead: clamp(18px, min(5vw, 2.8svh), 29px);
+  line-height: 1.6;
+}
+.approach-stage[data-portrait] .approach-strategy[data-stamp] .approach-caption {
+  grid-column-end: -1;
+}
+.approach-stage[data-portrait] .approach-strategy[data-stamp] p + p {
+  grid-column: 3 / -1;
+}
+.approach[data-running] [data-portrait] :is(.approach-design, .approach-frontage) {
+  bottom: var(--foot);
+  align-content: space-between;
+  grid-template-rows: auto auto;
+  align-items: start;
+}
+.approach[data-running] [data-portrait] .approach-section {
+  display: grid;
+  grid-column: 1 / -1;
+  grid-template-columns: var(--columns);
+  column-gap: var(--gutter);
+  align-items: first baseline;
+}
+.approach-stage[data-portrait] :is(.approach-section, .approach-frontage) .approach-caption {
+  grid-column: 1 / 5;
+}
+.approach-stage[data-portrait] .approach-section .approach-lead {
+  grid-column: 5 / -1;
+  margin: 0;
+  font-size: clamp(24px, 5.7vw, 42px);
+}
+.approach-stage[data-portrait] .approach-frontage .approach-lead {
+  grid-column: 5 / -1;
+  font-size: var(--lead);
+  white-space: normal;
+}
+.approach-stage[data-portrait] :is(.approach-guidelines, .approach-opening) {
+  grid-area: 2 / 3 / 3 / -1;
+  max-width: 32em;
+}
+.approach-stage[data-portrait] .approach-guidelines p {
+  grid-area: 1 / 1;
+  align-self: end;
+}
+.approach[data-running] [data-portrait] .approach-frontage::after {
+  inset: calc(-1 * var(--head)) calc(-1 * var(--margin)) calc(-1 * var(--foot));
+  mask-image: none;
+  background: linear-gradient(var(--page) 19%, transparent 35%, transparent 68%, var(--page) 90%);
+}
+
+@media (max-width: 675px) and (min-height: 521px), (max-width: 575px) and (max-aspect-ratio: 5/4) {
+  .approach-prologue-copy,
+  .approach:not([data-running]) :is(.approach-site, .approach-frontage) {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    row-gap: clamp(24px, 5svh, 48px);
+  }
+  .approach-prologue-copy .approach-caption,
+  .approach:not([data-running]) :is(.approach-site, .approach-frontage) .approach-caption {
+    grid-area: 1 / 1 / 2 / -1;
+  }
+  .approach-prologue-copy .approach-lead,
+  .approach:not([data-running]) :is(.approach-site, .approach-frontage) .approach-lead {
+    grid-area: 2 / 1 / 3 / -1;
+    font-size: min(5.56vw, 32px);
+    line-height: 1.38;
+  }
+  .approach-prologue-copy p + p,
+  .approach:not([data-running]) :is(.approach-site, .approach-frontage) p + p {
+    grid-area: 3 / 2 / 4 / -1;
+    white-space: normal;
+    line-height: 1.63;
+  }
+  .approach-stage[data-portrait] :is(.approach-section, .approach-frontage) .approach-caption {
+    grid-column-end: -1;
+    margin-bottom: var(--space);
+  }
+  .approach-stage[data-portrait] :is(.approach-section, .approach-frontage) .approach-lead {
+    grid-area: 2 / 1 / 3 / -1;
+  }
+  .approach-stage[data-portrait] .approach-frontage {
+    grid-template-rows: auto auto 1fr;
+    align-content: normal;
+  }
+  .approach-stage[data-portrait] .approach-opening {
+    grid-row: 3;
+    align-self: end;
+  }
+  .approach-stage[data-portrait] .approach-frontage .approach-lead {
+    font-size: clamp(16px, 4.65vw, 24px);
+    white-space: pre-line;
+  }
+  .approach:not([data-running]) .approach-section .approach-lead { font-size: 7vw; }
+}
+@media (max-height: 580px) and (orientation: landscape) {
+  .approach-stage {
+    --body: 13px;
+    --lead: 16px;
+    --space: 9px;
+    --head: var(--reading-top, 76px);
+    line-height: 1.5;
+  }
+  .approach-prologue-copy { row-gap: 6svh; }
+  .approach-prologue-copy .approach-lead { font-size: min(3.5vw, 5.8svh); }
+  .approach-strategy[data-stamp] .approach-site { padding-bottom: 4svh; }
+  .approach[data-running] .approach-guidelines { grid-column: 9 / -1; }
+  .approach-frontage .approach-lead { white-space: normal; }
+}

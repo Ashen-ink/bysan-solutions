@@ -1,8 +1,13 @@
-.home-paper, .home-footer {
+.paper-grid {
   --paper-label: clamp(13px, 1vw, 16px);
   --paper-copy: clamp(15px, 1.27vw, 23px);
-  --paper-space: clamp(144px, 14vw, 288px);
+  --paper-space: clamp(var(--home-logo-clearance), 7vw, 144px);
   --paper-gutter: clamp(52px, 5.4vw, 108px);
+  display: grid;
+  grid-template-columns: var(--home-columns);
+  column-gap: var(--home-grid-gap);
+  padding-inline: var(--home-edge);
+  align-items: start;
   font-size: var(--paper-copy);
   line-height: 1.7;
   letter-spacing: -.018em;
@@ -13,14 +18,6 @@
   color: #111;
   background: #fff;
   padding-bottom: var(--paper-space);
-}
-
-.paper-grid {
-  display: grid;
-  grid-template-columns: var(--home-columns);
-  column-gap: var(--home-grid-gap);
-  padding-inline: var(--home-edge);
-  align-items: start;
 }
 
 .paper-label {

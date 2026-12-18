@@ -28,7 +28,7 @@ const partners = [
 
 export default function HomeTeam() {
   return (
-    <section className="paper-grid home-team" id="team" aria-labelledby="team-heading">
+    <section className="paper-grid home-team" id="team" aria-labelledby="team-heading" lang="zh-CN">
       <header className="team-introduction">
         <h2 id="team-heading" data-reveal="lines">
           <span className="paper-label">团队成员</span>
