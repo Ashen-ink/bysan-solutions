@@ -17,100 +17,102 @@ const fragmentShader = `#version 300 es
 precision highp float;
 in vec2 uv;
 uniform sampler2D portrait;
-uniform vec2 resolution;
-uniform vec2 imageSize;
-uniform vec4 pointer; // x, y, hover strength, time
-uniform float reveal;
-uniform float focusX;
+uniform vec2 uRectSize;
+uniform vec2 uImageSize;
+uniform vec2 uPointer;
+uniform float uHover;
+uniform float uFocusX;
 out vec4 fragColor;
 
+// 2D simplex noise by Ian McEwan, Ashima Arts; maintained by Stefan Gustavson (MIT).
+vec3 mod289(vec3 x) { return x - floor(x * (1.0 / 289.0)) * 289.0; }
+vec2 mod289(vec2 x) { return x - floor(x * (1.0 / 289.0)) * 289.0; }
+vec3 permute(vec3 x) { return mod289(((x * 34.0) + 10.0) * x); }
+float snoise(vec2 v) {
+  const vec4 C = vec4(0.211324865405187, 0.366025403784439, -0.577350269189626, 0.024390243902439);
+  vec2 i = floor(v + dot(v, C.yy));
+  vec2 x0 = v - i + dot(i, C.xx);
+  vec2 i1 = x0.x > x0.y ? vec2(1.0, 0.0) : vec2(0.0, 1.0);
+  vec4 x12 = x0.xyxy + C.xxzz;
+  x12.xy -= i1;
+  i = mod289(i);
+  vec3 p = permute(permute(i.y + vec3(0.0, i1.y, 1.0)) + i.x + vec3(0.0, i1.x, 1.0));
+  vec3 m = max(0.5 - vec3(dot(x0, x0), dot(x12.xy, x12.xy), dot(x12.zw, x12.zw)), 0.0);
+  m = m * m;
+  m = m * m;
+  vec3 x = 2.0 * fract(p * C.www) - 1.0;
+  vec3 h = abs(x) - 0.5;
+  vec3 ox = floor(x + 0.5);
+  vec3 a0 = x - ox;
+  m *= 1.79284291400159 - 0.85373472095314 * (a0 * a0 + h * h);
+  vec3 g;
+  g.x = a0.x * x0.x + h.x * x0.y;
+  g.yz = a0.yz * x12.xz + h.yz * x12.yw;
+  return 130.0 * dot(m, g);
+}
+
+// Static pixel hash for subtle archival paper mineral grain (never flickers).
 float hash(vec2 p) {
   vec3 p3 = fract(vec3(p.xyx) * 0.1031);
   p3 += dot(p3, p3.yzx + 33.33);
   return fract((p3.x + p3.y) * p3.z);
 }
 
-float smoothNoise(vec2 p) {
-  vec2 i = floor(p);
-  vec2 f = fract(p);
-  vec2 u = f * f * (3.0 - 2.0 * f);
-  return mix(
-    mix(hash(i), hash(i + vec2(1.0, 0.0)), u.x),
-    mix(hash(i + vec2(0.0, 1.0)), hash(i + vec2(1.0, 1.0)), u.x),
-    u.y
-  );
-}
-
 void main() {
-  float aspect = resolution.x / max(1.0, resolution.y);
-  float imgAspect = imageSize.x / max(1.0, imageSize.y);
+  float aspect = uRectSize.x / max(uRectSize.y, 1.0);
+  float imgAspect = uImageSize.x / max(uImageSize.y, 1.0);
   float landscape = smoothstep(1.15, 1.35, aspect);
 
-  // Clean bright gallery-paper studio backdrop (strictly monochrome white/silver).
-  float targetCenterX = mix(0.5, focusX, landscape);
-  vec2 keyCenter = vec2(targetCenterX - 0.06, mix(0.32, 0.34, landscape));
-  keyCenter += (pointer.xy - 0.5) * vec2(0.10, 0.06) * pointer.z;
+  // Soft natural studio daylight across matte archival cardstock (pure monochrome).
+  vec2 lightOffset = (uv - vec2(0.36, 0.24)) * vec2(aspect * 0.65, 1.0);
+  float daylight = exp(-dot(lightOffset, lightOffset) * 1.15);
+  vec2 edgeDist = (uv - 0.5) * 2.0;
+  float edgeFalloff = dot(edgeDist, edgeDist) * 0.012;
+  float backdrop = 0.952 + daylight * 0.022 - edgeFalloff;
 
-  vec2 dKey = (uv - keyCenter) * vec2(aspect * 0.65, 1.0);
-  float studioLight = exp(-dot(dKey, dKey) * 2.0);
-  float backdrop = 0.945 + studioLight * 0.045;
+  // Exact bybang.co (codrops-shader-on-scroll) signed-circle simplex grain dispersion:
+  // keeps a crisp focus window under the pointer while dispersing surrounding edges into fine stippled particles.
+  float circle = 1.0 - length((uv - uPointer) * vec2(1.0, 1.0 / aspect)) * 15.0;
+  float pointerDistancePx = length((uv - uPointer) * uRectSize);
+  float focusMask = smoothstep(14.0, 48.0, pointerDistancePx);
+  float displacement = circle * snoise(gl_FragCoord.xy) * 0.0028 * uHover * focusMask;
 
-  // Ultra-subtle monochrome paper light-veil drift.
-  float drift = smoothNoise(uv * vec2(aspect * 2.4, 2.4) + vec2(pointer.w * 0.07, -pointer.w * 0.04));
-  backdrop += (drift - 0.5) * 0.016;
+  vec2 localUv = uv + vec2(displacement, -displacement);
 
-  // Frame portrait cleanly so solid shoulders sit grounded at the bottom edge.
+  // Frame portrait cleanly on the right (desktop) or centered (mobile) without warping shape.
+  float targetCenterX = mix(0.5, uFocusX, landscape);
   float drawHeight = mix(1.12, 1.26, landscape);
   float drawWidth = drawHeight * imgAspect / aspect;
-  vec2 parallax = (pointer.xy - 0.5) * vec2(0.012, 0.007) * pointer.z;
-  vec2 pUv = vec2(
-    (uv.x - targetCenterX - parallax.x) / drawWidth + 0.5,
-    (uv.y - mix(0.02, 0.01, landscape) - parallax.y) / drawHeight
+  vec2 sampleUv = vec2(
+    (localUv.x - targetCenterX) / drawWidth + 0.5,
+    (localUv.y - mix(0.02, 0.01, landscape)) / drawHeight
   );
-
-  // Subtle monochrome refraction ripple near pointer on hover.
-  vec2 pDelta = (uv - pointer.xy) * vec2(aspect, 1.0);
-  float pDist = length(pDelta);
-  float spot = exp(-pDist * pDist * 6.0) * pointer.z;
-  vec2 subtleWarp = normalize(pDelta + 1e-4) * sin(pDist * 14.0 - pointer.w * 1.4) * 0.0014 * spot;
-  vec2 sampleUv = pUv + subtleWarp;
 
   float inside =
     step(0.0, sampleUv.x) * step(sampleUv.x, 1.0) *
     step(0.0, sampleUv.y) * step(sampleUv.y, 1.0);
-
   vec4 tex = texture(portrait, clamp(sampleUv, 0.0, 1.0));
   float alpha = tex.a * inside;
   vec3 straight = tex.rgb / max(tex.a, 0.001);
-
-  // Pure silver-gelatin monochrome tone mapping (zero color).
   float luma = dot(straight, vec3(0.299, 0.587, 0.114));
-  float toned = mix(luma, luma * luma * (3.0 - 2.0 * luma), 0.3);
-  toned = clamp(toned * 1.03 - 0.01, 0.0, 1.0);
+  float toned = clamp(mix(luma, luma * luma * (3.0 - 2.0 * luma), 0.24) * 1.02, 0.0, 1.0);
 
-  // Delicate architectural micro-halftone paper texture in mid-tones on hover.
-  vec2 pixel = gl_FragCoord.xy;
-  float dotPattern = sin(pixel.x * 0.85) * sin(pixel.y * 0.85);
-  float midBand = smoothstep(0.12, 0.42, toned) * (1.0 - smoothstep(0.58, 0.88, toned));
-  toned += dotPattern * 0.015 * midBand * (0.25 + 0.75 * spot);
-  toned = clamp(toned + spot * 0.035 * (1.0 - toned), 0.0, 1.0);
-
-  // Composite portrait seamlessly onto bright white studio paper.
   float tone = mix(backdrop, toned, alpha);
 
-  // Integrated white paper veil over the typography zone (left in landscape, bottom in portrait).
-  float leftVeil = (1.0 - smoothstep(0.24, 0.58, uv.x)) * landscape;
-  float lowVeil = smoothstep(0.46, 0.94, uv.y) * (1.0 - landscape);
-  float textVeil = clamp(max(leftVeil * 0.92, lowVeil * 0.94), 0.0, 0.96);
-  tone = mix(tone, 0.978 + studioLight * 0.016, textVeil);
+  // Subtle bright gallery-paper veil over the text zone so resting credentials and hover bio stay effortlessly legible.
+  float leftVeil = (1.0 - smoothstep(0.24, 0.56, uv.x)) * landscape;
+  float lowVeil = smoothstep(0.48, 0.94, uv.y) * (1.0 - landscape);
+  float hoverBioVeil = (1.0 - smoothstep(0.42, 0.78, uv.x)) * smoothstep(0.26, 0.56, uv.y) * landscape * 0.88 * uHover;
+  float mobileHoverVeil = smoothstep(0.28, 0.62, uv.y) * (1.0 - landscape) * 0.9 * uHover;
+  float veil = clamp(max(max(leftVeil * 0.92, lowVeil * 0.94), max(hoverBioVeil, mobileHoverVeil)), 0.0, 0.95);
+  tone = mix(tone, backdrop + 0.008, veil);
 
-  // Fine monochrome archival paper grain.
-  float grain = (hash(pixel + fract(pointer.w * 0.13) * 100.0) - 0.5) * 0.02;
-  tone = clamp(tone + grain, 0.0, 1.0);
-
-  // Smooth scroll-in photographic exposure developing from bright paper white.
-  float exposure = smoothstep(0.0, 1.0, reveal);
-  tone = mix(0.97, tone, exposure);
+  // Understated static cotton-paper tooth, subtle fiber, and fine mineral grain
+  // so the portrait and card read as one unified matte monochrome print.
+  float tooth = snoise(gl_FragCoord.xy * 0.055) * 0.0065;
+  float fiber = snoise(gl_FragCoord.xy * vec2(0.014, 0.09)) * 0.004;
+  float grain = (hash(gl_FragCoord.xy) - 0.5) * 0.024;
+  tone = clamp(tone + tooth + fiber + grain, 0.0, 1.0);
 
   fragColor = vec4(vec3(tone), 1.0);
 }`;
@@ -119,8 +121,6 @@ export type PortraitState = {
   x: number;
   y: number;
   hover: number;
-  time: number;
-  reveal: number;
 };
 
 export function createPortraitShader(canvas: HTMLCanvasElement, image: HTMLImageElement, focusX = 0.68) {
@@ -175,11 +175,11 @@ export function createPortraitShader(canvas: HTMLCanvasElement, image: HTMLImage
   gl.generateMipmap(gl.TEXTURE_2D);
 
   const uPortrait = gl.getUniformLocation(program, "portrait");
-  const uResolution = gl.getUniformLocation(program, "resolution");
-  const uImageSize = gl.getUniformLocation(program, "imageSize");
-  const uPointer = gl.getUniformLocation(program, "pointer");
-  const uReveal = gl.getUniformLocation(program, "reveal");
-  const uFocusX = gl.getUniformLocation(program, "focusX");
+  const uRectSize = gl.getUniformLocation(program, "uRectSize");
+  const uImageSize = gl.getUniformLocation(program, "uImageSize");
+  const uPointer = gl.getUniformLocation(program, "uPointer");
+  const uHover = gl.getUniformLocation(program, "uHover");
+  const uFocusX = gl.getUniformLocation(program, "uFocusX");
 
   gl.uniform1i(uPortrait, 0);
   gl.uniform2f(uImageSize, image.naturalWidth || 1120, image.naturalHeight || 1340);
@@ -193,11 +193,11 @@ export function createPortraitShader(canvas: HTMLCanvasElement, image: HTMLImage
       if (canvas.width !== pw) canvas.width = pw;
       if (canvas.height !== ph) canvas.height = ph;
       gl.viewport(0, 0, canvas.width, canvas.height);
-      gl.uniform2f(uResolution, canvas.width, canvas.height);
+      gl.uniform2f(uRectSize, width, height);
     },
     draw(state: PortraitState) {
-      gl.uniform4f(uPointer, state.x, state.y, state.hover, state.time);
-      gl.uniform1f(uReveal, state.reveal);
+      gl.uniform2f(uPointer, state.x, state.y);
+      gl.uniform1f(uHover, state.hover);
       gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
     },
     destroy() {

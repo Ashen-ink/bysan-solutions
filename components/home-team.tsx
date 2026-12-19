@@ -7,7 +7,7 @@ const partners = [
     english: "TINGWEI XU",
     role: "彼山合伙人 · 执行董事",
     photo: "/images/team/xutingwei.png",
-    focusX: 0.67,
+    focusX: 0.68,
     credentials: ["LEED AP BD+C 绿色建筑认证", "Asso. AIA 美国建筑师学会联合会员", "美国宾夕法尼亚大学建筑学硕士"],
     bio: [
       "毕业于美国宾夕法尼亚大学，曾在美国西海岸多家国际知名建筑事务所从事建筑设计及城市研究。",
@@ -19,7 +19,7 @@ const partners = [
     english: "CHENGE WANG",
     role: "策划董事",
     photo: "/images/team/wangchenge.png",
-    focusX: 0.69,
+    focusX: 0.7,
     credentials: ["美国加州大学 UCLA 建筑学硕士", "LEED AP BD+C", "资深商业主题 / 策划 / 运营研究人士"],
     bio: [
       "于 UCLA 毕业后在洛杉矶从事商业项目设计多年，回国后积极探索商业策划、研究与设计领域。",
@@ -46,13 +46,15 @@ export default function HomeTeam() {
               <h3 data-reveal="line">{person.name}<span lang="en">{person.english}</span></h3>
               <p className="partner-role" data-reveal="copy">{person.role}</p>
             </div>
-            <ul className="partner-credentials" data-reveal="copy">
-              {person.credentials.map(item => <li key={item}>{item}</li>)}
-            </ul>
+            <div className="partner-slot">
+              <ul className="partner-credentials" data-reveal="copy">
+                {person.credentials.map(item => <li key={item}>{item}</li>)}
+              </ul>
+              <div className="partner-bio">
+                {person.bio.map(paragraph => <p key={paragraph}>{paragraph}</p>)}
+              </div>
+            </div>
           </PartnerPortrait>
-          <div className="partner-bio" data-reveal="copy">
-            {person.bio.map(paragraph => <p key={paragraph}>{paragraph}</p>)}
-          </div>
         </article>
       ))}
     </section>

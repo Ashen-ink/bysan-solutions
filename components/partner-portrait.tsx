@@ -4,7 +4,23 @@ import Image from "next/image";
 import { useEffect, useRef, type ReactNode } from "react";
 import { createPortraitShader, type PortraitState } from "@/lib/gl/portrait-shader";
 
-const revealDuration = 1.15;
+const hoverDurationMs = 600;
+
+// Exact cubic-bezier(0.4, 0, 0.2, 1) matching bybang.co's hover transition.
+function easeStandard(t: number) {
+  if (t <= 0) return 0;
+  if (t >= 1) return 1;
+  let u = t;
+  for (let i = 0; i < 5; i++) {
+    const inv = 1 - u;
+    const x = 3 * inv * inv * u * 0.4 + 3 * inv * u * u * 0.2 + u * u * u;
+    const dx = 3 * inv * inv * 0.4 + 6 * inv * u * (0.2 - 0.4) + 3 * u * u * (1 - 0.2);
+    if (Math.abs(dx) < 1e-5) break;
+    u = Math.max(0, Math.min(1, u - (x - t) / dx));
+  }
+  const inv = 1 - u;
+  return 3 * inv * u * u + u * u * u;
+}
 
 export default function PartnerPortrait({
   src,
@@ -32,21 +48,34 @@ export default function PartnerPortrait({
     let canvas: HTMLCanvasElement | null = null;
     let sizing: ResizeObserver | null = null;
     let visible = false;
-    let entered = false;
     let frame = 0;
     let previous = 0;
-    let elapsed = reduced.matches ? revealDuration : 0;
 
-    const state: PortraitState = {
-      x: 0.65,
-      y: 0.38,
-      hover: 0,
-      time: 0,
-      reveal: reduced.matches ? 1 : 0,
+    const state: PortraitState = { x: 0.5, y: 0.5, hover: 0 };
+    let targetX = 0.5;
+    let targetY = 0.5;
+    let hovered = false;
+    let pinned = false;
+    let focused = false;
+    let transitionFrom = 0;
+    let transitionTo = 0;
+    let transitionStart = 0;
+
+    const isActive = () => hovered || pinned || focused;
+
+    const startHoverTransition = () => {
+      const next = isActive() ? 1 : 0;
+      stage.dataset.active = next ? "true" : "false";
+      if (next === transitionTo) return;
+      transitionFrom = state.hover;
+      transitionTo = next;
+      transitionStart = performance.now();
+      if (!next) {
+        targetX = 0.5;
+        targetY = 0.5;
+      }
+      requestDraw();
     };
-    let targetX = state.x;
-    let targetY = state.y;
-    let targetHover = 0;
 
     const requestDraw = () => {
       if (!frame && visible && renderer && !document.hidden) {
@@ -58,27 +87,30 @@ export default function PartnerPortrait({
     const render = (now: number) => {
       frame = 0;
       if (!renderer || !visible || document.hidden) return;
-      const dt = Math.min(0.05, Math.max(0.001, (now - previous) / 1000));
+      const dt = Math.min(100, Math.max(0.5, now - previous));
       previous = now;
 
-      if (entered && elapsed < revealDuration) {
-        elapsed = Math.min(revealDuration, elapsed + dt);
+      if (reduced.matches) {
+        state.hover = transitionTo;
+        state.x = targetX;
+        state.y = targetY;
+      } else {
+        if (state.hover !== transitionTo) {
+          const progress = Math.min(1, (now - transitionStart) / hoverDurationMs);
+          state.hover = transitionFrom + (transitionTo - transitionFrom) * easeStandard(progress);
+          if (progress >= 1) state.hover = transitionTo;
+        }
+        // Frame-rate-independent pointer damping matching bybang.co (0.84 per 16.67ms).
+        const damp = 1 - Math.pow(0.84, dt / 16.67);
+        state.x += (targetX - state.x) * damp;
+        state.y += (targetY - state.y) * damp;
       }
-      state.reveal = reduced.matches ? 1 : 1 - (1 - Math.min(1, elapsed / revealDuration)) ** 3;
-
-      const follow = 1 - Math.exp(-dt * 8);
-      state.x += (targetX - state.x) * follow;
-      state.y += (targetY - state.y) * follow;
-      state.hover += (targetHover - state.hover) * (1 - Math.exp(-dt * (targetHover ? 6.5 : 4.5)));
-      if (!reduced.matches) state.time += dt * (0.28 + state.hover * 0.85);
 
       renderer.draw(state);
 
-      const moving =
-        Math.abs(targetX - state.x) +
-        Math.abs(targetY - state.y) +
-        Math.abs(targetHover - state.hover);
-      if (state.reveal < 1 || targetHover > 0 || moving > 0.0015) {
+      const hoverMoving = state.hover !== transitionTo;
+      const pointerMoving = Math.abs(targetX - state.x) + Math.abs(targetY - state.y) > 0.0008;
+      if (!reduced.matches && (hoverMoving || pointerMoving)) {
         frame = requestAnimationFrame(render);
       }
     };
@@ -117,33 +149,66 @@ export default function PartnerPortrait({
       requestDraw();
     };
 
-    const onMove = (event: PointerEvent) => {
-      if (reduced.matches || event.pointerType === "touch") return;
+    const readPointer = (event: PointerEvent) => {
       const rect = stage.getBoundingClientRect();
-      targetX = Math.max(0, Math.min(1, (event.clientX - rect.left) / rect.width));
-      targetY = Math.max(0, Math.min(1, (event.clientY - rect.top) / rect.height));
-      if (state.hover < 0.005) {
-        state.x = targetX;
-        state.y = targetY;
+      return {
+        x: Math.max(0, Math.min(1, (event.clientX - rect.left) / rect.width)),
+        y: Math.max(0, Math.min(1, (event.clientY - rect.top) / rect.height)),
+      };
+    };
+
+    const onEnter = (event: PointerEvent) => {
+      if (event.pointerType === "touch") return;
+      const pos = readPointer(event);
+      targetX = pos.x;
+      targetY = pos.y;
+      if (state.hover < 0.01) {
+        state.x = pos.x;
+        state.y = pos.y;
       }
-      targetHover = 1;
-      requestDraw();
+      hovered = true;
+      startHoverTransition();
+    };
+
+    const onMove = (event: PointerEvent) => {
+      if (event.pointerType === "touch") return;
+      const pos = readPointer(event);
+      targetX = pos.x;
+      targetY = pos.y;
+      if (!hovered) {
+        hovered = true;
+        startHoverTransition();
+      } else {
+        requestDraw();
+      }
     };
 
     const onLeave = () => {
-      if (!targetHover) return;
-      targetHover = 0;
-      requestDraw();
+      hovered = false;
+      startHoverTransition();
     };
 
-    const onMotionChange = () => {
-      if (reduced.matches) {
-        elapsed = revealDuration;
-        targetHover = 0;
-        state.hover = 0;
-        state.reveal = 1;
+    const onTap = (event: PointerEvent) => {
+      if (event.pointerType !== "touch") return;
+      const pos = readPointer(event);
+      pinned = !pinned;
+      if (pinned) {
+        targetX = pos.x;
+        targetY = pos.y;
       }
-      requestDraw();
+      startHoverTransition();
+    };
+
+    const onFocus = () => {
+      focused = true;
+      targetX = 0.72;
+      targetY = 0.36;
+      startHoverTransition();
+    };
+
+    const onBlur = () => {
+      focused = false;
+      startHoverTransition();
     };
 
     const preload = new IntersectionObserver(
@@ -159,21 +224,28 @@ export default function PartnerPortrait({
     const visibility = new IntersectionObserver(
       ([entry]) => {
         visible = entry.isIntersecting;
-        if (entry.intersectionRatio >= 0.15) entered = true;
-        if (!visible) onLeave();
+        if (!visible && hovered) {
+          hovered = false;
+          startHoverTransition();
+        }
         requestDraw();
       },
-      { threshold: [0, 0.15] },
+      { threshold: 0 },
     );
 
+    stage.dataset.active = "false";
     preload.observe(stage);
     visibility.observe(stage);
+    stage.addEventListener("pointerenter", onEnter, { signal });
     stage.addEventListener("pointermove", onMove, { signal });
     stage.addEventListener("pointerleave", onLeave, { signal });
     stage.addEventListener("pointercancel", onLeave, { signal });
+    stage.addEventListener("pointerup", onTap, { signal });
+    stage.addEventListener("focus", onFocus, { signal });
+    stage.addEventListener("blur", onBlur, { signal });
     window.addEventListener("blur", onLeave, { signal });
     document.addEventListener("visibilitychange", requestDraw, { signal });
-    reduced.addEventListener("change", onMotionChange, { signal });
+    reduced.addEventListener("change", requestDraw, { signal });
 
     return () => {
       controller.abort();
@@ -184,11 +256,12 @@ export default function PartnerPortrait({
       renderer?.destroy();
       canvas?.remove();
       delete stage.dataset.shader;
+      delete stage.dataset.active;
     };
   }, [focusX, src]);
 
   return (
-    <div ref={stageRef} className="partner-stage">
+    <div ref={stageRef} className="partner-stage" tabIndex={0}>
       <Image
         ref={imageRef}
         className="partner-fallback"
