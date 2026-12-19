@@ -55,16 +55,12 @@ export default function PartnerPortrait({
     let targetX = 0.5;
     let targetY = 0.5;
     let hovered = false;
-    let pinned = false;
-    let focused = false;
     let transitionFrom = 0;
     let transitionTo = 0;
     let transitionStart = 0;
 
-    const isActive = () => hovered || pinned || focused;
-
     const startHoverTransition = () => {
-      const next = isActive() ? 1 : 0;
+      const next = hovered ? 1 : 0;
       stage.dataset.active = next ? "true" : "false";
       if (next === transitionTo) return;
       transitionFrom = state.hover;
@@ -188,29 +184,6 @@ export default function PartnerPortrait({
       startHoverTransition();
     };
 
-    const onTap = (event: PointerEvent) => {
-      if (event.pointerType !== "touch") return;
-      const pos = readPointer(event);
-      pinned = !pinned;
-      if (pinned) {
-        targetX = pos.x;
-        targetY = pos.y;
-      }
-      startHoverTransition();
-    };
-
-    const onFocus = () => {
-      focused = true;
-      targetX = 0.72;
-      targetY = 0.36;
-      startHoverTransition();
-    };
-
-    const onBlur = () => {
-      focused = false;
-      startHoverTransition();
-    };
-
     const preload = new IntersectionObserver(
       ([entry]) => {
         if (!entry.isIntersecting) return;
@@ -240,9 +213,6 @@ export default function PartnerPortrait({
     stage.addEventListener("pointermove", onMove, { signal });
     stage.addEventListener("pointerleave", onLeave, { signal });
     stage.addEventListener("pointercancel", onLeave, { signal });
-    stage.addEventListener("pointerup", onTap, { signal });
-    stage.addEventListener("focus", onFocus, { signal });
-    stage.addEventListener("blur", onBlur, { signal });
     window.addEventListener("blur", onLeave, { signal });
     document.addEventListener("visibilitychange", requestDraw, { signal });
     reduced.addEventListener("change", requestDraw, { signal });
@@ -261,7 +231,7 @@ export default function PartnerPortrait({
   }, [focusX, src]);
 
   return (
-    <div ref={stageRef} className="partner-stage" tabIndex={0}>
+    <div ref={stageRef} className="partner-stage">
       <Image
         ref={imageRef}
         className="partner-fallback"
