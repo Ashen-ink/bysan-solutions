@@ -60,7 +60,7 @@
    space so neither the layout nor the camera jumps at a chapter change. */
 .approach[data-running] {
   display: grid;
-  grid-template-rows: auto 1355svh;
+  grid-template-rows: auto 820svh;
   grid-template-columns: minmax(0, 1fr);
 }
 .approach[data-running] .approach-stage {

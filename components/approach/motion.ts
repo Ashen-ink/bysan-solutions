@@ -5,42 +5,42 @@ import { createPlates } from "./stills";
 import { floorEdge, site, step, upstairs } from "./step";
 
 const fullFrame = { x: 0.5, y: 0.5, w: 1, h: 1 };
-const plotArrival = 1.84;
-const strategyStart = 1.86;
-const strategyReady = 2.54;
-const slabStart = 2.94;
-const planReady = 4.74;
-const planAtRight = 5.32;
+const plotArrival = 1.25;
+const strategyStart = 1.25;
+const strategyReady = 1.75;
+const slabStart = 1.95;
+const planReady = 3.35;
+const planAtRight = 3.85;
 
 const range = (value: number, from: number, to: number) => Math.max(0, Math.min(1, (value - from) / (to - from)));
 
-// One continuous reading strip: each milestone brings the next full-height
-// chapter through the middle of the column, without swapping text in place.
+// One continuous reading strip driven directly by global scroll:
+// the final chapter arrives at 1:1 scroll speed right as the sticky stage
+// releases (t = 7.2), so it keeps scrolling upward seamlessly with no pause.
 function readingPosition(t: number) {
-  return 1 - range(t, planAtRight, 6.72) - range(t, 6.72, 8.78) - range(t, 8.78, 11);
+  return 1 - range(t, planAtRight, 4.85) - range(t, 4.85, 6.2) - range(t, 6.2, 7.2);
 }
 
 // Each text block leaves before the next opens in the same reading space.
 // The final chapter remains visible until the sticky stage scrolls away.
 const reading: Record<ApproachChapter, [enter: number, ready: number, leave?: number, gone?: number]> = {
-  research: [-1, 0, 1.04, 1.24],
+  research: [-1, 0, 0.55, 0.85],
   strategy: [strategyStart, strategyReady, slabStart, planReady],
-  agreement: [planAtRight, 5.48, 5.78, 5.96],
-  design: [5.96, 6.24, 9.22, 9.45],
-  operations: [9.45, 9.78],
+  agreement: [planAtRight, 4.05, 4.85, 5.05],
+  design: [5.05, 5.25, 6.2, 6.4],
+  operations: [6.4, 6.65],
 };
 
-// Short rests at the vacant lot, agreed ground-floor plan and open section.
-// The site stays centred until the slab has swept away the strategy copy.
+// Direct 1:1 scroll timeline (smoothing is handled globally by Lenis).
 function sceneAt(t: number) {
   return (
-    -0.45 * (1 - step(t, 0, 0.18)) +
-    site.reading * step(t, 0.18, plotArrival) +
+    -0.45 * (1 - step(t, 0, 0.14)) +
+    site.reading * step(t, 0.14, plotArrival) +
     (1 - site.reading) * range(t, slabStart, planReady) +
-    (upstairs - 1) * step(t, 5.66, 6.35) +
-    (1.54 - upstairs) * step(t, 6.7, 7.96) +
-    0.46 * step(t, 8.59, 9.68) +
-    step(t, 9.68, 11.67)
+    (upstairs - 1) * step(t, 4.05, 4.65) +
+    (1.54 - upstairs) * step(t, 4.85, 5.65) +
+    0.46 * step(t, 5.8, 6.45) +
+    step(t, 6.45, 7.2)
   );
 }
 
@@ -85,11 +85,8 @@ function play(root: HTMLElement) {
   let frame = 0,
     resizing = true,
     visible = false;
-  let displayed = Number.NaN,
-    lastShift = Number.NaN,
-    readingOffset = 1,
-    previousTime = 0,
-    previousScroll = Number.NaN;
+  let lastProgress = Number.NaN,
+    lastShift = Number.NaN;
   const request = () => {
     if (!frame && visible) frame = requestAnimationFrame(render);
   };
@@ -98,7 +95,7 @@ function play(root: HTMLElement) {
     request();
   };
 
-  function render(now = performance.now()) {
+  function render() {
     frame = 0;
     const bounds = root.getBoundingClientRect();
     if (resizing) {
@@ -125,7 +122,8 @@ function play(root: HTMLElement) {
       strategy.style.setProperty("--plot-y", `${art.offsetTop + plot.y}px`);
       strategy.style.setProperty("--plot-width", `${site.width * camera.scale * 0.84}px`);
       drawing?.resize();
-      displayed = Number.NaN;
+      lastProgress = Number.NaN;
+      lastShift = Number.NaN;
     }
 
     const y = Math.max(-bounds.top, 0);
@@ -135,94 +133,49 @@ function play(root: HTMLElement) {
       y > 0 && y < introHeight ? `linear-gradient(transparent ${readingStart}px, #000 ${readingStart + 18}px)` : "";
 
     const t = Math.max(0, -stageTop / height);
-    const target = sceneAt(t);
-    const jumped = Math.abs(t - previousScroll) > 1;
-    previousScroll = t;
-
-    // Dampen wheel notches without a spring. Geometry, people, shadows and
-    // the lens sample the same instant, even when scrolling in reverse.
-    const needsPaint = target !== displayed;
-    const elapsed = Math.min(32, Math.max(1, now - previousTime));
-    previousTime = now;
-    const delta = target - displayed;
-    if (jumped || !Number.isFinite(delta) || Math.abs(delta) < 0.00008 || stageTop >= 0 || bounds.bottom <= 0) {
-      displayed = target;
-    } else if (needsPaint) {
-      const amount = Math.abs(delta) * (1 - Math.exp(-elapsed / 72));
-      const limit = Math.max(elapsed * 0.0036, Math.abs(delta) - 0.64);
-      const next = displayed + Math.sign(delta) * Math.min(amount, limit);
-      // Even a full wheel notch must pass through the staggered arrivals.
-      const stride = elapsed * 0.00105;
-      displayed = next > 2 && delta > 0
-        ? Math.min(next, Math.max(2, displayed) + stride)
-        : displayed > 2 && delta < 0
-          ? Math.max(next, displayed - stride)
-          : next;
-      request();
-    }
+    const progress = sceneAt(t);
     const onPlot = rightFrame !== fullFrame;
-    // The plan can finish after the scroll has already reached the end of the
-    // rightward move. Ease the camera separately so that catch-up can't turn
-    // the pan and zoom into a cut.
-    const shiftTarget = onPlot && displayed >= 1 ? step(t, planReady, planAtRight) : 0;
-    let shift = shiftTarget;
-    if (onPlot && Number.isFinite(lastShift) && stageTop < 0 && bounds.bottom > 0) {
-      const remaining = shiftTarget - lastShift;
-      if (Math.abs(remaining) > 0.001) {
-        const travel = Math.min(Math.abs(remaining) * (1 - Math.exp(-elapsed / 100)), elapsed / 850);
-        shift = lastShift + Math.sign(remaining) * travel;
-        request();
-      }
-    }
+    const shift = onPlot ? step(t, planReady, planAtRight) : 0;
+
     if (onPlot) {
-      const targetOffset = shift === 1 ? readingPosition(t) : 1;
-      const distance = targetOffset - readingOffset;
-      // Catch up in the same scroll direction without teleporting the text
-      // when a fast gesture gets ahead of the camera.
-      if (Math.abs(distance) > 0.001 && stageTop < 0 && bounds.bottom > 0) {
-        const travel = Math.min(Math.abs(distance) * (1 - Math.exp(-elapsed / 70)), elapsed / 660);
-        readingOffset += Math.sign(distance) * travel;
-        request();
-      } else {
-        readingOffset = targetOffset;
+      const position = String(readingPosition(t));
+      if (track.style.getPropertyValue("--reading-position") !== position) {
+        track.style.setProperty("--reading-position", position);
       }
-      const position = String(readingOffset);
-      if (track.style.getPropertyValue("--reading-position") !== position) track.style.setProperty("--reading-position", position);
     }
+
     chapters.forEach((chapter, index) => {
       const key = approachOrder[index];
       const [enter, ready, leave, gone] = reading[key];
       const besideBuilding = key === "agreement" || key === "design" || key === "operations";
       if (besideBuilding && onPlot) return;
-      const arrived =
-        key !== "strategy"
-          ? 1
-          : step(displayed, site.reading - 0.05, site.reading - 0.005) * (1 - step(shift, 0, 0.05));
       const exit =
         key === "strategy" && onPlot
-          ? Number(displayed < 1)
+          ? Number(t < planReady)
           : leave !== undefined && gone !== undefined
             ? 1 - step(t, leave, gone)
             : 1;
-      const ink = String(step(t, enter, ready) * arrived * exit);
+      const ink = String(step(t, enter, ready) * exit);
       if (chapter.style.getPropertyValue("--chapter-ink") !== ink) chapter.style.setProperty("--chapter-ink", ink);
     });
-    if (!needsPaint && shift === lastShift) return;
+
+    if (progress === lastProgress && shift === lastShift) return;
+    lastProgress = progress;
     lastShift = shift;
     const view = {
       ...fullFrame,
       x: fullFrame.x + (rightFrame.x - fullFrame.x) * shift,
       w: fullFrame.w + (rightFrame.w - fullFrame.w) * shift,
     };
-    drawing?.paint(displayed, view);
+    drawing?.paint(progress, view);
 
-    if (onPlot && displayed < site.reading) {
+    if (onPlot && progress < site.reading) {
       strategy.style.setProperty("--plot-wipe", "0px");
-    } else if (onPlot && displayed <= 1) {
+    } else if (onPlot && progress <= 1) {
       const camera = cameraAt(site.reading, art.clientWidth, art.clientHeight, fullFrame);
       // The slab rises from the bottom of the overhead plan. Clip each line
       // at that same edge without resizing or reflowing the text.
-      const edge = art.offsetTop + camera.project([site.x, floorEdge(displayed), 0.008]).y;
+      const edge = art.offsetTop + camera.project([site.x, floorEdge(progress), 0.008]).y;
       const bottom = Math.max(0, Math.min(strategy.offsetHeight, strategy.offsetTop + strategy.offsetHeight / 2 - edge));
       strategy.style.setProperty("--plot-wipe", `${bottom}px`);
     }
