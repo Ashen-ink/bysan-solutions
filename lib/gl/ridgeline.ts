@@ -1,11 +1,12 @@
 const columns = 440;
 const rows = 144;
+export const minTerrainAspect = 2.4;
 
 const vertexShader = `#version 300 es
 precision highp float;
 layout(location = 0) in vec3 position;
 uniform vec4 pointer;
-uniform vec3 view;
+uniform vec4 view;
 out float depth;
 out float level;
 out float light;
@@ -26,7 +27,7 @@ void main() {
   depth = z;
   level = y;
   light = pressure * .42;
-  gl_Position = vec4(x * 2.0 - 1.0, 1.0 - y * 2.0, .9 - z * 1.8, 1.0);
+  gl_Position = vec4((x - .5) * 2.0 * view.w, 1.0 - y * 2.0, .9 - z * 1.8, 1.0);
 }`;
 
 const fragmentShader = `#version 300 es
@@ -107,11 +108,12 @@ function createSurface() {
   return positions;
 }
 
-function createStrips() {
-  const strips = new Uint16Array((rows - 1) * (columns * 2 + 1));
+function createStrips(startColumn = 0, endColumn = columns - 1) {
+  const span = endColumn - startColumn + 1;
+  const strips = new Uint16Array((rows - 1) * (span * 2 + 1));
   let offset = 0;
   for (let j = 0; j < rows - 1; j++) {
-    for (let i = 0; i < columns; i++) {
+    for (let i = startColumn; i <= endColumn; i++) {
       strips[offset++] = j * columns + i;
       strips[offset++] = (j + 1) * columns + i;
     }
@@ -159,9 +161,23 @@ export function createRidges(canvas: HTMLCanvasElement) {
   gl.enableVertexAttribArray(0);
   gl.vertexAttribPointer(0, 3, gl.FLOAT, false, 0, 0);
   const indices = gl.createBuffer();
-  const strips = createStrips();
   gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, indices);
-  gl.bufferData(gl.ELEMENT_ARRAY_BUFFER, strips, gl.STATIC_DRAW);
+  let startColumn = -1;
+  let endColumn = -1;
+  let indexCount = 0;
+  let stageAspect = minTerrainAspect;
+  let xScale = 1;
+
+  const syncStrips = (nextStart: number, nextEnd: number) => {
+    if (nextStart === startColumn && nextEnd === endColumn) return;
+    startColumn = nextStart;
+    endColumn = nextEnd;
+    const strips = createStrips(startColumn, endColumn);
+    indexCount = strips.length;
+    gl.bufferData(gl.ELEMENT_ARRAY_BUFFER, strips, gl.STATIC_DRAW);
+  };
+  syncStrips(0, columns - 1);
+
   const pointer = gl.getUniformLocation(program, "pointer");
   const view = gl.getUniformLocation(program, "view");
   const density = gl.getUniformLocation(program, "density");
@@ -175,12 +191,19 @@ export function createRidges(canvas: HTMLCanvasElement) {
       if (canvas.height !== pixelHeight) canvas.height = pixelHeight;
       gl.viewport(0, 0, canvas.width, canvas.height);
       gl.uniform1f(density, ratio);
+      const stageWidth = Math.max(width, height * minTerrainAspect);
+      xScale = stageWidth / width;
+      stageAspect = stageWidth / height;
+      const halfVisible = .5 / xScale + .08;
+      const nextStart = Math.max(0, Math.floor(((.5 - halfVisible + .06) / 1.12) * (columns - 1)));
+      const nextEnd = Math.min(columns - 1, Math.ceil(((.5 + halfVisible + .06) / 1.12) * (columns - 1)));
+      syncStrips(nextStart, nextEnd);
     },
     draw(motion: RidgeMotion) {
       gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
       gl.uniform4f(pointer, motion.x, motion.y, motion.strength, motion.velocity);
-      gl.uniform3f(view, motion.time, motion.reveal, canvas.width / canvas.height);
-      gl.drawElements(gl.TRIANGLE_STRIP, strips.length, gl.UNSIGNED_SHORT, 0);
+      gl.uniform4f(view, motion.time, motion.reveal, stageAspect, xScale);
+      gl.drawElements(gl.TRIANGLE_STRIP, indexCount, gl.UNSIGNED_SHORT, 0);
     },
     destroy() {
       gl.deleteProgram(program);

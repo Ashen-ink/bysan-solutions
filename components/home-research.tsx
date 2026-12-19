@@ -86,8 +86,8 @@ export default function HomeResearch() {
               {["prev", "next"].map(direction => (
                 <button key={direction} type="button" className={"splide__arrow splide__arrow--" + direction}
                   aria-label={direction === "prev" ? "上一页" : "下一页"}>
-                  <svg width="38" height="18" viewBox="0 0 38 18" fill="none" stroke="currentColor" strokeWidth="1" aria-hidden="true">
-                    <path d="M.75 9H36.5M28.5 1L36.5 9L28.5 17" vectorEffect="non-scaling-stroke" />
+                  <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                    <path d="M6.25 3.75L10.5 8L6.25 12.25" />
                   </svg>
                 </button>
               ))}

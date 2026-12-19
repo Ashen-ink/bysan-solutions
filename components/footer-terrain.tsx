@@ -3,7 +3,7 @@
 import { useEffect, useRef } from "react";
 import Image from "next/image";
 import { brand } from "@/lib/brand";
-import { createRidges, drawStill, type RidgeMotion } from "@/lib/gl/ridgeline";
+import { createRidges, drawStill, minTerrainAspect, type RidgeMotion } from "@/lib/gl/ridgeline";
 
 const entranceDuration = 2.1;
 const revealThreshold = .26;
@@ -50,7 +50,8 @@ function mountTerrain(root: HTMLElement, signal: AbortSignal) {
   function move(event: PointerEvent) {
     if (reduced.matches || !terrain || !visible) return;
     const rect = root.getBoundingClientRect();
-    const x = (event.clientX - rect.left) / rect.width;
+    const stageWidth = Math.max(rect.width, rect.height * minTerrainAspect);
+    const x = .5 + (event.clientX - rect.left - rect.width / 2) / stageWidth;
     const y = (event.clientY - rect.top) / rect.height;
     if (targetStrength && targetX === x && targetY === y) return;
     targetX = x;

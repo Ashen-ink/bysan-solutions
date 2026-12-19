@@ -6,24 +6,28 @@ import { floorEdge, site, step, upstairs } from "./step";
 
 const fullFrame = { x: 0.5, y: 0.5, w: 1, h: 1 };
 const plotArrival = 1.84;
-const slabStart = 2.4;
-const planReady = 3.14;
-const planAtRight = 3.72;
+const strategyStart = 1.86;
+const strategyReady = 2.54;
+const slabStart = 2.94;
+const planReady = 4.74;
+const planAtRight = 5.32;
+
+const range = (value: number, from: number, to: number) => Math.max(0, Math.min(1, (value - from) / (to - from)));
 
 // One continuous reading strip: each milestone brings the next full-height
 // chapter through the middle of the column, without swapping text in place.
 function readingPosition(t: number) {
-  const range = (from: number, to: number) => Math.max(0, Math.min(1, (t - from) / (to - from)));
-  return 1 - range(planAtRight, 5.12) - range(5.12, 7.18) - range(7.18, 9.4) - range(9.4, 11.15);
+  return 1 - range(t, planAtRight, 6.72) - range(t, 6.72, 8.78) - range(t, 8.78, 11);
 }
 
 // Each text block leaves before the next opens in the same reading space.
-const reading: Record<ApproachChapter, [enter: number, ready: number, leave: number, gone: number]> = {
+// The final chapter remains visible until the sticky stage scrolls away.
+const reading: Record<ApproachChapter, [enter: number, ready: number, leave?: number, gone?: number]> = {
   research: [-1, 0, 1.04, 1.24],
-  strategy: [plotArrival, 2.08, slabStart, planReady],
-  agreement: [planAtRight, 3.88, 4.18, 4.36],
-  design: [4.36, 4.64, 7.62, 7.85],
-  operations: [7.85, 8.18, 10.8, 11.1],
+  strategy: [strategyStart, strategyReady, slabStart, planReady],
+  agreement: [planAtRight, 5.48, 5.78, 5.96],
+  design: [5.96, 6.24, 9.22, 9.45],
+  operations: [9.45, 9.78],
 };
 
 // Short rests at the vacant lot, agreed ground-floor plan and open section.
@@ -32,23 +36,12 @@ function sceneAt(t: number) {
   return (
     -0.45 * (1 - step(t, 0, 0.18)) +
     site.reading * step(t, 0.18, plotArrival) +
-    (1 - site.reading) * step(t, slabStart, planReady) +
-    (upstairs - 1) * step(t, 4.06, 4.75) +
-    (1.54 - upstairs) * step(t, 5.1, 6.36) +
-    0.46 * step(t, 6.99, 8.08) +
-    step(t, 8.08, 10.07)
+    (1 - site.reading) * range(t, slabStart, planReady) +
+    (upstairs - 1) * step(t, 5.66, 6.35) +
+    (1.54 - upstairs) * step(t, 6.7, 7.96) +
+    0.46 * step(t, 8.59, 9.68) +
+    step(t, 9.68, 11.67)
   );
-}
-
-function setInk(node: HTMLElement | null | undefined, top = 1, end = 0, height = 0) {
-  if (!node) return;
-  if (end <= top || height === 0 || top > 0.47) {
-    node.style.removeProperty("--paper-top");
-    node.style.removeProperty("--paper-bottom");
-    return;
-  }
-  node.style.setProperty("--paper-top", top * height + "px");
-  node.style.setProperty("--paper-bottom", end * height + "px");
 }
 
 function play(root: HTMLElement) {
@@ -57,7 +50,6 @@ function play(root: HTMLElement) {
   const canvas = stage.querySelector("canvas")!;
   const intro = root.querySelector<HTMLElement>(".approach-intro")!;
   const brand = root.closest(".home-experience")?.querySelector<HTMLElement>(".brand-header");
-  const menu = root.closest(".home-experience")?.querySelector<HTMLElement>(".home-navigation");
   const plates = stage.querySelector<HTMLElement>(".approach-plates")!;
   const copy = stage.querySelector<HTMLElement>(".approach-chapters")!;
   const readingOverlay = copy.querySelector<HTMLElement>(".approach-reading")!;
@@ -138,10 +130,6 @@ function play(root: HTMLElement) {
 
     const y = Math.max(-bounds.top, 0);
     const stageTop = introHeight + bounds.top;
-    const top = Math.max(0, stageTop / height);
-    const bottom = Math.min(1, bounds.bottom / height);
-    setInk(brand, top, bottom, height);
-    setInk(menu, top, bottom, height);
     const readingStart = y + clearance;
     intro.style.maskImage =
       y > 0 && y < introHeight ? `linear-gradient(transparent ${readingStart}px, #000 ${readingStart + 18}px)` : "";
@@ -206,9 +194,17 @@ function play(root: HTMLElement) {
       const [enter, ready, leave, gone] = reading[key];
       const besideBuilding = key === "agreement" || key === "design" || key === "operations";
       if (besideBuilding && onPlot) return;
-      const arrived = key !== "strategy" || (displayed >= site.reading && shift === 0);
-      const exit = key === "strategy" && onPlot ? Number(displayed < 1) : 1 - step(t, leave, gone);
-      const ink = String(step(t, enter, ready) * Number(arrived) * exit);
+      const arrived =
+        key !== "strategy"
+          ? 1
+          : step(displayed, site.reading - 0.05, site.reading - 0.005) * (1 - step(shift, 0, 0.05));
+      const exit =
+        key === "strategy" && onPlot
+          ? Number(displayed < 1)
+          : leave !== undefined && gone !== undefined
+            ? 1 - step(t, leave, gone)
+            : 1;
+      const ink = String(step(t, enter, ready) * arrived * exit);
       if (chapter.style.getPropertyValue("--chapter-ink") !== ink) chapter.style.setProperty("--chapter-ink", ink);
     });
     if (!needsPaint && shift === lastShift) return;
@@ -220,7 +216,9 @@ function play(root: HTMLElement) {
     };
     drawing?.paint(displayed, view);
 
-    if (onPlot && displayed >= site.reading && displayed <= 1) {
+    if (onPlot && displayed < site.reading) {
+      strategy.style.setProperty("--plot-wipe", "0px");
+    } else if (onPlot && displayed <= 1) {
       const camera = cameraAt(site.reading, art.clientWidth, art.clientHeight, fullFrame);
       // The slab rises from the bottom of the overhead plan. Clip each line
       // at that same edge without resizing or reflowing the text.
@@ -257,8 +255,6 @@ function play(root: HTMLElement) {
     disposed = true;
     drawing?.destroy();
     canvas.style.removeProperty("display");
-    setInk(brand);
-    setInk(menu);
     intro.style.removeProperty("mask-image");
     stage.style.removeProperty("--approach-top");
     track.style.removeProperty("--reading-position");

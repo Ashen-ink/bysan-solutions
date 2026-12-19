@@ -60,7 +60,7 @@
    space so neither the layout nor the camera jumps at a chapter change. */
 .approach[data-running] {
   display: grid;
-  grid-template-rows: auto 1195svh;
+  grid-template-rows: auto 1355svh;
   grid-template-columns: minmax(0, 1fr);
 }
 .approach[data-running] .approach-stage {
@@ -170,7 +170,7 @@
     top: var(--plot-y, 50%);
     left: var(--plot-x, 50%);
     width: var(--plot-width, 30ic);
-    transform: translate(-50%, -50%);
+    transform: translate(-50%, calc(-50% + (1 - var(--chapter-ink, 0)) * 12px));
     clip-path: inset(0 0 var(--plot-wipe, 0px) 0);
     text-align: center;
   }

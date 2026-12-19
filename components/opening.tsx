@@ -13,7 +13,7 @@ export default function Opening({ language }: { language: HomeLanguage }) {
     const section = root.current;
     if (!section) return;
     const experience = section.closest<HTMLElement>(".home-experience")!;
-    const papers = Array.from(experience.querySelectorAll<HTMLElement>(".approach-chapters, .home-paper"));
+    const papers = Array.from(experience.querySelectorAll<HTMLElement>(".approach-stage, .home-paper"));
     const spreads = Array.from(experience.querySelectorAll<HTMLElement>("[data-white-logo]"));
     const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
     let frame = 0;
@@ -25,11 +25,16 @@ export default function Opening({ language }: { language: HomeLanguage }) {
       const reveal = Math.min(1, progress / .85);
       const cut = motion.matches ? 0 : reveal * reveal * (3 - 2 * reveal);
       const cover = top + height > 0;
-      const bounds = cover ? null : papers.filter(paper => !paper.closest(".approach[data-running]")).map(paper => paper.getBoundingClientRect())
-        .find(rect => rect.top < height && rect.bottom > 0);
-      let start = cover ? 0 : (bounds?.top ?? height);
-      let end = cover ? top + height * (1 - cut) : (bounds?.bottom ?? height);
-      if (bounds && bounds.top < height && bounds.bottom > 0) {
+      const visible = cover ? [] : papers.map(paper => paper.getBoundingClientRect())
+        .filter(rect => rect.top < height && rect.bottom > 0);
+      let start = cover ? 0 : height;
+      let end = cover ? top + height * (1 - cut) : height;
+      if (visible.length) {
+        start = visible[0].top;
+        end = visible[0].bottom;
+        for (let i = 1; i < visible.length; i++) {
+          if (visible[i].top <= end + 1) end = Math.max(end, visible[i].bottom);
+        }
         for (const spread of spreads) {
           const rect = spread.getBoundingClientRect();
           if (rect.top > 0) end = Math.min(end, rect.top);

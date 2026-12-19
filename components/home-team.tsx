@@ -39,15 +39,21 @@ export default function HomeTeam() {
       </header>
       {partners.map(person => (
         <article className="partner-profile" key={person.name}>
-          <div className="partner-portrait" data-reveal="photo">
-            <Image width={1120} height={1340} src={person.photo} alt={person.name} unoptimized />
+          <div className="partner-identity">
+            <div className="partner-portrait" data-reveal="photo">
+              <Image width={1120} height={1340} src={person.photo} alt={person.name} unoptimized />
+            </div>
+            <h3 data-reveal="line">{person.name}<span lang="en">{person.english}</span></h3>
+            <p className="partner-role" data-reveal="copy">{person.role}</p>
           </div>
-          <h3 data-reveal="line">{person.name}<span lang="en">{person.english}</span></h3>
-          <p data-reveal="copy">{person.role}</p>
-          <div className="partner-bio" data-reveal="copy">
-            {person.bio.map(paragraph => <p key={paragraph}>{paragraph}</p>)}
+          <div className="partner-details">
+            <div className="partner-bio" data-reveal="copy">
+              {person.bio.map(paragraph => <p key={paragraph}>{paragraph}</p>)}
+            </div>
+            <ul className="partner-credentials" data-reveal="copy">
+              {person.credentials.map(item => <li key={item}>{item}</li>)}
+            </ul>
           </div>
-          <ul data-reveal="copy">{person.credentials.map(item => <li key={item}>{item}</li>)}</ul>
         </article>
       ))}
     </section>
