@@ -25,7 +25,7 @@ export default function HomeResearch() {
       pagination: false,
       autoplay: "pause",
       interval: 6000,
-      rewind: true,
+      rewind: false,
       waitForTransition: true,
       breakpoints: { 500: { perPage: 1, gap: 10 } },
       i18n: { prev: "上一页", next: "下一页", carousel: "文章轮播", slide: "文章", slideLabel: "第 %s 篇，共 %s 篇" },
@@ -77,6 +77,11 @@ export default function HomeResearch() {
         <div ref={carousel} className="splide c-carousel_el u-anim-parent" aria-labelledby="research-heading" data-reveal="journal">
           <div className="c-carousel_header">
             <h2 className="c-text -body-large u-line-mask-anim -parent" id="research-heading"><span className="journal-line">研究与表达</span></h2>
+            <a className="c-carousel_all u-anim-scroll" href="https://www.workbuddy.link/p/kfJCVZSw6LJZGaKxRl1cVs" target="_blank" rel="noreferrer">
+              查看全部
+            </a>
+          </div>
+          <div className="c-carousel_body">
             <div className="splide__arrows c-carousel_arrows u-anim-scroll">
               {["prev", "next"].map(direction => (
                 <button key={direction} type="button" className={"splide__arrow splide__arrow--" + direction}
@@ -87,33 +92,30 @@ export default function HomeResearch() {
                 </button>
               ))}
             </div>
-            <a className="c-carousel_all u-anim-scroll" href="https://www.workbuddy.link/p/kfJCVZSw6LJZGaKxRl1cVs" target="_blank" rel="noreferrer">
-              查看全部
-            </a>
-          </div>
-          <div className="splide__track c-carousel_track" data-lenis-prevent-horizontal>
-            <div className="splide__list">
-              {homeArticles.map((article, index) => (
-                <div className={`splide__slide c-carousel_track_item u-translate-anim -parent -i-${index + 1}`} key={article.link}>
-                  <article className="c-card-insight">
-                    <p className="c-card-insight_tag c-tag -dark">{article.tags.join(" · ")}</p>
-                    <div className="c-card-insight_image_wrapper">
-                      <div className="c-image -cover u-scale-anim -parent -ratio">
-                        <picture className="c-image_inner">
-                          <Image className="c-image_img" src={article.cover} width={1200} height={675} alt="" unoptimized draggable={false} />
-                        </picture>
+            <div className="splide__track c-carousel_track" data-lenis-prevent-horizontal>
+              <div className="splide__list">
+                {homeArticles.map((article, index) => (
+                  <div className={`splide__slide c-carousel_track_item u-translate-anim -parent -i-${index + 1}`} key={article.link}>
+                    <article className="c-card-insight">
+                      <p className="c-card-insight_tag c-tag -dark">{article.tags.join(" · ")}</p>
+                      <div className="c-card-insight_image_wrapper">
+                        <div className="c-image -cover u-scale-anim -parent -ratio">
+                          <picture className="c-image_inner">
+                            <Image className="c-image_img" src={article.cover} width={1200} height={675} alt="" unoptimized draggable={false} />
+                          </picture>
+                        </div>
                       </div>
-                    </div>
-                    <div className="c-card-insight_content">
-                      <time className="c-text -body-small u-anim-scroll -delay-3 -parent" dateTime={article.date}>
-                        {dateFormat.format(new Date(article.date))}
-                      </time>
-                      <h3 className="c-card-insight_title c-heading -h6 u-line-mask-anim -parent">{article.title}</h3>
-                      <a className="c-card-insight_link" href={article.link} aria-label={article.title} target="_blank" rel="noreferrer" draggable={false} />
-                    </div>
-                  </article>
-                </div>
-              ))}
+                      <div className="c-card-insight_content">
+                        <time className="c-text -body-small u-anim-scroll -delay-3 -parent" dateTime={article.date}>
+                          {dateFormat.format(new Date(article.date))}
+                        </time>
+                        <h3 className="c-card-insight_title c-heading -h6 u-line-mask-anim -parent">{article.title}</h3>
+                        <a className="c-card-insight_link" href={article.link} aria-label={article.title} target="_blank" rel="noreferrer" draggable={false} />
+                      </div>
+                    </article>
+                  </div>
+                ))}
+              </div>
             </div>
           </div>
         </div>

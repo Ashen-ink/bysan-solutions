@@ -47,7 +47,7 @@ export function createPlates(layer: HTMLElement): Drawing {
         image.style.opacity = String(alpha);
         if (!alpha) return;
         const lens = cameraAt(positions[k], width, height, { x, y, w, h });
-        const size = k === 0 ? Math.max(width, height * (890 / 645)) : lens.scale * boxes[k];
+        const size = k === 0 ? Math.max(w * width, h * height * (890 / 645)) : lens.scale * boxes[k];
         image.style.width = size + "px";
         image.style.left = x * 100 + "%";
         image.style.top = y * 100 + "%";

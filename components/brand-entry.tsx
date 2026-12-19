@@ -51,7 +51,7 @@ export default function BrandEntry() {
 
     const enter = async () => {
       const ready = loadHomeAssets(root, signal, value => panel.style.setProperty("--entry-progress", String(value)));
-      const fade = motion.matches || root.querySelector("main :target");
+      const fade = motion.matches;
       const layers = Array.from(logo.querySelectorAll<HTMLElement>(".brand-intro-layer"));
       const reveal = fade ? [] : layers.map((layer, index) => animate(layer, [
         { clipPath: index === 0 ? "inset(72% 0 28% 0)" : "inset(100% 0 0 0)", transform: "translateY(12px)", opacity: 0 },
@@ -71,7 +71,6 @@ export default function BrandEntry() {
       }
       if (signal.aborted) return;
       if (fade || motion.matches) {
-        root.querySelector<HTMLElement>("#method:target")?.scrollIntoView({ behavior: "instant" });
         await animate(panel, [{ opacity: 1 }, { opacity: 0 }], { duration: 180, easing: "ease-out" });
         if (!signal.aborted) setPresent(false);
         return;

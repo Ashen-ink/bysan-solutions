@@ -5,10 +5,10 @@ export const homeNavigation = {
     languageLabel: "语言切换",
     languages: { zh: "切换到中文", en: "Switch to English" },
     items: [
-      { label: "项目", href: "#projects" },
-      { label: "研究", href: "#research" },
-      { label: "工作方式", href: "#method" },
-      { label: "联系我们", href: "#contact" },
+      { label: "项目", section: "projects" },
+      { label: "研究", section: "research" },
+      { label: "工作方式", section: "method" },
+      { label: "联系我们", section: "contact" },
     ],
   },
   en: {
@@ -17,10 +17,10 @@ export const homeNavigation = {
     languageLabel: "Language",
     languages: { zh: "切换到中文", en: "Switch to English" },
     items: [
-      { label: "Projects", href: "#projects" },
-      { label: "Research", href: "#research" },
-      { label: "Approach", href: "#method" },
-      { label: "Contact", href: "#contact" },
+      { label: "Projects", section: "projects" },
+      { label: "Research", section: "research" },
+      { label: "Approach", section: "method" },
+      { label: "Contact", section: "contact" },
     ],
   },
 };

@@ -26,8 +26,8 @@ export function cameraAt(progress: number, width: number, height: number, frame:
     cp = Math.cos(pitch);
   // One logarithmic push from the city to the plot. Every later stage shares
   // the same orthographic scale, ground anchor and projection centre.
-  const plot = Math.min(width / 52, height / 44);
-  const district = Math.max(width / 310, height / 267, Math.min(width / 96, height / 78));
+  const plot = Math.min(frame.w * width / 52, frame.h * height / 44);
+  const district = Math.max(frame.w * width / 310, frame.h * height / 267, Math.min(frame.w * width / 96, frame.h * height / 78));
   const arrival = range(progress, 0, site.reading);
   let scale = arrival === 1 ? plot : district * (plot / district) ** arrival;
   let x0 = 11.5, y0 = 8.8, z0 = 5.85;

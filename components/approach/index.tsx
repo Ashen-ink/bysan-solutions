@@ -1,78 +1,67 @@
 "use client";
 
 import { useLayoutEffect, useRef } from "react";
-import { useLenis } from "lenis/react";
-import { approach } from "@/lib/approach";
+import { approach, approachOrder, type ApproachChapter } from "@/lib/approach";
 import type { HomeLanguage } from "@/lib/home";
 import { mountApproach } from "./motion";
 import { stills } from "./stills";
 import "./style.css";
 
+const chapterViews = {
+  research: [0],
+  strategy: [],
+  agreement: [1],
+  design: [3],
+  operations: [5],
+};
+
 export default function HomeApproach({ language }: { language: HomeLanguage }) {
   const root = useRef<HTMLElement>(null);
-  const lenis = useLenis();
-  const { title, opening, research, strategy, design, operations, views } = approach[language];
+  const { title, chapters, views } = approach[language];
 
   useLayoutEffect(() => {
-    if (lenis && root.current) return mountApproach(root.current, lenis);
-  }, [lenis]);
+    if (root.current) return mountApproach(root.current);
+  }, []);
 
-  const view = (index: number) => (
-    <figure
-      className={index === 0 ? "approach-still approach-city" : "approach-still"}
-      role="img"
-      aria-label={views[index]}
-      style={{ backgroundImage: `url("${stills[index]}")` }}
-    />
-  );
+  function renderChapter(key: ApproachChapter) {
+    const { title, text } = chapters[key];
+    return (
+      <article className="approach-chapter" data-chapter={key} key={key}>
+        <div className="approach-copy">
+          <h3>{title}</h3>
+          <p>{text}</p>
+        </div>
+        {chapterViews[key].map((view) => (
+          <figure
+            className="approach-still"
+            key={view}
+            role="img"
+            aria-label={views[view]}
+            style={{ backgroundImage: `url("${stills[view]}")` }}
+          />
+        ))}
+      </article>
+    );
+  }
 
   return (
-    <section id="method" className="approach" data-language={language} ref={root} aria-labelledby="approach-title">
+    <section id="method" className="approach" lang={language === "zh" ? "zh-CN" : "en"} ref={root} aria-labelledby="approach-title">
       <header className="approach-intro">
         <h2 id="approach-title">{title}</h2>
-        <p>{opening}</p>
       </header>
       <div className="approach-stage">
-        <canvas aria-hidden="true" />
-        <div className="approach-plates" aria-hidden="true" />
-        <div className="approach-prologue">
-          <div className="approach-prologue-copy">
-            <h3 className="approach-caption">{research.title}</h3>
-            <p className="approach-lead">{research.lead}</p>
-            <p>{research.body}</p>
-          </div>
+        <div className="approach-art" aria-hidden="true">
+          <canvas />
+          <div className="approach-plates" />
         </div>
         <div className="approach-chapters">
-          {view(0)}
-          <article className="approach-strategy">
-            <div className="approach-site">
-              <h3 className="approach-caption">{strategy.title}</h3>
-              <p className="approach-lead">{strategy.lead}</p>
-              <p>{strategy.body}</p>
+          {renderChapter("research")}
+          {renderChapter("strategy")}
+          <div className="approach-reading">
+            <div className="approach-reading-track">
+              {approachOrder.slice(2).map(renderChapter)}
             </div>
-            {view(1)}
-          </article>
-          <article className="approach-design">
-            <div className="approach-section">
-              <h3 className="approach-caption">{design.title}</h3>
-              <p className="approach-lead">{design.lead}</p>
-            </div>
-            {view(2)}
-            <div className="approach-guidelines">
-              <p className="approach-scope">{design.body}</p>
-              <p className="approach-rules">{design.guidelines}</p>
-            </div>
-            {view(3)}
-            {view(4)}
-          </article>
-          <article className="approach-operations">
-            <div className="approach-frontage">
-              <h3 className="approach-caption">{operations.title}</h3>
-              <p className="approach-lead">{operations.lead}</p>
-              <p className="approach-opening">{operations.body}</p>
-            </div>
-            {view(5)}
-          </article>
+          </div>
         </div>
       </div>
     </section>
