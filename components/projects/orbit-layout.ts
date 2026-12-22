@@ -3,18 +3,7 @@ import type { PortfolioProject } from "../../lib/portfolio";
 export type Vec3 = [number, number, number];
 export type Camera = { yaw: number; pitch: number; roll: number; distance: number };
 export type Projection = { x: number; y: number; f: number; depth: number };
-export const firstYear = 2017;
-export const lastYear = 2026;
-export const years = Array.from({ length: 2 * (lastYear - firstYear) + 1 }, (_, i) => firstYear + i / 2);
 export const clamp = (n: number, min = 0, max = 1) => Math.max(min, Math.min(n, max));
-
-export function age(year: number | null) {
-  return year === null ? 0 : clamp((lastYear - year) / (lastYear - firstYear));
-}
-
-export function yearRadius(year: number) {
-  return 1 - 0.78 * age(year);
-}
 
 export function homeCamera(width: number): Camera {
   return { yaw: 0.4, pitch: -0.15, roll: 0, distance: width < 700 ? 2.5 : 2.2 };
@@ -76,42 +65,37 @@ export function advanceCamera(camera: Camera, target: Camera, velocity: Camera) 
 }
 
 // Cache the view basis once per frame. Each photograph has its own divisor.
-export function makeView(camera: Camera, width: number, height: number) {
-  const narrow = width < 700;
+export function makeView(camera: Camera, width: number, height: number, narrow = width < 700, pan = { x: 0, y: 0 }) {
   const focal = 0.9 * (narrow ? Math.min(width * 1.55, height * 0.92) : Math.min(width, height));
-  const cy = Math.cos(camera.yaw), sy = Math.sin(camera.yaw);
+  const cx = width / 2 + pan.x, cy = height / 2 + pan.y;
+  const cosYaw = Math.cos(camera.yaw), sinYaw = Math.sin(camera.yaw);
   const cp = Math.cos(camera.pitch), sp = Math.sin(camera.pitch);
   const cr = Math.cos(camera.roll), sr = Math.sin(camera.roll);
   const distance = camera.distance;
 
   function project(x: number, y: number, z: number): Projection | null {
-    const forward = x * sy + z * cy;
+    const forward = x * sinYaw + z * cosYaw;
     const depth = distance - (y * sp + forward * cp);
     if (depth < 0.08) return null;
     const f = focal / depth;
-    const u = x * cy - z * sy;
+    const u = x * cosYaw - z * sinYaw;
     const v = y * cp - forward * sp;
     return {
-      x: width / 2 + (u * cr - v * sr) * f,
-      y: height / 2 + (u * sr + v * cr) * f,
+      x: cx + (u * cr - v * sr) * f,
+      y: cy + (u * sr + v * cr) * f,
       f, depth,
     };
   }
-  return { width, height, narrow, project, scale: focal / distance };
+  return { width, height, cx, cy, narrow, project, scale: focal / distance };
 }
 
 export type View = ReturnType<typeof makeView>;
 
 const goldenAngle = 2.399963;
-const topicOrder = ["商业空间", "社区营造", "生活方式", "城市更新", "公共空间", "产品研究", "文化艺术"];
 // Deterministic offsets keep a project in the same place across visits.
 function sample(seed: number) {
   const value = 233280 * Math.sin(seed * 9301 + 49297);
   return value - Math.floor(value);
-}
-
-function scatter(seed: number, scale = 1): Vec3 {
-  return [(sample(seed) - 0.5) * scale, (sample(seed + 1) - 0.5) * scale, (sample(seed + 2) - 0.5) * scale];
 }
 
 function radial([x, y, z]: Vec3, radius: number): Vec3 {
@@ -133,7 +117,7 @@ export type Tile = {
   phase: number;
 };
 
-// A series shares a direction, but each dated project keeps its own radius.
+// A series shares a direction and a narrow range of depths.
 // Pick nearby positions on that sphere only once, at layout time. Repelling in
 // screen space each frame would flatten the parallax as the viewer moves.
 function gatherSeries(projects: PortfolioProject[], positions: Vec3[]) {
@@ -156,12 +140,12 @@ function gatherSeries(projects: PortfolioProject[], positions: Vec3[]) {
   }
 
   for (const index of order) {
-    const { series, year } = projects[index];
+    const { series } = projects[index];
     const lead = series ? bySlug.get(series.lead) ?? index : index;
     const origin = positions[lead];
     const anchor = desktop.project(...origin)!;
-    const radius = year === null && lead !== index
-      ? clamp(Math.hypot(...origin) + 0.09 * (sample(index + 100) - 0.5), 0.22, 1)
+    const radius = lead !== index
+      ? clamp(Math.hypot(...origin) + 0.12 * (sample(index + 100) - 0.5), 0.22, 1)
       : Math.hypot(...positions[index]);
     const center = radial(origin, radius);
     const [x, y, z] = radial(origin, 1);
@@ -179,7 +163,9 @@ function gatherSeries(projects: PortfolioProject[], positions: Vec3[]) {
         center[2] + right[2] * u + up[2] * v,
       ], radius);
       const a = desktop.project(...trial)!, b = phone.project(...trial)!;
-      let score = 32 * offset * offset;
+      // Keep full covers inside the narrower portrait frame at rest.
+      const overflow = Math.max(0, Math.abs(b.x - phone.cx) + 0.085 * b.f / 2 + 20 - phone.cx);
+      let score = 32 * offset * offset + overflow * overflow;
       if (lead !== index) score += ((a.x - anchor.x) ** 2 + (a.y - anchor.y) ** 2) / 1600;
       for (const other of placed) {
         if (score >= bestScore) break;
@@ -198,27 +184,15 @@ function gatherSeries(projects: PortfolioProject[], positions: Vec3[]) {
 }
 
 export function orbitLayout(projects: PortfolioProject[]) {
-  // The hovered project's series takes precedence over its broader topics.
-  const related = projects.map(({ series, topics }) => projects.map(other => series
-    ? series.name === other.series?.name
-    : other.topics.some(key => topics.includes(key))));
-  const groups = topicOrder.map((name, i) => ({
-    name, direction: direction(i, topicOrder.length + 1),
-  }));
+  // A standalone project highlights just itself.
+  const related = projects.map(({ series }, i) => projects.map((other, j) =>
+    i === j || (series !== null && series.name === other.series?.name)));
   const covers: Tile[] = [], details: Tile[] = [];
 
-  const positions = projects.map(({ year, topics }, i) => {
-    // Undated work gets a stable depth but never a year label or highlighted tick.
-    const radius = year === null ? 0.45 + 0.55 * sample(i + 100) : yearRadius(year);
-    const vector = scatter(i + 1, 0.45);
-    for (const g of groups) {
-      if (!topics.includes(g.name)) continue;
-      const weight = g.name !== topics[0] ? 0.55 : 1;
-      vector[0] += weight * g.direction[0];
-      vector[1] += weight * g.direction[1];
-      vector[2] += weight * g.direction[2];
-    }
-    return radial(vector, radius);
+  const positions = projects.map((_, i) => {
+    // Sample the volume of a shell independently of catalogue labels and dates.
+    const radius = Math.cbrt(0.22 ** 3 + (1 - 0.22 ** 3) * sample(i + 100));
+    return radial(direction(i, projects.length), radius);
   });
   gatherSeries(projects, positions);
 

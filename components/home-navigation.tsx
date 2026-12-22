@@ -1,14 +1,14 @@
 "use client";
 
-import { useEffect, useLayoutEffect, useRef, useState } from "react";
-import type { HomeLanguage } from "@/lib/home";
+import Link from "next/link";
+import { useEffect, useEffectEvent, useId, useLayoutEffect, useRef, useState } from "react";
+import { useSiteLanguage } from "@/components/site-language";
 import { homeNavigation } from "@/lib/home-navigation";
 import "./home-navigation.css";
 
-export default function HomeNavigation({ language, onLanguageChange }: {
-  language: HomeLanguage;
-  onLanguageChange: (language: HomeLanguage) => void;
-}) {
+export default function HomeNavigation({ onProjects = false }: { onProjects?: boolean }) {
+  const { language, setLanguage } = useSiteLanguage();
+  const menuId = useId();
   const copy = homeNavigation[language];
   const [phase, setPhase] = useState<"closed" | "open" | "closing">("closed");
   const root = useRef<HTMLElement>(null);
@@ -27,7 +27,9 @@ export default function HomeNavigation({ language, onLanguageChange }: {
     if (!nav || !button || !items) return;
     const measure = () => {
       nav.style.setProperty("--menu-trigger-width", `${button.getBoundingClientRect().width}px`);
-      nav.style.setProperty("--menu-items-width", `${items.getBoundingClientRect().width}px`);
+      const { width, height } = items.getBoundingClientRect();
+      nav.style.setProperty("--menu-items-width", `${width}px`);
+      nav.style.setProperty("--menu-items-height", `${height}px`);
     };
     measure();
     const observer = new ResizeObserver(measure);
@@ -66,6 +68,22 @@ export default function HomeNavigation({ language, onLanguageChange }: {
     if (closeTimer.current !== null) window.clearTimeout(closeTimer.current);
   }, []);
 
+  const dismiss = useEffectEvent(closeMenu);
+  useEffect(() => {
+    if (!open) return;
+    const controller = new AbortController();
+    const { signal } = controller;
+    document.addEventListener("pointerdown", event => {
+      if (event.target instanceof Node && !root.current?.contains(event.target)) dismiss();
+    }, { signal });
+    document.addEventListener("keydown", event => {
+      if (event.key !== "Escape") return;
+      event.preventDefault();
+      dismiss();
+    }, { signal });
+    return () => controller.abort();
+  }, [open]);
+
   useEffect(() => {
     if (phase !== "closing") return;
     const delay = window.matchMedia("(prefers-reduced-motion: reduce)").matches ? 0 : 520;
@@ -83,25 +101,19 @@ export default function HomeNavigation({ language, onLanguageChange }: {
       aria-label={copy.label}
       data-phase={phase}
       onPointerEnter={keepOpen}
-      onPointerLeave={scheduleClose}
+      onPointerLeave={event => { if (event.pointerType !== "touch") scheduleClose(); }}
       onFocusCapture={keepOpen}
       onBlurCapture={(event) => {
         if (!event.currentTarget.contains(event.relatedTarget)) scheduleClose();
       }}
-      onKeyDown={(event) => {
-        if (event.key === "Escape" && phase !== "closed") {
-          event.preventDefault();
-          closeMenu();
-        }
-      }}
     >
       <div className="glass-group language-shell" role="group" aria-label={copy.languageLabel} inert={!open}>
         <div ref={languages} className="language-group">
-          <button type="button" className="glass-button language-button" aria-label={copy.languages.zh} aria-pressed={language === "zh"} onClick={() => onLanguageChange("zh")}>
+          <button type="button" className="glass-button language-button" aria-label={copy.languages.zh} aria-pressed={language === "zh"} onClick={() => setLanguage("zh")}>
             <span className="glass-label">中</span>
           </button>
           <span className="language-divider glass-label" aria-hidden="true">/</span>
-          <button type="button" className="glass-button language-button" aria-label={copy.languages.en} aria-pressed={language === "en"} onClick={() => onLanguageChange("en")}>
+          <button type="button" className="glass-button language-button" aria-label={copy.languages.en} aria-pressed={language === "en"} onClick={() => setLanguage("en")}>
             <span className="glass-label">EN</span>
           </button>
         </div>
@@ -114,7 +126,7 @@ export default function HomeNavigation({ language, onLanguageChange }: {
           inert={open}
           aria-label={copy.menuLabel}
           aria-expanded={open}
-          aria-controls="home-navigation-expanded"
+          aria-controls={menuId}
           onClick={(event) => {
             cancelClose();
             keyboardOpen.current = event.detail === 0;
@@ -124,12 +136,20 @@ export default function HomeNavigation({ language, onLanguageChange }: {
         >
           <span className="glass-label">{copy.menuLabel}</span>
         </button>
-        <div ref={expanded} id="home-navigation-expanded" className="navigation-group" inert={!open}>
-          {copy.items.map(({ label, section }) => (
-            <button key={section} type="button" data-scroll-to={section} className="glass-button" onClick={closeMenu}>
-              <span className="glass-label">{label}</span>
-            </button>
-          ))}
+        <div ref={expanded} id={menuId} className="navigation-group" inert={!open}>
+          {copy.items.map(({ label, section, href }) => {
+            const destination = href ?? (onProjects ? (section === "top" ? "/" : `/#${section}`) : null);
+            const text = <span className="glass-label">{label}</span>;
+            return destination ? (
+              <Link key={destination} href={destination} className="glass-button" onClick={closeMenu}>
+                {text}
+              </Link>
+            ) : (
+              <button key={section} type="button" data-scroll-to={section} className="glass-button" onClick={closeMenu}>
+                {text}
+              </button>
+            );
+          })}
         </div>
       </div>
     </nav>

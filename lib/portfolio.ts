@@ -11,7 +11,7 @@ const families = new Map(Object.entries(series).flatMap(([name, slugs]) =>
   slugs.map(slug => [slug, { name, lead: slugs[0] }] as const)
 ));
 
-export const portfolio = projects.map(({ slug, cn, city }) => {
+export const portfolio = projects.map(({ slug, cn, en, city, service, client }) => {
   const cover = bySlug.get(slug);
   const gallery = galleries.get(slug);
   const data = metadata.get(slug);
@@ -19,11 +19,12 @@ export const portfolio = projects.map(({ slug, cn, city }) => {
   return {
     slug,
     cn: city && cn.endsWith("·" + city) ? cn.slice(0, -(city.length + 1)) : cn,
+    en,
     city,
+    service,
+    client,
     series: families.get(slug) ?? null,
     ...data,
-    // A multi-year commission sits at its last documented year.
-    year: data.period ? Number(data.period.slice(-4)) : null,
     gallery,
     image: cover.image,
   };

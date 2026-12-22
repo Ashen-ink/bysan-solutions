@@ -6,7 +6,7 @@ import { createWheelHandler, pairGeometry, transformPair } from "./field-gesture
 import field from "../../lib/data/project-field.json";
 import {
   advanceCamera, dragRotation, entryCamera, focusCamera, homeCamera,
-  makeView, orbitLayout, pinchDistance, wheelDistance, yearRadius, years,
+  makeView, orbitLayout, pinchDistance, wheelDistance,
 } from "./orbit-layout";
 
 function near(actual: number, expected: number, epsilon = 1e-6) {
@@ -19,7 +19,6 @@ test("all projects own a cover and all cells in the local sheets are accounted f
   for (const p of portfolio) {
     assert.ok(existsSync("public" + p.image), p.image);
     assert.ok(p.topics.length > 0);
-    if (p.year !== null) assert.ok(years.includes(p.year));
   }
   for (const name of ["covers", "details"]) {
     assert.ok(existsSync("public/images/project-field/" + name + ".webp"));
@@ -37,15 +36,15 @@ test("all projects own a cover and all cells in the local sheets are accounted f
   }
 });
 
-test("positions are stable and preserve every known date", () => {
+test("dates, cities and topics do not affect the spatial layout", () => {
   const layout = orbitLayout(portfolio);
-  assert.deepEqual(layout.covers, orbitLayout(portfolio).covers);
+  const relabelled = portfolio.map(p => ({ ...p, period: "2030", city: "上海", topics: ["生活方式"] }));
+  assert.deepEqual(layout, orbitLayout(relabelled));
   assert.equal(layout.covers.length, portfolio.length);
   const view = makeView(homeCamera(1440), 1440, 900);
   for (const { project, position, cell } of layout.covers) {
     const item = portfolio[project];
     assert.equal(cell, item.gallery.cover);
-    if (item.year) near(Math.hypot(...position), yearRadius(item.year));
     const p = view.project(...position);
     assert.ok(p && p.x > 0 && p.x < 1440 && p.y > 0 && p.y < 900);
   }
@@ -145,10 +144,12 @@ test("series stay together and all thumbnail points belong to a nearby cover", (
     const distance = Math.hypot(...tile.position.map((v, i) => v - cover.position[i]));
     assert.ok(distance >= 0.06 - 1e-6 && distance <= 0.11 + 1e-6);
   }
-  for (const [w, h] of [[1440, 900], [390, 844]]) {
+  for (const [w, h] of [[1440, 900], [390, 844], [320, 568]]) {
     const view = makeView(homeCamera(w), w, h);
     const projected = layout.covers.map(tile => view.project(...tile.position)!);
     projected.forEach((a, i) => {
+      const half = a.f * 0.085 / 2;
+      assert.ok(Math.min(a.x, w - a.x) >= half && Math.min(a.y, h - a.y) >= half * 0.75, "clipped cover " + i);
       for (let j = 0; j < i; j++) {
         const b = projected[j];
         const dx = Math.abs(a.x - b.x), dy = Math.abs(a.y - b.y);
@@ -174,12 +175,23 @@ test("every project stays in the center when focused without leaving the collect
   }
 });
 
-test("hover connections use common topics, with a series taking priority", () => {
-  const lu = portfolio.findIndex(p => p.slug === "lu1885-luli-shanghai");
-  const pingwu = portfolio.findIndex(p => p.slug === "beyond-pingwu-road-shanghai");
+test("only explicitly grouped projects connect, even across different cities", () => {
   const { related } = orbitLayout(portfolio);
-  assert.equal(related[lu].filter((connected, j) => j !== lu && connected).length, 29);
-  assert.ok(related[lu][pingwu]);
-  assert.equal(related[pingwu][lu], false);
-  assert.equal(related[pingwu].filter((connected, j) => j !== pingwu && connected).length, 2);
+  function links(slug: string) {
+    const i = portfolio.findIndex(p => p.slug === slug);
+    assert.ok(i >= 0 && related[i][i], slug);
+    return portfolio.filter((_, j) => j !== i && related[i][j]).map(p => p.slug).sort();
+  }
+  assert.deepEqual(links("lu1885-luli-shanghai"), []);
+  assert.deepEqual(links("sanlin-riverside-shanghai"), []);
+  assert.deepEqual(links("beyond-pingwu-road-shanghai"), [
+    "beyond-jinhe-original-cube-shanghai", "beyond-xiangde-li-shanghai",
+  ]);
+  assert.ok(links("poly-time-lane-hangzhou").includes("poly-time-lane-chengdu"));
+  const identicalTags = portfolio.map(p => ({ ...p, city: "上海", topics: ["生活方式"] }));
+  assert.deepEqual(orbitLayout(identicalTags).related, related);
+  related.forEach((row, i) => row.forEach((connected, j) => {
+    assert.equal(connected, related[j][i]);
+    if (connected && i !== j) assert.ok(portfolio[i].series && portfolio[i].series?.name === portfolio[j].series?.name);
+  }));
 });

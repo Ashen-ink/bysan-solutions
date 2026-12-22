@@ -3,6 +3,7 @@ import "lenis/dist/lenis.css";
 import "./globals.css";
 import "./versions.css";
 import SmoothScroll from "@/components/smooth-scroll";
+import { SiteLanguageProvider } from "@/components/site-language";
 import { site } from "@/lib/content";
 
 export const metadata: Metadata = {
@@ -23,7 +24,9 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         />
       </head>
       <body>
-        <SmoothScroll>{children}</SmoothScroll>
+        <SiteLanguageProvider>
+          <SmoothScroll>{children}</SmoothScroll>
+        </SiteLanguageProvider>
       </body>
     </html>
   );

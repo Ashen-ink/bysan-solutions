@@ -1,8 +1,8 @@
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import type { PortfolioProject } from "@/lib/portfolio";
 import {
   advanceCamera, clamp, dragRotation, entryCamera, focusCamera, homeCamera,
-  orbitLayout, pinchDistance, wheelDistance, type Camera,
+  makeView, orbitLayout, pinchDistance, wheelDistance, type Camera,
 } from "./orbit-layout";
 import { createImages } from "./field-images";
 import { createWheelHandler, pairGeometry, transformPair } from "./field-gestures";
@@ -14,6 +14,7 @@ type Controls = {
   select: (index: number) => void;
   dispose: () => void;
 };
+type Activity = { index: number | null; source: "canvas" | "list" | "selection" };
 type Drag = { x: number; y: number; start: Camera; moved: boolean };
 const stopped = () => ({ distance: 0, yaw: 0, pitch: 0, roll: 0 });
 
@@ -21,12 +22,13 @@ export function useOrbit(projects: PortfolioProject[]) {
   const canvas = useRef<HTMLCanvasElement>(null);
   const hint = useRef<HTMLDivElement>(null);
   const controls = useRef<Controls | null>(null);
+  const [activity, setActivity] = useState<Activity>({ index: null, source: "canvas" });
 
   useEffect(() => {
     const element = canvas.current!;
     const ctx = element.getContext("2d");
     if (!ctx) return;
-    const orbit = mountField(element, ctx, hint.current!, projects);
+    const orbit = mountField(element, ctx, hint.current!, projects, setActivity);
     controls.current = orbit;
     return () => {
       controls.current = null;
@@ -34,22 +36,28 @@ export function useOrbit(projects: PortfolioProject[]) {
     };
   }, [projects]);
 
-  return { canvas, hint, controls };
+  return { canvas, hint, controls, activity };
 }
 
 function mountField(canvas: HTMLCanvasElement, ctx: CanvasRenderingContext2D, hint: HTMLElement,
-  projects: PortfolioProject[]): Controls {
+  projects: PortfolioProject[], onActivity: (activity: Activity) => void): Controls {
   const motion = matchMedia("(prefers-reduced-motion: reduce)");
   const aborter = new AbortController();
   const { signal } = aborter;
+  const root = canvas.parentElement!;
+  let viewport = root.clientWidth;
   let width = canvas.clientWidth, height = canvas.clientHeight, pixelRatio = 0;
   const layout = orbitLayout(projects);
   let progress = motion.matches ? 1 : 0;
-  let target = homeCamera(width);
+  let target = homeCamera(viewport);
   let camera = entryCamera(target, progress);
   let velocity = stopped();
   let idle = 0, time = 0, raf = 0;
-  let pointer: Pointer | null = null, keyboard: number | null = null;
+  let pointer: Pointer | null = null;
+  let preview: number | null = null, previewOrigin: Camera | null = null;
+  let published: Activity = { index: null, source: "canvas" };
+  const pan = { x: 0, y: 0 };
+  let panAfter = 0;
   let drag: Drag | null = null;
   let pinch: { pair: ReturnType<typeof pairGeometry>; start: Camera } | null = null;
   let gesture: Camera | null = null;
@@ -66,15 +74,21 @@ function mountField(canvas: HTMLCanvasElement, ctx: CanvasRenderingContext2D, hi
   function resize() {
     const nextWidth = canvas.clientWidth, nextHeight = canvas.clientHeight;
     const ratio = Math.min(2, window.devicePixelRatio || 1);
-    if (width === nextWidth && height === nextHeight && ratio === pixelRatio) return;
-    const previous = homeCamera(width);
+    if (width === nextWidth && height === nextHeight && ratio === pixelRatio && viewport === root.clientWidth) return;
+    const previous = homeCamera(viewport);
+    viewport = root.clientWidth;
     width = nextWidth;
     height = nextHeight;
     pixelRatio = ratio;
     canvas.width = Math.round(width * ratio);
     canvas.height = Math.round(height * ratio);
     ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
-    if (target.distance === previous.distance) target.distance = homeCamera(width).distance;
+    for (const view of [target, previewOrigin, returnTo]) {
+      if (view?.distance === previous.distance) view.distance = homeCamera(viewport).distance;
+    }
+    // ResizeObserver runs after animation frames. Repaint the cleared buffer
+    // before the browser displays each step of the sliding panel.
+    draw();
     schedule();
   }
 
@@ -94,8 +108,8 @@ function mountField(canvas: HTMLCanvasElement, ctx: CanvasRenderingContext2D, hi
       hint.lastElementChild!.textContent = meta;
       lastHint = name + meta;
     }
-    const anchored = selected !== null || keyboard !== null;
-    const left = anchored ? origin.x - hint.offsetWidth / 2 : origin.x + 14;
+    const anchored = selected !== null;
+    const left = origin.x - hint.offsetWidth / 2;
     const top = anchored && photo ? origin.y + photo.width * 0.375 + 10 : origin.y + 12;
     const x = clamp(left, 8, width - hint.offsetWidth - 8);
     const y = clamp(top, 8, height - hint.offsetHeight - 8);
@@ -103,45 +117,93 @@ function mountField(canvas: HTMLCanvasElement, ctx: CanvasRenderingContext2D, hi
     hint.style.opacity = "1";
   }
 
+  function highlight(index: number | null) {
+    if (preview === index) return;
+    if (index !== null) {
+      // Keep a single return point for the whole visit to the list.
+      if (preview === null) {
+        previewOrigin = target;
+        const view = returnTo ?? target;
+        target = { ...view, distance: Math.max(1.8, view.distance) };
+      }
+      pointer = null;
+      idle = 0;
+      panAfter = performance.now() + 140;
+    } else if (previewOrigin) {
+      target = previewOrigin;
+      previewOrigin = null;
+    }
+    preview = index;
+    schedule();
+  }
+
+  function updatePan(breath: number) {
+    // Highlight immediately but wait for the pointer to settle before moving
+    // the view. Scrolling through many rows should not spin the collection.
+    let x = 0, y = 0;
+    if (preview !== null) {
+      if (!motion.matches && performance.now() < panAfter) return;
+      const view = makeView(camera, width, height, viewport < 700);
+      const [px, py, pz] = layout.covers[preview].position;
+      const point = view.project(px * breath, py * breath, pz * breath);
+      if (!point || point.depth < 0.5) return;
+      x = width / 2 - point.x;
+      y = height / 2 - point.y;
+    }
+    const ease = motion.matches ? 1 : 0.12;
+    pan.x = Math.abs(x - pan.x) < 0.1 ? x : pan.x + (x - pan.x) * ease;
+    pan.y = Math.abs(y - pan.y) < 0.1 ? y : pan.y + (y - pan.y) * ease;
+  }
+
   function draw() {
     const breath = 1 + 0.012 * Math.sin(2.4 * time);
     const opacity = Math.min(1, 6 * progress);
-    drawn = drawField(ctx, projects, images, layout, {
-      width, height, camera, time, breath, opacity, focus: selected, keyboard, entering: progress < 1,
+    updatePan(breath);
+    drawn = drawField(ctx, images, layout, {
+      width, height, camera, time, breath, opacity, focus: preview === null ? selected : null,
+      preview, pan, narrow: viewport < 700, entering: progress < 1,
       pointer: drag?.moved || pinch || selected !== null || (drag && pointer?.touch) ? null : pointer,
       previous: drawn?.active ?? null,
     });
     canvas.style.opacity = String(0.15 + 0.85 * opacity);
     canvas.style.cursor = drag || pinch ? "grabbing" : selected !== null ? "zoom-out" : drawn.active !== null ? "pointer" : "grab";
-    showHint(selected ?? drawn.active);
+    const index = preview ?? selected ?? drawn.active;
+    const source = preview !== null ? "list" : selected !== null ? "selection" : "canvas";
+    if (index !== published.index || source !== published.source) {
+      published = { index, source };
+      onActivity(published);
+    }
+    showHint(preview === null ? index : null);
   }
 
   function tick() {
     raf = 0;
     if (document.hidden) return;
     let moving = false;
-    if (!motion.matches) time += 0.004;
+    const hovering = pointer !== null && published.source === "canvas" && published.index !== null;
+    if (!motion.matches && !hovering) time += 0.004;
     if (progress < 1) {
       if (images.loaded) progress = Math.min(1, progress + 1 / 84);
       camera = entryCamera(target, progress);
     } else {
       moving = advanceCamera(camera, target, velocity);
     }
-    idle = Math.min(1, idle + 0.004);
-    if (!drag && !pinch && !gesture && selected === null && keyboard === null && !motion.matches && progress === 1) {
+    idle = hovering ? 0 : Math.min(1, idle + 0.004);
+    if (!drag && !pinch && !gesture && selected === null && preview === null && !motion.matches && progress === 1) {
       target.yaw += 0.0006 * idle * idle;
     }
     draw();
-    if (!motion.matches || moving) schedule();
+    const atRest = hovering && published.index !== null && pan.x === 0 && pan.y === 0 && progress === 1;
+    if ((!motion.matches && !atRest) || moving) schedule();
   }
 
   function interrupt() {
     idle = 0;
+    highlight(null);
     if (progress < 1) {
       progress = 1;
       target = { ...camera };
     }
-    keyboard = null;
     schedule();
   }
 
@@ -158,7 +220,7 @@ function mountField(canvas: HTMLCanvasElement, ctx: CanvasRenderingContext2D, hi
     interrupt();
     leaveFocus();
     pointer = null;
-    const home = homeCamera(width);
+    const home = homeCamera(viewport);
     const angle = home.yaw - camera.yaw;
     target = { ...home, yaw: camera.yaw + Math.atan2(Math.sin(angle), Math.cos(angle)) };
   }
@@ -170,7 +232,7 @@ function mountField(canvas: HTMLCanvasElement, ctx: CanvasRenderingContext2D, hi
       leaveFocus(true);
       return;
     }
-    returnTo ??= { ...camera };
+    returnTo ??= { ...target };
     selected = index;
     target = focusCamera(layout.covers[index].position, camera.yaw);
   }
@@ -232,7 +294,7 @@ function mountField(canvas: HTMLCanvasElement, ctx: CanvasRenderingContext2D, hi
 
   canvas.addEventListener("pointermove", event => {
     if (event.pointerType !== "mouse" && !fingers.has(event.pointerId)) return;
-    keyboard = null;
+    highlight(null);
     pointer = getPoint(event);
     if (fingers.has(event.pointerId)) fingers.set(event.pointerId, pointer);
     if (pinch) {
@@ -273,7 +335,8 @@ function mountField(canvas: HTMLCanvasElement, ctx: CanvasRenderingContext2D, hi
 
   window.addEventListener("keydown", event => {
     if (event.defaultPrevented || event.metaKey || event.ctrlKey || event.altKey) return;
-    if (event.key === "Escape" && selected !== null) leaveFocus(true);
+    if (event.key === "Escape" && preview !== null) highlight(null);
+    else if (event.key === "Escape" && selected !== null) leaveFocus(true);
     else if (event.key === "Escape" || event.key === "0") reset();
     if (["+", "=", "-"].includes(event.key)) {
       event.preventDefault();
@@ -299,15 +362,7 @@ function mountField(canvas: HTMLCanvasElement, ctx: CanvasRenderingContext2D, hi
 
   return {
     select,
-    highlight(index) {
-      if (index !== null) {
-        reset();
-        camera = { ...target };
-        velocity = stopped();
-      }
-      keyboard = index;
-      schedule();
-    },
+    highlight,
     dispose() {
       aborter.abort();
       observer.disconnect();

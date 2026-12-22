@@ -1,24 +1,25 @@
 "use client";
 
-import { useEffect, useRef, useState, type ReactNode } from "react";
+import { useEffect, useRef, type ReactNode } from "react";
 import BrandEntry from "@/components/brand-entry";
 import HomeNavigation from "@/components/home-navigation";
 import HomeIntroduction from "@/components/home-introduction";
-import HomeApproach from "@/components/approach";
 import HomeResearch from "@/components/home-research";
 import Opening from "@/components/opening";
-import type { HomeLanguage } from "@/lib/home";
+import { useSiteLanguage } from "@/components/site-language";
 import "./home-motion.css";
 
 export default function HomeExperience({ children }: { children: ReactNode }) {
-  const [language, setLanguage] = useState<HomeLanguage>("zh");
+  const { language } = useSiteLanguage();
   const main = useRef<HTMLElement>(null);
 
   useEffect(() => {
-    const previous = document.documentElement.lang;
-    document.documentElement.lang = language === "zh" ? "zh-CN" : "en";
-    return () => { document.documentElement.lang = previous; };
-  }, [language]);
+    // Next scrolls to the section on cross-page navigation. Keep the URL
+    // consistent with in-page navigation once it has used the fragment.
+    if (location.hash && main.current?.contains(document.getElementById(location.hash.slice(1)))) {
+      history.replaceState(history.state, "", location.pathname + location.search);
+    }
+  }, []);
 
   useEffect(() => {
     const observer = new IntersectionObserver(entries => {
@@ -43,10 +44,9 @@ export default function HomeExperience({ children }: { children: ReactNode }) {
         <Opening language={language} />
         <HomeIntroduction />
         <HomeResearch />
-        <HomeApproach language={language} />
         {children}
       </main>
-      <HomeNavigation language={language} onLanguageChange={setLanguage} />
+      <HomeNavigation />
     </div>
   );
 }
