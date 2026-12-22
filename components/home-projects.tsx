@@ -1,4 +1,5 @@
 import Image from "next/image";
+import Link from "next/link";
 import "./home-projects.css";
 
 const exhibitions = [
@@ -55,9 +56,9 @@ export default function HomeProjects() {
           </figure>
         ))}
       </article>
-      <a className="paper-link project-archive" data-reveal="copy" href="https://www.workbuddy.link/p/RFoJQ9VK5BPA9YNRF1CDYs" target="_blank" rel="noreferrer">
-        查看全部作品
-      </a>
+      <Link className="paper-link project-archive" data-reveal="copy" href="/projects">
+        查看全部项目 ↗
+      </Link>
     </section>
   );
 }
