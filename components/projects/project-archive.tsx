@@ -116,7 +116,7 @@ export default function ProjectArchive({ projects }: { projects: PortfolioProjec
         />
       </Link>
       <div className="folio-actions">
-        <HomeNavigation onProjects />
+        <HomeNavigation page="projects" />
         <button
           type="button" className="folio-toggle glass-toolbar glass-group"
           aria-controls="folio-list" aria-expanded={open} aria-label={toggleLabel}

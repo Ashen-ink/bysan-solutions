@@ -51,7 +51,7 @@ export default async function ProjectPage(props: Props) {
             <Image src={brand.image} width={brand.width} height={brand.height} alt={brand.name} unoptimized />
           </Link>
           <div className="project-detail-actions">
-            <HomeNavigation onProjects />
+            <HomeNavigation page="project" />
             <ProjectBackLink />
           </div>
         </header>

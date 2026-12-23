@@ -6,7 +6,10 @@
       "项目复盘"
     ],
     "author": "徐霆威",
-    "link": "https://mp.weixin.qq.com/s/VlDZE6dBOrsCSqDpLQhd_Q"
+    "link": "https://mp.weixin.qq.com/s/VlDZE6dBOrsCSqDpLQhd_Q",
+    "project": "武汉上岸公园",
+    "cover": "/projects/16-花山河上岸公园·武汉/配图/014-商业街夜景鸟瞰.jpg",
+    "coverPosition": "50% 25%"
   },
   {
     "title": "在AI的旷野中重建附近——「彼屯共创场」的叙事与实践",
@@ -15,7 +18,10 @@
       "社群实践"
     ],
     "author": "彼山",
-    "link": "https://mp.weixin.qq.com/s/1Ih1k2Ma0kQJGO1fx8eJEA"
+    "link": "https://mp.weixin.qq.com/s/1Ih1k2Ma0kQJGO1fx8eJEA",
+    "project": "彼屯共创场",
+    "cover": "/projects/26-彼屯Between·上海/配图/035-演讲分享.jpg",
+    "coverPosition": "50% 35%"
   },
   {
     "title": "CBD的下半场竞争，不是办公，而是生活——陆里1885更新实践深度复盘",
@@ -24,7 +30,9 @@
       "项目复盘"
     ],
     "author": "徐霆威",
-    "link": "https://mp.weixin.qq.com/s/jkjMhFBvftxERI1_as4wOA"
+    "link": "https://mp.weixin.qq.com/s/jkjMhFBvftxERI1_as4wOA",
+    "project": "LU1885陆里",
+    "cover": "/projects/12-LU1885陆里/配图/030.jpg"
   },
   {
     "title": "彼山播客EP1:戏剧与线下商业——从明华轮聊起",
@@ -33,7 +41,10 @@
       "项目复盘"
     ],
     "author": "彼山",
-    "link": "https://mp.weixin.qq.com/s/rGq0oe8b78Siv12tpfNyiA"
+    "link": "https://mp.weixin.qq.com/s/rGq0oe8b78Siv12tpfNyiA",
+    "project": "深圳明华轮",
+    "cover": "/images/research/minghua-cover.jpg",
+    "coverPosition": "left center"
   },
   {
     "title": "新演艺空间能成为商业困境的偏方解药么？(彼山实践+文末福利)",
@@ -43,7 +54,10 @@
       "趋势洞察"
     ],
     "author": "彼山",
-    "link": "https://mp.weixin.qq.com/s/GOgJxlpbUkcI6oVSz6QMeA"
+    "link": "https://mp.weixin.qq.com/s/GOgJxlpbUkcI6oVSz6QMeA",
+    "project": "深圳明华轮",
+    "cover": "/images/research/performance.jpg",
+    "coverPosition": "35% 50%"
   },
   {
     "title": "在深圳最新的创意商业 摆个数字艺术摊位是什么体验？",
@@ -53,7 +67,9 @@
       "项目复盘"
     ],
     "author": "罗磊鑫",
-    "link": "https://mp.weixin.qq.com/s/mUvqLUfb5y_T8iLuliIi0g"
+    "link": "https://mp.weixin.qq.com/s/mUvqLUfb5y_T8iLuliIi0g",
+    "project": "彼趣实验室（BeFUN Digital Lab）",
+    "cover": "/images/research/befun.jpg"
   },
   {
     "title": "再探开业快两年的EmSphere，热度还在？能不能学？（曼谷商业系列篇之五）",
@@ -62,7 +78,9 @@
       "案例研究"
     ],
     "author": "罗磊鑫",
-    "link": "https://mp.weixin.qq.com/s/s4LZCw-Se4C7N1jYcBsjFg"
+    "link": "https://mp.weixin.qq.com/s/s4LZCw-Se4C7N1jYcBsjFg",
+    "project": "EmSphere",
+    "cover": "/images/research/articles/2025/08-08.jpg"
   },
   {
     "title": "万字长文-Station F：全世界最会“设计偶遇”的孵化器底层机制解析",
@@ -71,7 +89,9 @@
       "案例研究"
     ],
     "author": "Merlin",
-    "link": "https://mp.weixin.qq.com/s/77QupLmxFPAbD-qkquUaPA"
+    "link": "https://mp.weixin.qq.com/s/77QupLmxFPAbD-qkquUaPA",
+    "project": "Station F",
+    "cover": "/images/research/years/2025.jpg"
   },
   {
     "title": "彼山的商业实验室 - Paddy Lab半年运营小结",
@@ -80,7 +100,9 @@
       "社群实践"
     ],
     "author": "彼山",
-    "link": "https://mp.weixin.qq.com/s/VaH_Yg6f7wo__fg8SWF2fw"
+    "link": "https://mp.weixin.qq.com/s/VaH_Yg6f7wo__fg8SWF2fw",
+    "project": "Paddy Lab小田实验室",
+    "cover": "/images/research/years/2024.jpg"
   },
   {
     "title": "宠物友好正火的当下，聊聊如何营造真正的宠物友好场景",
@@ -90,7 +112,9 @@
       "项目复盘"
     ],
     "author": "钟恩惠，王晨歌",
-    "link": "https://mp.weixin.qq.com/s/RenKlQpIdbaFYPnRiALf4Q"
+    "link": "https://mp.weixin.qq.com/s/RenKlQpIdbaFYPnRiALf4Q",
+    "project": "CPARK",
+    "cover": "/images/research/articles/2024/09-19.jpg"
   },
   {
     "title": "如何有效地营造公园感",
@@ -100,7 +124,8 @@
       "案例研究"
     ],
     "author": "罗磊鑫",
-    "link": "https://mp.weixin.qq.com/s/90xzCmDzQ8q3i9UuWxsCsg"
+    "link": "https://mp.weixin.qq.com/s/90xzCmDzQ8q3i9UuWxsCsg",
+    "cover": "/images/research/articles/2024/08-27.jpg"
   },
   {
     "title": "我们熟悉的博物馆正在发生变化",
@@ -110,7 +135,9 @@
       "趋势洞察"
     ],
     "author": "洛特，锐裘",
-    "link": "https://mp.weixin.qq.com/s/vT6nip2hFM23KfXgAulcFw"
+    "link": "https://mp.weixin.qq.com/s/vT6nip2hFM23KfXgAulcFw",
+    "project": "上博东馆",
+    "cover": "/images/research/articles/2024/08-16.jpg"
   },
   {
     "title": "彼山书籍连载 - 01|探讨“非标商业”之前",
@@ -119,7 +146,8 @@
       "趋势洞察"
     ],
     "author": "彼山",
-    "link": "https://mp.weixin.qq.com/s/qb3dpGpLgeqdue_x8GFxRA"
+    "link": "https://mp.weixin.qq.com/s/qb3dpGpLgeqdue_x8GFxRA",
+    "cover": "/images/research/articles/2024/08-07.jpg"
   },
   {
     "title": "买手店生意的寒冬下，示场藏着什么样的生机",
@@ -129,7 +157,9 @@
       "趋势洞察"
     ],
     "author": "钟恩惠，王晨歌",
-    "link": "https://mp.weixin.qq.com/s/KqEG-ahOS1m1MCIcUukN2Q"
+    "link": "https://mp.weixin.qq.com/s/KqEG-ahOS1m1MCIcUukN2Q",
+    "project": "示场",
+    "cover": "/images/research/articles/2024/07-31.jpg"
   },
   {
     "title": "低调的蛇口正在打上更清晰的标签",
@@ -139,7 +169,9 @@
       "项目复盘"
     ],
     "author": "罗磊鑫，陈雅雯",
-    "link": "https://mp.weixin.qq.com/s/CY3i9I0E53HWNnioED91yQ"
+    "link": "https://mp.weixin.qq.com/s/CY3i9I0E53HWNnioED91yQ",
+    "project": "南海意库",
+    "cover": "/images/research/articles/2024/07-23.jpg"
   },
   {
     "title": "如何定义city walk，城市又如何制造city walk？",
@@ -149,7 +181,9 @@
       "案例研究"
     ],
     "author": "刘佳钰，徐霆威",
-    "link": "https://mp.weixin.qq.com/s/M_IIgGoaPGijjDSzlJwSCQ"
+    "link": "https://mp.weixin.qq.com/s/M_IIgGoaPGijjDSzlJwSCQ",
+    "project": "成都玉林路",
+    "cover": "/images/research/articles/2024/07-15.jpg"
   },
   {
     "title": "停更的这一年，我们在做什么？",
@@ -158,7 +192,8 @@
       "机构动态"
     ],
     "author": "未署名",
-    "link": "https://mp.weixin.qq.com/s/jtr44HqV48hhkP7ieqhwGw"
+    "link": "https://mp.weixin.qq.com/s/jtr44HqV48hhkP7ieqhwGw",
+    "cover": "/images/research/articles/2024/07-10.jpg"
   },
   {
     "title": "久等了，《2023中国商业地产发展报告》今起预售",
@@ -167,7 +202,8 @@
       "出版资讯"
     ],
     "author": "CRR",
-    "link": "https://mp.weixin.qq.com/s/UW9JnNHhIZiOROAjq_U7vg"
+    "link": "https://mp.weixin.qq.com/s/UW9JnNHhIZiOROAjq_U7vg",
+    "cover": "/images/research/articles/2024/03-18.jpg"
   },
   {
     "title": "东京新商业“吃瓜”记",
@@ -177,7 +213,8 @@
       "趋势洞察"
     ],
     "author": "徐霆威",
-    "link": "https://mp.weixin.qq.com/s/38Sotq1DhOw-h1sYPzqJtA"
+    "link": "https://mp.weixin.qq.com/s/38Sotq1DhOw-h1sYPzqJtA",
+    "cover": "/images/research/years/2023.jpg"
   },
   {
     "title": "活动预告 丨 新演艺与新商业的联动&共生",
@@ -186,7 +223,8 @@
       "活动资讯"
     ],
     "author": "彼山",
-    "link": "https://mp.weixin.qq.com/s/c-sOEJWtsc2dBThNFTu4eQ"
+    "link": "https://mp.weixin.qq.com/s/c-sOEJWtsc2dBThNFTu4eQ",
+    "cover": "/images/research/articles/2023/10-26.jpg"
   },
   {
     "title": "无心插柳的丰厚回报，珠海北山村给了“长期主义”一个新答案",
@@ -195,7 +233,9 @@
       "案例研究"
     ],
     "author": "罗磊鑫",
-    "link": "https://mp.weixin.qq.com/s/ZUqrAaF67O51QcOHeKdBpQ"
+    "link": "https://mp.weixin.qq.com/s/ZUqrAaF67O51QcOHeKdBpQ",
+    "project": "珠海北山村",
+    "cover": "/images/research/articles/2023/10-20.jpg"
   },
   {
     "title": "深度聊一下麓湖和他的造城逻辑",
@@ -205,7 +245,9 @@
       "趋势洞察"
     ],
     "author": "郭佳，王晨歌",
-    "link": "https://mp.weixin.qq.com/s/OIN4PaNBoevz7cdJ_F1xSA"
+    "link": "https://mp.weixin.qq.com/s/OIN4PaNBoevz7cdJ_F1xSA",
+    "project": "成都麓湖",
+    "cover": "/images/research/articles/2023/08-28.jpg"
   },
   {
     "title": "福州烟台山带来的美好启发 – 以文化的不变应对商业的万变",
@@ -214,7 +256,9 @@
       "案例研究"
     ],
     "author": "罗磊鑫",
-    "link": "https://mp.weixin.qq.com/s/AqFkCKVwuQZG3_j5NvdYmA"
+    "link": "https://mp.weixin.qq.com/s/AqFkCKVwuQZG3_j5NvdYmA",
+    "project": "福州烟台山",
+    "cover": "/images/research/articles/2023/06-01.jpg"
   },
   {
     "title": "活动预告｜曼谷有意思项目分享之非标项目",
@@ -223,7 +267,8 @@
       "活动资讯"
     ],
     "author": "彼山",
-    "link": "https://mp.weixin.qq.com/s/eN46A9D9BCPpVYeAShqPUA"
+    "link": "https://mp.weixin.qq.com/s/eN46A9D9BCPpVYeAShqPUA",
+    "cover": "/images/research/articles/2023/05-26.jpg"
   },
   {
     "title": "花儿只为知己者艳 – SKP团队北京新作DT51",
@@ -232,7 +277,9 @@
       "案例研究"
     ],
     "author": "罗磊鑫",
-    "link": "https://mp.weixin.qq.com/s/GcKdHGDf_oL50ql2oMzUTg"
+    "link": "https://mp.weixin.qq.com/s/GcKdHGDf_oL50ql2oMzUTg",
+    "project": "北京DT51",
+    "cover": "/images/research/articles/2023/03-10.jpg"
   },
   {
     "title": "商业文化如何塑造与编辑-解读麓湖a7 Creator Lab的前沿尝试",
@@ -242,7 +289,9 @@
       "趋势洞察"
     ],
     "author": "戴晓天，王晨歌",
-    "link": "https://mp.weixin.qq.com/s/qJK_YoLgwD3P-qPes5y_aw"
+    "link": "https://mp.weixin.qq.com/s/qJK_YoLgwD3P-qPes5y_aw",
+    "project": "麓湖A7A8",
+    "cover": "/images/research/articles/2023/02-07.jpg"
   },
   {
     "title": "历史文化街区改造，我们看到温情，理想，使命，还有未来",
@@ -252,7 +301,9 @@
       "趋势洞察"
     ],
     "author": "戴晓天，罗磊鑫",
-    "link": "https://mp.weixin.qq.com/s/Wnd2hfXDbUIWHG7jQGZpTw"
+    "link": "https://mp.weixin.qq.com/s/Wnd2hfXDbUIWHG7jQGZpTw",
+    "project": "广州永庆坊",
+    "cover": "/images/research/articles/2023/01-18.jpg"
   },
   {
     "title": "久在樊笼里：当商业成为城市社交的载体",
@@ -261,7 +312,9 @@
       "趋势洞察"
     ],
     "author": "戴晓天",
-    "link": "https://mp.weixin.qq.com/s/ol4sfQmkl23-R_ijSkcCkQ"
+    "link": "https://mp.weixin.qq.com/s/ol4sfQmkl23-R_ijSkcCkQ",
+    "project": "深圳坂田万科广场",
+    "cover": "/images/research/articles/2022/11-22.jpg"
   },
   {
     "title": "彼山观察：2022年华润万象生活的新动作",
@@ -271,7 +324,8 @@
       "案例研究"
     ],
     "author": "彼山",
-    "link": "https://mp.weixin.qq.com/s/pN4GK5juqrF9sq8I0ixbyQ"
+    "link": "https://mp.weixin.qq.com/s/pN4GK5juqrF9sq8I0ixbyQ",
+    "cover": "/images/research/articles/2022/11-01.jpg"
   },
   {
     "title": "锦沧文华开业百日考，时尚品牌线下运营的全新版本升级",
@@ -280,7 +334,9 @@
       "案例研究"
     ],
     "author": "Shooy",
-    "link": "https://mp.weixin.qq.com/s/MAwsB_zHc_0LUS3LYmLrWw"
+    "link": "https://mp.weixin.qq.com/s/MAwsB_zHc_0LUS3LYmLrWw",
+    "project": "锦沧文华广场（JC PLAZA）",
+    "cover": "/images/research/articles/2022/10-17.jpg"
   },
   {
     "title": "福州烟台山，城市历史与摩登现代的融合范例",
@@ -289,7 +345,9 @@
       "案例研究"
     ],
     "author": "戴晓天",
-    "link": "https://mp.weixin.qq.com/s/mcsNWTOAYY3xMvFDjRii_g"
+    "link": "https://mp.weixin.qq.com/s/mcsNWTOAYY3xMvFDjRii_g",
+    "project": "福州烟台山",
+    "cover": "/images/research/articles/2022/10-10.jpg"
   },
   {
     "title": "自营业态的开卷题 - 美食广场如何完成自我进化？",
@@ -299,7 +357,8 @@
       "案例研究"
     ],
     "author": "戴晓天",
-    "link": "https://mp.weixin.qq.com/s/da5EZCMjzSDKwj89_eI0fA"
+    "link": "https://mp.weixin.qq.com/s/da5EZCMjzSDKwj89_eI0fA",
+    "cover": "/images/research/articles/2022/08-17.jpg"
   },
   {
     "title": "小体量非标商业的趋势、困境与破局之道",
@@ -309,7 +368,8 @@
       "案例研究"
     ],
     "author": "Simon",
-    "link": "https://mp.weixin.qq.com/s/GJzO2ZWcCh27-v-E6gzGKg"
+    "link": "https://mp.weixin.qq.com/s/GJzO2ZWcCh27-v-E6gzGKg",
+    "cover": "/images/research/articles/2022/08-04.jpg"
   },
   {
     "title": "卷起来的商业空间，LiveHouse正成为新引流利器",
@@ -318,7 +378,8 @@
       "趋势洞察"
     ],
     "author": "戴晓天",
-    "link": "https://mp.weixin.qq.com/s/kAeZzvDHhSo-VvBx6Y_k7Q"
+    "link": "https://mp.weixin.qq.com/s/kAeZzvDHhSo-VvBx6Y_k7Q",
+    "cover": "/images/research/articles/2022/07-20.jpg"
   },
   {
     "title": "回顾-麓湖式公园商业的塑造历程",
@@ -328,7 +389,9 @@
       "案例研究"
     ],
     "author": "王晨歌，戴晓天",
-    "link": "https://mp.weixin.qq.com/s/i96VZNz8KjeP-E0Sx3yZlg"
+    "link": "https://mp.weixin.qq.com/s/i96VZNz8KjeP-E0Sx3yZlg",
+    "project": "成都麓湖",
+    "cover": "/images/research/articles/2022/06-30.jpg"
   },
   {
     "title": "代官山如何成为代官山？ 甲乙方对谈实录",
@@ -337,7 +400,9 @@
       "案例研究"
     ],
     "author": "蔡宇驰徐霆威编译",
-    "link": "https://mp.weixin.qq.com/s/8UkkOsolBztjnc97svfOwA"
+    "link": "https://mp.weixin.qq.com/s/8UkkOsolBztjnc97svfOwA",
+    "project": "日本代官山",
+    "cover": "/images/research/years/2022.jpg"
   },
   {
     "title": "重庆戴家巷：如何因地制宜地给街区微整形",
@@ -346,7 +411,9 @@
       "案例研究"
     ],
     "author": "戴晓天",
-    "link": "https://mp.weixin.qq.com/s/ge744HIR8rLmHkoKT6DQKQ"
+    "link": "https://mp.weixin.qq.com/s/ge744HIR8rLmHkoKT6DQKQ",
+    "project": "重庆戴家巷",
+    "cover": "/images/research/articles/2022/06-07.jpg"
   },
   {
     "title": "看看时下最时髦的香氛品类是如何营造线下体验感的",
@@ -356,7 +423,8 @@
       "案例研究"
     ],
     "author": "戴晓天",
-    "link": "https://mp.weixin.qq.com/s/n24mh660GQfhYSmLklKDjA"
+    "link": "https://mp.weixin.qq.com/s/n24mh660GQfhYSmLklKDjA",
+    "cover": "/images/research/articles/2022/05-19.jpg"
   },
   {
     "title": "中银胶囊大厦面临拆除，但属于它的时代可能即将到来",
@@ -366,7 +434,9 @@
       "趋势洞察"
     ],
     "author": "徐霆威",
-    "link": "https://mp.weixin.qq.com/s/1W01wSOLoS-c9PzXr_Rcew"
+    "link": "https://mp.weixin.qq.com/s/1W01wSOLoS-c9PzXr_Rcew",
+    "project": "东京中银胶囊大厦",
+    "cover": "/images/research/articles/2022/05-09.jpg"
   },
   {
     "title": "东山口：值得反复探索的街区",
@@ -375,7 +445,9 @@
       "案例研究"
     ],
     "author": "戴晓天",
-    "link": "https://mp.weixin.qq.com/s/xnisxYMbWhNk630CvqXewA"
+    "link": "https://mp.weixin.qq.com/s/xnisxYMbWhNk630CvqXewA",
+    "project": "广州东山口",
+    "cover": "/images/research/articles/2022/04-25.jpg"
   },
   {
     "title": "商业3.0时代的另类玩法——叫好又叫座的Meow Wolf模式",
@@ -385,7 +457,9 @@
       "趋势洞察"
     ],
     "author": "戴晓天，罗磊鑫",
-    "link": "https://mp.weixin.qq.com/s/G5WAgyiJPzXUE4ufV9EklA"
+    "link": "https://mp.weixin.qq.com/s/G5WAgyiJPzXUE4ufV9EklA",
+    "project": "Meow Wolf",
+    "cover": "/images/research/articles/2022/04-14.jpg"
   },
   {
     "title": "后疫情时代下的骑行浪潮，从品牌、商场到城市能做什么",
@@ -394,7 +468,8 @@
       "趋势洞察"
     ],
     "author": "Irene Dai",
-    "link": "https://mp.weixin.qq.com/s/k1Pq0M3dLv8C5Nnvfovf0w"
+    "link": "https://mp.weixin.qq.com/s/k1Pq0M3dLv8C5Nnvfovf0w",
+    "cover": "/images/research/articles/2022/03-25.jpg"
   },
   {
     "title": "卖植物这件事，怎么突然酷起来了？",
@@ -404,7 +479,9 @@
       "趋势洞察"
     ],
     "author": "Irene Dai",
-    "link": "https://mp.weixin.qq.com/s/-j5u-YyJTiPDzQJU76O7lA"
+    "link": "https://mp.weixin.qq.com/s/-j5u-YyJTiPDzQJU76O7lA",
+    "project": "超级植物公司",
+    "cover": "/images/research/articles/2022/03-09.jpg"
   },
   {
     "title": "没去Blue Bottle首店排队，但想聊一下它背后的设计师",
@@ -414,7 +491,9 @@
       "趋势洞察"
     ],
     "author": "徐霆威",
-    "link": "https://mp.weixin.qq.com/s/cA_j_dX4i0_k-w_dSIcbpA"
+    "link": "https://mp.weixin.qq.com/s/cA_j_dX4i0_k-w_dSIcbpA",
+    "project": "Blue Bottle咖啡门店",
+    "cover": "/images/research/articles/2022/02-28.jpg"
   },
   {
     "title": "十字路口上空的繁忙市集，自营业态试验田-ID PARK歌林公园",
@@ -423,7 +502,10 @@
       "案例研究"
     ],
     "author": "罗磊鑫",
-    "link": "https://mp.weixin.qq.com/s/EYaBWCWZJmw8H0X3sfVpOQ"
+    "link": "https://mp.weixin.qq.com/s/EYaBWCWZJmw8H0X3sfVpOQ",
+    "project": "ID PARK歌林公园",
+    "cover": "/images/research/articles/2022/02-09.jpg",
+    "coverPosition": "50% 80%"
   },
   {
     "title": "日咖夜酒真的是坪效提升利器吗？",
@@ -432,7 +514,8 @@
       "趋势洞察"
     ],
     "author": "Irene Dai",
-    "link": "https://mp.weixin.qq.com/s/rs-Qf5FtXDHHKCV-fIpFhQ"
+    "link": "https://mp.weixin.qq.com/s/rs-Qf5FtXDHHKCV-fIpFhQ",
+    "cover": "/images/research/articles/2022/01-28.jpg"
   },
   {
     "title": "松江印象城的小心机，不止皮卡丘",
@@ -441,7 +524,9 @@
       "案例研究"
     ],
     "author": "平平子",
-    "link": "https://mp.weixin.qq.com/s/SQ0fKPff08rTBZxsmwaIZQ"
+    "link": "https://mp.weixin.qq.com/s/SQ0fKPff08rTBZxsmwaIZQ",
+    "project": "松江印象城",
+    "cover": "/images/research/articles/2022/01-19.jpg"
   },
   {
     "title": "MEET&EAT | 以「吃」为视角观察非标商业",
@@ -451,7 +536,9 @@
       "趋势洞察"
     ],
     "author": "彼山",
-    "link": "https://mp.weixin.qq.com/s/eYH7Jrkbp269K1dGpAN8Pg"
+    "link": "https://mp.weixin.qq.com/s/eYH7Jrkbp269K1dGpAN8Pg",
+    "project": "More than Eat",
+    "cover": "/images/research/articles/2022/01-10.jpg"
   },
   {
     "title": "线下活动 | 城市有意思 City is Fun",
@@ -460,7 +547,9 @@
       "活动资讯"
     ],
     "author": "城市有意思",
-    "link": "https://mp.weixin.qq.com/s/lQe7-rCPhL9KacJ9lJVfsA"
+    "link": "https://mp.weixin.qq.com/s/lQe7-rCPhL9KacJ9lJVfsA",
+    "project": "城市有意思 City is Fun",
+    "cover": "/images/research/articles/2022/01-05.jpg"
   },
   {
     "title": "城市市集，可能是下一波消费浪潮转变的重要信号",
@@ -469,7 +558,8 @@
       "趋势洞察"
     ],
     "author": "郭佳",
-    "link": "https://mp.weixin.qq.com/s/01gJ8YvBK8PU-LLDOWiPVQ"
+    "link": "https://mp.weixin.qq.com/s/01gJ8YvBK8PU-LLDOWiPVQ",
+    "cover": "/images/research/years/2021.jpg"
   },
   {
     "title": "办公生活与社区生活的界限？- 解析深圳前海世茂大厦",
@@ -478,7 +568,9 @@
       "案例研究"
     ],
     "author": "Josie",
-    "link": "https://mp.weixin.qq.com/s/MjDLI5VWmq4KV7M6iXHtvA"
+    "link": "https://mp.weixin.qq.com/s/MjDLI5VWmq4KV7M6iXHtvA",
+    "project": "深圳前海世茂大厦",
+    "cover": "/images/research/articles/2021/12-16.jpg"
   },
   {
     "title": "彼山设计 | 无锡和畅睦邻中心：基于商业逻辑的空间激活与社区营造",
@@ -488,7 +580,9 @@
       "社群实践"
     ],
     "author": "Lingyu",
-    "link": "https://mp.weixin.qq.com/s/CV5wYtxnw_jfuSUxGgWBGA"
+    "link": "https://mp.weixin.qq.com/s/CV5wYtxnw_jfuSUxGgWBGA",
+    "project": "无锡和畅睦邻中心",
+    "cover": "/images/research/articles/2021/12-01.jpg"
   },
   {
     "title": "大火的露营风潮，会是一门好生意么？- 丸露营专访",
@@ -498,7 +592,9 @@
       "趋势洞察"
     ],
     "author": "Lingyu",
-    "link": "https://mp.weixin.qq.com/s/RZ_kFRlEF2-NCy8TSVq8Pw"
+    "link": "https://mp.weixin.qq.com/s/RZ_kFRlEF2-NCy8TSVq8Pw",
+    "project": "丸露营",
+    "cover": "/images/research/articles/2021/11-16.jpg"
   },
   {
     "title": "阳朔益田西街 | 给一千四百年的古老街道带去恰到好处的现代生活",
@@ -507,7 +603,9 @@
       "案例研究"
     ],
     "author": "彼山",
-    "link": "https://mp.weixin.qq.com/s/zxVmf1HBhJSWj9pZ5k-liQ"
+    "link": "https://mp.weixin.qq.com/s/zxVmf1HBhJSWj9pZ5k-liQ",
+    "project": "阳朔益田西街",
+    "cover": "/images/research/articles/2021/11-10.jpg"
   },
   {
     "title": "前滩太古里，第三座太古里的变与不变",
@@ -516,7 +614,9 @@
       "案例研究"
     ],
     "author": "徐霆威",
-    "link": "https://mp.weixin.qq.com/s/Lu6SXTjTIkhmQpqlnQWGKQ"
+    "link": "https://mp.weixin.qq.com/s/Lu6SXTjTIkhmQpqlnQWGKQ",
+    "project": "前滩太古里",
+    "cover": "/images/research/articles/2021/11-04.jpg"
   },
   {
     "title": "现所 | 如何做到让商业与机遇自然地发生？",
@@ -525,7 +625,9 @@
       "案例研究"
     ],
     "author": "Lingyu",
-    "link": "https://mp.weixin.qq.com/s/6dKAjbgPvQ7Vz1NNXvI2Bg"
+    "link": "https://mp.weixin.qq.com/s/6dKAjbgPvQ7Vz1NNXvI2Bg",
+    "project": "上海现所",
+    "cover": "/images/research/articles/2021/10-10.jpg"
   },
   {
     "title": "LVMH掌门人再登世界首富，百货时代已成过往？La Samaritane全方位解读及再思考",
@@ -534,7 +636,9 @@
       "案例研究"
     ],
     "author": "罗磊鑫",
-    "link": "https://mp.weixin.qq.com/s/K8jEIJbkZV1j-rRnYzMDmw"
+    "link": "https://mp.weixin.qq.com/s/K8jEIJbkZV1j-rRnYzMDmw",
+    "project": "巴黎莎玛丽丹百货",
+    "cover": "/images/research/articles/2021/09-22.jpg"
   },
   {
     "title": "如家造了一个热情洋溢的咖啡馆，想邀请你来喝咖啡",
@@ -543,7 +647,9 @@
       "案例研究"
     ],
     "author": "Lingyu",
-    "link": "https://mp.weixin.qq.com/s/sU6__jb24PKO1A8Q53lkLw"
+    "link": "https://mp.weixin.qq.com/s/sU6__jb24PKO1A8Q53lkLw",
+    "project": "如咖啡",
+    "cover": "/images/research/articles/2021/09-08.jpg"
   },
   {
     "title": "品牌观察 | 不跟风，讲好自己的故事，Google和Nike都做了什么？",
@@ -553,7 +659,9 @@
       "趋势洞察"
     ],
     "author": "Lingyu",
-    "link": "https://mp.weixin.qq.com/s/NLDRvmHOBYciLAYBQjP41g"
+    "link": "https://mp.weixin.qq.com/s/NLDRvmHOBYciLAYBQjP41g",
+    "project": "Google、Nike线下门店",
+    "cover": "/images/research/articles/2021/08-31.jpg"
   },
   {
     "title": "穹顶之下：‘街MALL’ 作为一种新兴的商业空间形态 | 浅析Westfield London",
@@ -562,7 +670,9 @@
       "案例研究"
     ],
     "author": "Derek",
-    "link": "https://mp.weixin.qq.com/s/_HEXEYqU4D_6P5mqGfNpuw"
+    "link": "https://mp.weixin.qq.com/s/_HEXEYqU4D_6P5mqGfNpuw",
+    "project": "Westfield London（White City）",
+    "cover": "/images/research/articles/2021/08-24.jpg"
   },
   {
     "title": "Focus Group | 消费者视角下的理想消费场景微观察",
@@ -571,7 +681,8 @@
       "趋势洞察"
     ],
     "author": "Lingyu",
-    "link": "https://mp.weixin.qq.com/s/UokjLua2XNTK1Jzq35tuWQ"
+    "link": "https://mp.weixin.qq.com/s/UokjLua2XNTK1Jzq35tuWQ",
+    "cover": "/images/research/articles/2021/08-15.jpg"
   },
   {
     "title": "上海街道日益好逛的背后，城市街区商业网络活力如何产生？",
@@ -581,7 +692,8 @@
       "案例研究"
     ],
     "author": "徐霆威",
-    "link": "https://mp.weixin.qq.com/s/_btmPdTtAOVx9GfJbuADJQ"
+    "link": "https://mp.weixin.qq.com/s/_btmPdTtAOVx9GfJbuADJQ",
+    "cover": "/images/research/articles/2021/07-15.jpg"
   },
   {
     "title": "领展中心城还能“出圈”吗？-浅析商业地产REITS",
@@ -591,7 +703,9 @@
       "趋势洞察"
     ],
     "author": "罗磊鑫",
-    "link": "https://mp.weixin.qq.com/s/_d8rY_aUErfRtRER5XZx1Q"
+    "link": "https://mp.weixin.qq.com/s/_d8rY_aUErfRtRER5XZx1Q",
+    "project": "深圳领展中心城",
+    "cover": "/images/research/articles/2021/07-09.jpg"
   },
   {
     "title": "喜讯| BE彼山设计荣获2021-2022亚太房地产2项大奖！",
@@ -601,7 +715,9 @@
       "机构动态"
     ],
     "author": "彼山",
-    "link": "https://mp.weixin.qq.com/s/zYGFSnK4AGrtoXUsWaXseA"
+    "link": "https://mp.weixin.qq.com/s/zYGFSnK4AGrtoXUsWaXseA",
+    "project": "赣州畔奢居高端度假酒店",
+    "cover": "/images/research/articles/2021/07-02.jpg"
   },
   {
     "title": "内容为王时代，商场与品牌如何超越“房东与租客”的关系？",
@@ -610,7 +726,8 @@
       "趋势洞察"
     ],
     "author": "乔心",
-    "link": "https://mp.weixin.qq.com/s/e1h6PrWKI73hH4v3DpBiNw"
+    "link": "https://mp.weixin.qq.com/s/e1h6PrWKI73hH4v3DpBiNw",
+    "cover": "/images/research/articles/2021/06-17.jpg"
   },
   {
     "title": "浮光掠影窥更新 西单更新场不完全游记",
@@ -619,7 +736,9 @@
       "案例研究"
     ],
     "author": "徐霆威",
-    "link": "https://mp.weixin.qq.com/s/fPuZ1ARCa_Aawv5o4EqrrQ"
+    "link": "https://mp.weixin.qq.com/s/fPuZ1ARCa_Aawv5o4EqrrQ",
+    "project": "北京西单更新场",
+    "cover": "/images/research/articles/2021/06-08.jpg"
   },
   {
     "title": "TATA有点不一样了-一个国民鞋子品牌的蜕变",
@@ -629,7 +748,9 @@
       "趋势洞察"
     ],
     "author": "Josie",
-    "link": "https://mp.weixin.qq.com/s/vxGuEM_w54K7zMlK-AMWpQ"
+    "link": "https://mp.weixin.qq.com/s/vxGuEM_w54K7zMlK-AMWpQ",
+    "project": "TATA",
+    "cover": "/images/research/articles/2021/05-30.jpg"
   },
   {
     "title": "深圳万象城VS深圳湾万象城 有什么不一样？",
@@ -638,7 +759,9 @@
       "案例研究"
     ],
     "author": "乔心",
-    "link": "https://mp.weixin.qq.com/s/yNUVJRUJW270fQVvar6BUg"
+    "link": "https://mp.weixin.qq.com/s/yNUVJRUJW270fQVvar6BUg",
+    "project": "深圳万象城、深圳湾万象城",
+    "cover": "/images/research/articles/2021/05-14.jpg"
   },
   {
     "title": "努维尔的脑洞与传承，深度设计解读恒基·旭辉天地",
@@ -647,7 +770,9 @@
       "案例研究"
     ],
     "author": "徐霆威",
-    "link": "https://mp.weixin.qq.com/s/mAs_lhMOeMaCRKE5vdcwJQ"
+    "link": "https://mp.weixin.qq.com/s/mAs_lhMOeMaCRKE5vdcwJQ",
+    "project": "恒基·旭辉天地",
+    "cover": "/images/research/articles/2021/05-06.jpg"
   },
   {
     "title": "新中产青年向往的生活？-聊聊世茂全新产品线SCC mall",
@@ -657,7 +782,9 @@
       "趋势洞察"
     ],
     "author": "乔心",
-    "link": "https://mp.weixin.qq.com/s/1kZMjEkmdkXkKIKONJT1CQ"
+    "link": "https://mp.weixin.qq.com/s/1kZMjEkmdkXkKIKONJT1CQ",
+    "project": "SCC Mall",
+    "cover": "/images/research/articles/2021/04-29.jpg"
   },
   {
     "title": "“皇帝的新衣”后，是丰富的文化内核还是一丝不挂？ - 深圳文和友随笔",
@@ -666,7 +793,9 @@
       "案例研究"
     ],
     "author": "罗磊鑫",
-    "link": "https://mp.weixin.qq.com/s/YxoqxxutUTYFOHwKj7Cmww"
+    "link": "https://mp.weixin.qq.com/s/YxoqxxutUTYFOHwKj7Cmww",
+    "project": "深圳文和友",
+    "cover": "/images/research/articles/2021/04-23.jpg"
   },
   {
     "title": "深圳什么时候会有一座太古里？",
@@ -675,7 +804,8 @@
       "趋势洞察"
     ],
     "author": "乔心",
-    "link": "https://mp.weixin.qq.com/s/F4JuQ9d3QlyqQwJSJoldZQ"
+    "link": "https://mp.weixin.qq.com/s/F4JuQ9d3QlyqQwJSJoldZQ",
+    "cover": "/images/research/articles/2021/03-31.jpg"
   },
   {
     "title": "集网红艺术之大成能否杀出商业重围？-解读武汉第二座K11",
@@ -684,7 +814,9 @@
       "案例研究"
     ],
     "author": "徐霆威",
-    "link": "https://mp.weixin.qq.com/s/VJQoS6nVP7vZE3368MX1mw"
+    "link": "https://mp.weixin.qq.com/s/VJQoS6nVP7vZE3368MX1mw",
+    "project": "武汉汉口K11",
+    "cover": "/images/research/articles/2021/03-19.jpg"
   },
   {
     "title": "以城市级运动场馆为核心展开的商业规划能带来怎样的期待？- 深圳世茂深港国际中心浅析",
@@ -693,7 +825,9 @@
       "案例研究"
     ],
     "author": "乔心",
-    "link": "https://mp.weixin.qq.com/s/DPL0YhgViWKg8xyQjrgNlQ"
+    "link": "https://mp.weixin.qq.com/s/DPL0YhgViWKg8xyQjrgNlQ",
+    "project": "深圳世茂深港国际中心",
+    "cover": "/images/research/articles/2021/03-10.jpg"
   },
   {
     "title": "国内场景商业的绝对典范？- 两年对比深度全方位复盘这有山",
@@ -702,7 +836,9 @@
       "案例研究"
     ],
     "author": "罗磊鑫",
-    "link": "https://mp.weixin.qq.com/s/ln5PVWjSy82X_4-9TA9ZPw"
+    "link": "https://mp.weixin.qq.com/s/ln5PVWjSy82X_4-9TA9ZPw",
+    "project": "长春这有山",
+    "cover": "/images/research/articles/2021/03-03.jpg"
   },
   {
     "title": "辞旧迎新 彼山年度视觉之作陪你开启新的旅程",
@@ -711,7 +847,8 @@
       "机构动态"
     ],
     "author": "彼山",
-    "link": "https://mp.weixin.qq.com/s/wyhrrf-DLiIjrZ7w0XOOEw"
+    "link": "https://mp.weixin.qq.com/s/wyhrrf-DLiIjrZ7w0XOOEw",
+    "cover": "/images/research/articles/2021/02-10.jpg"
   },
   {
     "title": "深业上城三年考-顶级配置情怀挂档的话题之作交出了怎样的答卷",
@@ -720,7 +857,9 @@
       "案例研究"
     ],
     "author": "乔心，徐家波",
-    "link": "https://mp.weixin.qq.com/s/ZvnvRe4AjX2nR-nOO2DGwQ"
+    "link": "https://mp.weixin.qq.com/s/ZvnvRe4AjX2nR-nOO2DGwQ",
+    "project": "深圳深业上城",
+    "cover": "/images/research/articles/2021/02-05.jpg"
   },
   {
     "title": "男人们的“自信”与“底线”-探讨未来男性消费趋势",
@@ -729,7 +868,8 @@
       "趋势洞察"
     ],
     "author": "乔心",
-    "link": "https://mp.weixin.qq.com/s/oUq9p9EYLZFGVMOINi4MIA"
+    "link": "https://mp.weixin.qq.com/s/oUq9p9EYLZFGVMOINi4MIA",
+    "cover": "/images/research/articles/2021/01-22.jpg"
   },
   {
     "title": "[2020元气城事奖] 即将揭晓！小设计大民生，表彰那些“藏”在我们身边的元气！",
@@ -738,7 +878,9 @@
       "活动资讯"
     ],
     "author": "城事设计节",
-    "link": "https://mp.weixin.qq.com/s/asVRTZxE40ORG2j92KNxAQ"
+    "link": "https://mp.weixin.qq.com/s/asVRTZxE40ORG2j92KNxAQ",
+    "project": "2020元气城事奖",
+    "cover": "/images/research/articles/2021/01-15.jpg"
   },
   {
     "title": "心之所向 素履以往|创造理想商业的彼端之山",
@@ -747,7 +889,8 @@
       "机构动态"
     ],
     "author": "彼山",
-    "link": "https://mp.weixin.qq.com/s/ETt6wDMWMlGI4m4ndRadww"
+    "link": "https://mp.weixin.qq.com/s/ETt6wDMWMlGI4m4ndRadww",
+    "cover": "/images/research/articles/2021/01-15-2.jpg"
   },
   {
     "title": "场景理念下的非典型设计-体验展示中心如何助力项目成就城市年度销冠｜彼山实践",
@@ -756,7 +899,9 @@
       "项目复盘"
     ],
     "author": "徐霆威",
-    "link": "https://mp.weixin.qq.com/s/e1qRWAJhYOheCp9MfxRNxQ"
+    "link": "https://mp.weixin.qq.com/s/e1qRWAJhYOheCp9MfxRNxQ",
+    "project": "徐州千禧城体验展示中心",
+    "cover": "/images/research/articles/2021/01-11.jpg"
   },
   {
     "title": "诚品生活深圳走了，我们对书店还有什么期待？",
@@ -766,7 +911,9 @@
       "趋势洞察"
     ],
     "author": "乔心",
-    "link": "https://mp.weixin.qq.com/s/1vl9KNHR09fCBaL7UwmncQ"
+    "link": "https://mp.weixin.qq.com/s/1vl9KNHR09fCBaL7UwmncQ",
+    "project": "诚品生活深圳",
+    "cover": "/images/research/years/2020.jpg"
   },
   {
     "title": "酒店在文旅开发中的角色如何？- 彼山设计实践高端度假酒店解析",
@@ -776,7 +923,9 @@
       "趋势洞察"
     ],
     "author": "罗磊鑫",
-    "link": "https://mp.weixin.qq.com/s/9WJM5GIR7JcPsBLLD0TFbw"
+    "link": "https://mp.weixin.qq.com/s/9WJM5GIR7JcPsBLLD0TFbw",
+    "project": "赣州畔奢居（The Passage）",
+    "cover": "/images/research/articles/2020/12-24.jpg"
   },
   {
     "title": "从泡泡玛特的上市展开 - 聊聊品牌如何激发目标客群的购物欲",
@@ -786,7 +935,9 @@
       "趋势洞察"
     ],
     "author": "罗磊鑫，乔心",
-    "link": "https://mp.weixin.qq.com/s/VDWBdT5jwT4St_Qdg2Xw6A"
+    "link": "https://mp.weixin.qq.com/s/VDWBdT5jwT4St_Qdg2Xw6A",
+    "project": "泡泡玛特",
+    "cover": "/images/research/articles/2020/12-17.jpg"
   },
   {
     "title": "商业街区要有“持久生命力” - 探讨广州六运小区火爆背后",
@@ -795,7 +946,9 @@
       "案例研究"
     ],
     "author": "吴冠中，乔心，李悦",
-    "link": "https://mp.weixin.qq.com/s/Du_ycaIh6Uebp0qSFTk4gg"
+    "link": "https://mp.weixin.qq.com/s/Du_ycaIh6Uebp0qSFTk4gg",
+    "project": "广州六运小区",
+    "cover": "/images/research/articles/2020/12-10.jpg"
   },
   {
     "title": "重仓布局深圳 拆解世茂商业品牌战略构想",
@@ -805,7 +958,8 @@
       "趋势洞察"
     ],
     "author": "乔心",
-    "link": "https://mp.weixin.qq.com/s/J7q_vguQVffQK0rSIBxCQg"
+    "link": "https://mp.weixin.qq.com/s/J7q_vguQVffQK0rSIBxCQg",
+    "cover": "/images/research/articles/2020/12-03.jpg"
   },
   {
     "title": "旧建筑改造+孵化型商业的活化与运营 - 香港PMQ元创方深度复盘",
@@ -814,7 +968,9 @@
       "案例研究"
     ],
     "author": "罗磊鑫",
-    "link": "https://mp.weixin.qq.com/s/7P6abFFlyRymjv4pV4QuQw"
+    "link": "https://mp.weixin.qq.com/s/7P6abFFlyRymjv4pV4QuQw",
+    "project": "香港PMQ元创方",
+    "cover": "/images/research/articles/2020/11-27.jpg"
   },
   {
     "title": "天目里随想",
@@ -823,7 +979,9 @@
       "案例研究"
     ],
     "author": "徐霆威",
-    "link": "https://mp.weixin.qq.com/s/5jx7soClOqRw3Rry3ruU4g"
+    "link": "https://mp.weixin.qq.com/s/5jx7soClOqRw3Rry3ruU4g",
+    "project": "杭州天目里",
+    "cover": "/images/research/articles/2020/11-19.jpg"
   },
   {
     "title": "你对“独立女性”的认知有多少？解析下一代女性主题商业",
@@ -832,7 +990,8 @@
       "趋势洞察"
     ],
     "author": "乔心",
-    "link": "https://mp.weixin.qq.com/s/W30j5_Wq2KvRII_IrUfrTQ"
+    "link": "https://mp.weixin.qq.com/s/W30j5_Wq2KvRII_IrUfrTQ",
+    "cover": "/images/research/articles/2020/11-13.jpg"
   },
   {
     "title": "从西丽宝能环球汇展开，浅谈集中商业里谈之色变的大环形动线",
@@ -841,7 +1000,9 @@
       "案例研究"
     ],
     "author": "罗磊鑫，乔心",
-    "link": "https://mp.weixin.qq.com/s/GcYHwOkQBi24HVI4U518-Q"
+    "link": "https://mp.weixin.qq.com/s/GcYHwOkQBi24HVI4U518-Q",
+    "project": "西丽宝能环球汇",
+    "cover": "/images/research/articles/2020/10-30.jpg"
   },
   {
     "title": "从爆红的苏州淮海街，再来聊聊街道更新的“场景力”",
@@ -851,7 +1012,9 @@
       "趋势洞察"
     ],
     "author": "佐夫",
-    "link": "https://mp.weixin.qq.com/s/SbX5CrFausxHtkHY6vSvsw"
+    "link": "https://mp.weixin.qq.com/s/SbX5CrFausxHtkHY6vSvsw",
+    "project": "苏州淮海街",
+    "cover": "/images/research/articles/2020/10-23.jpg"
   },
   {
     "title": "从南翔印象城MEGA的爆红，再看“集中式MALL”的空间营造",
@@ -860,7 +1023,9 @@
       "案例研究"
     ],
     "author": "徐霆威，王晨歌",
-    "link": "https://mp.weixin.qq.com/s/1ydPeiZD-FOTDimmlWfLJg"
+    "link": "https://mp.weixin.qq.com/s/1ydPeiZD-FOTDimmlWfLJg",
+    "project": "南翔印象城MEGA",
+    "cover": "/images/research/articles/2020/10-14.jpg"
   },
   {
     "title": "“五条人”的爆红，藏着破解Z世代场景审美的奥义",
@@ -869,7 +1034,8 @@
       "趋势洞察"
     ],
     "author": "乔心，罗磊鑫",
-    "link": "https://mp.weixin.qq.com/s/CUg2rsWwEA5D14QXGImg2w"
+    "link": "https://mp.weixin.qq.com/s/CUg2rsWwEA5D14QXGImg2w",
+    "cover": "/images/research/articles/2020/09-29.jpg"
   },
   {
     "title": "2020，成都还有哪些购物中心值得期待？",
@@ -879,7 +1045,8 @@
       "趋势洞察"
     ],
     "author": "佐夫",
-    "link": "https://mp.weixin.qq.com/s/pxAaTgT2bGSz5arqbc1fGg"
+    "link": "https://mp.weixin.qq.com/s/pxAaTgT2bGSz5arqbc1fGg",
+    "cover": "/images/research/articles/2020/09-22.jpg"
   },
   {
     "title": "更新的南头古城 ，会成为深圳在地文化名片吗？",
@@ -888,7 +1055,9 @@
       "案例研究"
     ],
     "author": "乔心",
-    "link": "https://mp.weixin.qq.com/s/TECJD7SeIOeqX5Q11l6Eig"
+    "link": "https://mp.weixin.qq.com/s/TECJD7SeIOeqX5Q11l6Eig",
+    "project": "深圳南头古城",
+    "cover": "/images/research/articles/2020/09-15.jpg"
   },
   {
     "title": "老城区老商圈的存量商业，如何“破壳重生”？",
@@ -897,7 +1066,9 @@
       "案例研究"
     ],
     "author": "王晨歌",
-    "link": "https://mp.weixin.qq.com/s/18qGPXjogwe8nZisSCJrPg"
+    "link": "https://mp.weixin.qq.com/s/18qGPXjogwe8nZisSCJrPg",
+    "project": "常州新世纪商城",
+    "cover": "/images/research/articles/2020/09-13.jpg"
   },
   {
     "title": "深圳“红山6979”，会是第二个“欢乐海岸”吗？",
@@ -906,7 +1077,9 @@
       "案例研究"
     ],
     "author": "罗磊鑫",
-    "link": "https://mp.weixin.qq.com/s/17g5l0E5sxXqOUp0f1YZ_g"
+    "link": "https://mp.weixin.qq.com/s/17g5l0E5sxXqOUp0f1YZ_g",
+    "project": "深圳红山6979",
+    "cover": "/images/research/articles/2020/08-21.jpg"
   },
   {
     "title": "让商业街区变得更好逛的小“心机”",
@@ -916,7 +1089,8 @@
       "案例研究"
     ],
     "author": "佐夫",
-    "link": "https://mp.weixin.qq.com/s/m_K4C-o9dKTZ8zcckXZMpA"
+    "link": "https://mp.weixin.qq.com/s/m_K4C-o9dKTZ8zcckXZMpA",
+    "cover": "/images/research/articles/2020/08-17.jpg"
   },
   {
     "title": "观点-如何唤起“购物欲”，也许我们缺少一种“光谱”般的商场。",
@@ -925,7 +1099,8 @@
       "趋势洞察"
     ],
     "author": "文森析",
-    "link": "https://mp.weixin.qq.com/s/x-hU8Qp6aMMXZlzsARC-cw"
+    "link": "https://mp.weixin.qq.com/s/x-hU8Qp6aMMXZlzsARC-cw",
+    "cover": "/images/research/articles/2020/07-28.jpg"
   },
   {
     "title": "“郑恺火锅店”们为什么都爱挂“老招牌”？",
@@ -934,7 +1109,8 @@
       "趋势洞察"
     ],
     "author": "徐霆威",
-    "link": "https://mp.weixin.qq.com/s/mVPyuIwlX5CQdF3A-gxd3Q"
+    "link": "https://mp.weixin.qq.com/s/mVPyuIwlX5CQdF3A-gxd3Q",
+    "cover": "/images/research/articles/2020/07-22.jpg"
   },
   {
     "title": "商场改办公？效果可能超乎想象 - 设计实操篇",
@@ -944,7 +1120,8 @@
       "案例研究"
     ],
     "author": "罗磊鑫",
-    "link": "https://mp.weixin.qq.com/s/pi3d0x7SXw-fLYQMwX0Ohw"
+    "link": "https://mp.weixin.qq.com/s/pi3d0x7SXw-fLYQMwX0Ohw",
+    "cover": "/images/research/articles/2020/07-10.jpg"
   },
   {
     "title": "商场改办公？效果可能超乎想象",
@@ -954,7 +1131,8 @@
       "案例研究"
     ],
     "author": "孔令宜",
-    "link": "https://mp.weixin.qq.com/s/DH2TPMHawW5xrzCqKlCG9w"
+    "link": "https://mp.weixin.qq.com/s/DH2TPMHawW5xrzCqKlCG9w",
+    "cover": "/images/research/articles/2020/07-02.jpg"
   },
   {
     "title": "当我们在谈摆摊时我们在谈些什么，当我们在谈文和友时我们又在谈些什么？",
@@ -963,7 +1141,8 @@
       "趋势洞察"
     ],
     "author": "徐霆威",
-    "link": "https://mp.weixin.qq.com/s/0m5zwfSANbvtspZyyMZo4w"
+    "link": "https://mp.weixin.qq.com/s/0m5zwfSANbvtspZyyMZo4w",
+    "cover": "/images/research/articles/2020/06-27.jpg"
   },
   {
     "title": "网红基因与感官刺激：新媒体是拯救商业体验的一棵救命稻草吗？",
@@ -973,7 +1152,8 @@
       "案例研究"
     ],
     "author": "吴家伟",
-    "link": "https://mp.weixin.qq.com/s/u8q4wmbJ7yHDIEVGPqOL3Q"
+    "link": "https://mp.weixin.qq.com/s/u8q4wmbJ7yHDIEVGPqOL3Q",
+    "cover": "/images/research/articles/2020/06-19.jpg"
   },
   {
     "title": "泛谈文旅与商业-从“这有山/甘坑小镇/乌镇/阿那亚”中，我们看到了什么趋势？",
@@ -983,7 +1163,8 @@
       "案例研究"
     ],
     "author": "罗磊鑫",
-    "link": "https://mp.weixin.qq.com/s/haOgIKyD_Y7Cl08ADoSOvw"
+    "link": "https://mp.weixin.qq.com/s/haOgIKyD_Y7Cl08ADoSOvw",
+    "cover": "/images/research/articles/2020/06-10.jpg"
   },
   {
     "title": "城市的‘城市感’究竟来自于哪以及如何营造-以店口扩城为例",
@@ -993,7 +1174,9 @@
       "趋势洞察"
     ],
     "author": "徐霆威",
-    "link": "https://mp.weixin.qq.com/s/3Cj8VapOXswrvWFk_zkyzg"
+    "link": "https://mp.weixin.qq.com/s/3Cj8VapOXswrvWFk_zkyzg",
+    "project": "绍兴店口镇",
+    "cover": "/images/research/articles/2020/05-13.jpg"
   },
   {
     "title": "后疫情时代，Pop-Up会成为实体商业的拯救者么？",
@@ -1003,7 +1186,8 @@
       "案例研究"
     ],
     "author": "孔令宜",
-    "link": "https://mp.weixin.qq.com/s/IIK6XLflxjiYD1otoV35Cw"
+    "link": "https://mp.weixin.qq.com/s/IIK6XLflxjiYD1otoV35Cw",
+    "cover": "/images/research/articles/2020/04-29.jpg"
   },
   {
     "title": "彼山专访-商场“反杀”纯电商的方法，终于找到了！",
@@ -1012,7 +1196,8 @@
       "趋势洞察"
     ],
     "author": "黎韦韦",
-    "link": "https://mp.weixin.qq.com/s/kKEQjpl231zEPLuloZ4gGw"
+    "link": "https://mp.weixin.qq.com/s/kKEQjpl231zEPLuloZ4gGw",
+    "cover": "/images/research/articles/2020/03-30.jpg"
   },
   {
     "title": "今晚7点半，彼山的合伙人之一徐霆威直播设计中国抗疫公益公开课，欢迎收看~\n主题：1，新消费场景下的商业设计，2，后疫情时代的商业发展新趋势",
@@ -1021,7 +1206,9 @@
       "活动资讯"
     ],
     "author": "未署名",
-    "link": "https://mp.weixin.qq.com/s/9Jhz-r9ZbJnywRLFCuRUAg"
+    "link": "https://mp.weixin.qq.com/s/9Jhz-r9ZbJnywRLFCuRUAg",
+    "cover": "/images/research/articles/2020/03-28.jpg",
+    "coverPosition": "50% 36%"
   },
   {
     "title": "单店年入破亿的Atelier New York - 新零售趋势下的顶尖买手店如何打造",
@@ -1031,7 +1218,9 @@
       "趋势洞察"
     ],
     "author": "彼山",
-    "link": "https://mp.weixin.qq.com/s/6DzhCRyvxRQ-hNUisL255A"
+    "link": "https://mp.weixin.qq.com/s/6DzhCRyvxRQ-hNUisL255A",
+    "project": "Atelier New York",
+    "cover": "/images/research/articles/2020/03-27.jpg"
   },
   {
     "title": "从电子产品专业市场到生活方式体验平台，凯德这次交出一个高分答卷",
@@ -1040,7 +1229,9 @@
       "案例研究"
     ],
     "author": "王晨歌",
-    "link": "https://mp.weixin.qq.com/s/AG7O9vqlophy5RjUHdRSQw"
+    "link": "https://mp.weixin.qq.com/s/AG7O9vqlophy5RjUHdRSQw",
+    "project": "新加坡福南Mall（Funan）",
+    "cover": "/images/research/articles/2020/02-24.jpg"
   },
   {
     "title": "疫情危机下的中国城市问题冷思考",
@@ -1049,7 +1240,8 @@
       "趋势洞察"
     ],
     "author": "彼山",
-    "link": "https://mp.weixin.qq.com/s/c5Hy4YktJj6lIWTPZDa9bQ"
+    "link": "https://mp.weixin.qq.com/s/c5Hy4YktJj6lIWTPZDa9bQ",
+    "cover": "/images/research/articles/2020/02-02.jpg"
   },
   {
     "title": "作为一个商业设计人，我们整天都在想啥？",
@@ -1058,7 +1250,8 @@
       "趋势洞察"
     ],
     "author": "刘凡",
-    "link": "https://mp.weixin.qq.com/s/ZJUqWXs6vl6swsWAp-myDA"
+    "link": "https://mp.weixin.qq.com/s/ZJUqWXs6vl6swsWAp-myDA",
+    "cover": "/images/research/articles/2020/01-17.jpg"
   },
   {
     "title": "活动推荐 I 2020麓客城市创想礼-7位嘉宾，共论驱动的力量",
@@ -1067,7 +1260,9 @@
       "活动资讯"
     ],
     "author": "麓湖生态城",
-    "link": "https://mp.weixin.qq.com/s/O985VUPMLhWv1uawO91x1g"
+    "link": "https://mp.weixin.qq.com/s/O985VUPMLhWv1uawO91x1g",
+    "project": "2020麓客城市创想礼",
+    "cover": "/images/research/articles/2019/12-26.jpg"
   },
   {
     "title": "深度解读当下最红的餐饮文化综合体-超级文和友",
@@ -1076,7 +1271,9 @@
       "案例研究"
     ],
     "author": "罗磊鑫",
-    "link": "https://mp.weixin.qq.com/s/yiuef3ZZe-vYdspzQz5dsg"
+    "link": "https://mp.weixin.qq.com/s/yiuef3ZZe-vYdspzQz5dsg",
+    "project": "超级文和友",
+    "cover": "/images/research/articles/2019/12-18.jpg"
   },
   {
     "title": "WeWork上市滑铁卢&共享办公寒冬之际，有家你没听过的新玩家正逆势而起",
@@ -1085,7 +1282,9 @@
       "案例研究"
     ],
     "author": "张弛",
-    "link": "https://mp.weixin.qq.com/s/bhVEVC6-uqomqnFeDy5SFg"
+    "link": "https://mp.weixin.qq.com/s/bhVEVC6-uqomqnFeDy5SFg",
+    "project": "Second Home Hollywood",
+    "cover": "/images/research/articles/2019/11-08.jpg"
   },
   {
     "title": "重塑文化自信，他们想展示一个直接而正确的中国",
@@ -1094,7 +1293,9 @@
       "案例研究"
     ],
     "author": "金婷",
-    "link": "https://mp.weixin.qq.com/s/AStWaIb8P3a3-YNpOHViXg"
+    "link": "https://mp.weixin.qq.com/s/AStWaIb8P3a3-YNpOHViXg",
+    "project": "端木良锦",
+    "cover": "/images/research/articles/2019/09-11.jpg"
   },
   {
     "title": "办公革命时代，腾讯总部与FACEBOOK总部谁将引领风骚？",
@@ -1104,7 +1305,9 @@
       "趋势洞察"
     ],
     "author": "徐霆威",
-    "link": "https://mp.weixin.qq.com/s/lXURJ3ZuSiMBONH6TnB44Q"
+    "link": "https://mp.weixin.qq.com/s/lXURJ3ZuSiMBONH6TnB44Q",
+    "project": "腾讯总部、Facebook总部",
+    "cover": "/images/research/articles/2019/09-11-2.jpg"
   },
   {
     "title": "顶级商场只为国外重奢而开？看年轻国牌端木良锦如何逆流而上",
@@ -1114,7 +1317,9 @@
       "趋势洞察"
     ],
     "author": "罗磊鑫，金婷",
-    "link": "https://mp.weixin.qq.com/s/eVvGiwJQx_Cp92RW40dUKg"
+    "link": "https://mp.weixin.qq.com/s/eVvGiwJQx_Cp92RW40dUKg",
+    "project": "端木良锦",
+    "cover": "/images/research/articles/2019/09-04.jpg"
   },
   {
     "title": "小政府社会中的城市旧改：从香港“保育中环”说起",
@@ -1124,7 +1329,9 @@
       "趋势洞察"
     ],
     "author": "Will",
-    "link": "https://mp.weixin.qq.com/s/2D3etdi3AaNcPf9ATRLXrQ"
+    "link": "https://mp.weixin.qq.com/s/2D3etdi3AaNcPf9ATRLXrQ",
+    "project": "香港保育中环",
+    "cover": "/images/research/articles/2019/08-28.jpg"
   },
   {
     "title": "在西班牙“美好生活典范”里，我看到了中国社区商业的距离",
@@ -1133,7 +1340,9 @@
       "案例研究"
     ],
     "author": "Juan，金婷",
-    "link": "https://mp.weixin.qq.com/s/XbbJ7ZTo9HjyTKDvETebeQ"
+    "link": "https://mp.weixin.qq.com/s/XbbJ7ZTo9HjyTKDvETebeQ",
+    "project": "马德里圣安东市场",
+    "cover": "/images/research/articles/2019/08-21.jpg"
   },
   {
     "title": "用“自由建筑”拷问建筑本质的石上纯也 | 展览推荐",
@@ -1142,7 +1351,9 @@
       "案例研究"
     ],
     "author": "王晨歌",
-    "link": "https://mp.weixin.qq.com/s/O2QrrQ-K-DhGKa4Mk8SACw"
+    "link": "https://mp.weixin.qq.com/s/O2QrrQ-K-DhGKa4Mk8SACw",
+    "project": "石上纯也：自由建筑展",
+    "cover": "/images/research/articles/2019/08-14.jpg"
   },
   {
     "title": "场景商业时代，高区不再寂寞空虚冷",
@@ -1152,7 +1363,8 @@
       "案例研究"
     ],
     "author": "罗磊鑫",
-    "link": "https://mp.weixin.qq.com/s/6mZcg1oKL2yii00D5LBdTw"
+    "link": "https://mp.weixin.qq.com/s/6mZcg1oKL2yii00D5LBdTw",
+    "cover": "/images/research/articles/2019/07-31.jpg"
   },
   {
     "title": "赢商网专访彼山 | 为什么别人家的商场死角，能做到客流“爆表”？",
@@ -1161,7 +1373,8 @@
       "趋势洞察"
     ],
     "author": "黎韦韦",
-    "link": "https://mp.weixin.qq.com/s/3D3-OcYWGJcV51nyTLhPbg"
+    "link": "https://mp.weixin.qq.com/s/3D3-OcYWGJcV51nyTLhPbg",
+    "cover": "/images/research/articles/2019/07-24.jpg"
   },
   {
     "title": "立面花钱少，商业效果好？",
@@ -1171,7 +1384,8 @@
       "案例研究"
     ],
     "author": "吴冠中",
-    "link": "https://mp.weixin.qq.com/s/VnG0b_5S68QYqDt29K0oiA"
+    "link": "https://mp.weixin.qq.com/s/VnG0b_5S68QYqDt29K0oiA",
+    "cover": "/images/research/articles/2019/07-13.jpg"
   },
   {
     "title": "为什么我们不喜欢史上最壕的项目Hudson Yard",
@@ -1180,7 +1394,9 @@
       "案例研究"
     ],
     "author": "徐霆威",
-    "link": "https://mp.weixin.qq.com/s/Z9_B9gMSVmEx7zA5FPwEKQ"
+    "link": "https://mp.weixin.qq.com/s/Z9_B9gMSVmEx7zA5FPwEKQ",
+    "project": "Hudson Yards",
+    "cover": "/images/research/articles/2019/06-18.jpg"
   },
   {
     "title": "街头招牌这件小事难在哪？",
@@ -1189,7 +1405,8 @@
       "趋势洞察"
     ],
     "author": "徐霆威",
-    "link": "https://mp.weixin.qq.com/s/MRCdieCmKp0kRtZwXLCZVg"
+    "link": "https://mp.weixin.qq.com/s/MRCdieCmKp0kRtZwXLCZVg",
+    "cover": "/images/research/articles/2019/04-26.jpg"
   },
   {
     "title": "空间本身也可以成为体验业态-深度解析IconSiam（曼谷商业系列篇之四）",
@@ -1198,7 +1415,9 @@
       "案例研究"
     ],
     "author": "罗磊鑫",
-    "link": "https://mp.weixin.qq.com/s/kua7V45r5s6rt9ONE_KxqA"
+    "link": "https://mp.weixin.qq.com/s/kua7V45r5s6rt9ONE_KxqA",
+    "project": "IconSiam",
+    "cover": "/images/research/years/2019.jpg"
   },
   {
     "title": "艺术如何走进商业，又如何重塑商业运营模式",
@@ -1208,7 +1427,8 @@
       "案例研究"
     ],
     "author": "王晨歌",
-    "link": "https://mp.weixin.qq.com/s/MyyEcFaEE3w4J7SZuceeYg"
+    "link": "https://mp.weixin.qq.com/s/MyyEcFaEE3w4J7SZuceeYg",
+    "cover": "/images/research/articles/2019/01-02.jpg"
   },
   {
     "title": "奇观式商业空间为何兴起以及它将如何演化？",
@@ -1218,7 +1438,8 @@
       "案例研究"
     ],
     "author": "徐霆威",
-    "link": "https://mp.weixin.qq.com/s/dEsmKojv5Im9jw7ZxLtTnw"
+    "link": "https://mp.weixin.qq.com/s/dEsmKojv5Im9jw7ZxLtTnw",
+    "cover": "/images/research/years/2018.jpg"
   },
   {
     "title": "以小见大-商业事件空间的设计与运营思路拓展",
@@ -1228,7 +1449,9 @@
       "趋势洞察"
     ],
     "author": "王晨歌",
-    "link": "https://mp.weixin.qq.com/s/cnBEg0KLtJC8dsF5wAdu4g"
+    "link": "https://mp.weixin.qq.com/s/cnBEg0KLtJC8dsF5wAdu4g",
+    "project": "千禧城艺术中心",
+    "cover": "/images/research/articles/2018/10-22.jpg"
   },
   {
     "title": "只会比谁高？摩天楼鉴赏系列3- 都市孤岛的新生",
@@ -1238,7 +1461,9 @@
       "案例研究"
     ],
     "author": "唐乐",
-    "link": "https://mp.weixin.qq.com/s/7il2ZQcVvakbZxoCztWpxg"
+    "link": "https://mp.weixin.qq.com/s/7il2ZQcVvakbZxoCztWpxg",
+    "cover": "/images/research/articles/2018/09-26.jpg",
+    "coverPosition": "50% 10%"
   },
   {
     "title": "只会比谁高？摩天楼鉴赏系列2- 绿巨人的进化",
@@ -1248,7 +1473,9 @@
       "案例研究"
     ],
     "author": "唐乐",
-    "link": "https://mp.weixin.qq.com/s/Jav36NYrGiLtgXjB_jKfqA"
+    "link": "https://mp.weixin.qq.com/s/Jav36NYrGiLtgXjB_jKfqA",
+    "cover": "/images/research/articles/2018/09-25.jpg",
+    "coverBackground": "#ffffff"
   },
   {
     "title": "只会比谁高？摩天楼鉴赏系列1- 和天空竞赛的超级结构",
@@ -1258,7 +1485,8 @@
       "案例研究"
     ],
     "author": "唐乐",
-    "link": "https://mp.weixin.qq.com/s/y13RzFSpxgJ64SWtm6mQxQ"
+    "link": "https://mp.weixin.qq.com/s/y13RzFSpxgJ64SWtm6mQxQ",
+    "cover": "/images/research/articles/2018/09-13.jpg"
   },
   {
     "title": "生意兴隆却花10亿美金重新改造，比你优秀的商业项目还比你努力-洛杉矶Century City Mall",
@@ -1267,7 +1495,10 @@
       "案例研究"
     ],
     "author": "彼山",
-    "link": "https://mp.weixin.qq.com/s/M-ZOifx6wZYgcUii8Qg2OA"
+    "link": "https://mp.weixin.qq.com/s/M-ZOifx6wZYgcUii8Qg2OA",
+    "project": "Westfield Century City",
+    "cover": "/images/research/articles/2018/03-09.jpg",
+    "coverPosition": "50% 0%"
   },
   {
     "title": "百年斗牛场变身欧洲明星地标商业--巴塞罗那LAS ARENAS!",
@@ -1276,7 +1507,10 @@
       "案例研究"
     ],
     "author": "Yonders-吴冠中",
-    "link": "https://mp.weixin.qq.com/s/LUjLDkqSkf7ncxRExy-Zjw"
+    "link": "https://mp.weixin.qq.com/s/LUjLDkqSkf7ncxRExy-Zjw",
+    "project": "巴塞罗那Las Arenas",
+    "cover": "/images/research/articles/2018/02-20.jpg",
+    "coverPosition": "50% 70%"
   },
   {
     "title": "来福士中国15年，解读当代商业地产的运营之道",
@@ -1286,7 +1520,10 @@
       "趋势洞察"
     ],
     "author": "彼山",
-    "link": "https://mp.weixin.qq.com/s/9mYv25_bhazthc6wMqTWvw"
+    "link": "https://mp.weixin.qq.com/s/9mYv25_bhazthc6wMqTWvw",
+    "project": "来福士",
+    "cover": "/images/research/articles/2017/10-16.jpg",
+    "coverPosition": "50% 0%"
   },
   {
     "title": "深度 | 城市更新中的商业类旧改项目营造指南",
@@ -1296,7 +1533,8 @@
       "案例研究"
     ],
     "author": "徐霆威",
-    "link": "https://mp.weixin.qq.com/s/PCrc55bMCk7qDKu0AtVS-Q"
+    "link": "https://mp.weixin.qq.com/s/PCrc55bMCk7qDKu0AtVS-Q",
+    "cover": "/images/research/articles/2017/09-16.jpg"
   },
   {
     "title": "后商业时代的形与神 | 曼谷商业系列篇之三",
@@ -1306,7 +1544,10 @@
       "趋势洞察"
     ],
     "author": "彼山-晨歌",
-    "link": "https://mp.weixin.qq.com/s/_G41dc2NIrXsUrkPk8X2bA"
+    "link": "https://mp.weixin.qq.com/s/_G41dc2NIrXsUrkPk8X2bA",
+    "project": "Siam Discovery",
+    "cover": "/images/research/articles/2017/07-26.jpg",
+    "coverPosition": "50% 12%"
   },
   {
     "title": "上海愚园路900米设计升级，需要不平凡的设计力量！",
@@ -1316,7 +1557,9 @@
       "活动资讯"
     ],
     "author": "彼山",
-    "link": "https://mp.weixin.qq.com/s/HNTmT62ugnaihMEPFLsRMQ"
+    "link": "https://mp.weixin.qq.com/s/HNTmT62ugnaihMEPFLsRMQ",
+    "project": "上海愚园路",
+    "cover": "/images/research/years/2017.jpg"
   },
   {
     "title": "万字长文 | 反购物中心 - 未来商业空间趋势前瞻",
@@ -1325,7 +1568,9 @@
       "趋势洞察"
     ],
     "author": "彼山-Ting",
-    "link": "https://mp.weixin.qq.com/s/AEvZUDTqQ5k3XfgALYTKRA"
+    "link": "https://mp.weixin.qq.com/s/AEvZUDTqQ5k3XfgALYTKRA",
+    "cover": "/images/research/articles/2017/06-19.jpg",
+    "coverPosition": "50% 6%"
   },
   {
     "title": "商业设计干货第二弹！深度剖析商业中庭设计!",
@@ -1335,7 +1580,8 @@
       "案例研究"
     ],
     "author": "YONDERS-吴冠中",
-    "link": "https://mp.weixin.qq.com/s/BzqQncxNfss1N_olAtJHSg"
+    "link": "https://mp.weixin.qq.com/s/BzqQncxNfss1N_olAtJHSg",
+    "cover": "/images/research/articles/2017/06-08.jpg"
   },
   {
     "title": "设计之都的高端商业地标项目，人不傻钱还很多...（曼谷商业系列篇之二）",
@@ -1344,7 +1590,10 @@
       "案例研究"
     ],
     "author": "彼山Ting",
-    "link": "https://mp.weixin.qq.com/s/jLpi492k93Qs3xa5GrJQGw"
+    "link": "https://mp.weixin.qq.com/s/jLpi492k93Qs3xa5GrJQGw",
+    "project": "Central Embassy",
+    "cover": "/images/research/articles/2017/05-27.jpg",
+    "coverPosition": "50% 10%"
   },
   {
     "title": "垂死病中惊坐起，书店业态的开发商入坑指南",
@@ -1354,7 +1603,9 @@
       "案例研究"
     ],
     "author": "彼山 - Ting",
-    "link": "https://mp.weixin.qq.com/s/NxulVqS8YL3LVKtmCo_Tbg"
+    "link": "https://mp.weixin.qq.com/s/NxulVqS8YL3LVKtmCo_Tbg",
+    "cover": "/images/research/articles/2017/05-17.jpg",
+    "coverPosition": "50% 12%"
   },
   {
     "title": "啥样的商业建筑立面才能助力地产开发？",
@@ -1364,7 +1615,8 @@
       "案例研究"
     ],
     "author": "彼山-吴冠中",
-    "link": "https://mp.weixin.qq.com/s/a0WvMIMjuKTRy3sSyM9iOQ"
+    "link": "https://mp.weixin.qq.com/s/a0WvMIMjuKTRy3sSyM9iOQ",
+    "cover": "/images/research/articles/2017/05-14.jpg"
   },
   {
     "title": "译作 | 深层织入城市，商业打造的未来趋势",
@@ -1373,7 +1625,8 @@
       "趋势洞察"
     ],
     "author": "曾春兰（译写）",
-    "link": "https://mp.weixin.qq.com/s/jzWEtpwEcyTnrfaP-dFz1A"
+    "link": "https://mp.weixin.qq.com/s/jzWEtpwEcyTnrfaP-dFz1A",
+    "cover": "/images/research/articles/2017/04-14.jpg"
   },
   {
     "title": "‘项目要够好，造价要够低’的开发商白日梦如何成为可能（曼谷商业系列篇之一）",
@@ -1382,7 +1635,10 @@
       "案例研究"
     ],
     "author": "彼山团队",
-    "link": "https://mp.weixin.qq.com/s/7IZVkWhCs54gy_bdh2XRMw"
+    "link": "https://mp.weixin.qq.com/s/7IZVkWhCs54gy_bdh2XRMw",
+    "project": "The Commons",
+    "cover": "/images/research/articles/2017/04-05.jpg",
+    "coverPosition": "50% 58%"
   },
   {
     "title": "中国总部雄霸的国外老码头，商业更新开发是怎么玩出高大上的？",
@@ -1391,7 +1647,10 @@
       "案例研究"
     ],
     "author": "Yonders",
-    "link": "https://mp.weixin.qq.com/s/VEW6GFe64RBpC8it4HOwDQ"
+    "link": "https://mp.weixin.qq.com/s/VEW6GFe64RBpC8it4HOwDQ",
+    "project": "马德洛水岸码头（Puerto Madero）",
+    "cover": "/images/research/articles/2017/03-21.jpg",
+    "coverPosition": "50% 22%"
   },
   {
     "title": "50米微小物业怎么打造高逼格的街区商业？阿根廷BARRIO来教你！",
@@ -1400,7 +1659,10 @@
       "案例研究"
     ],
     "author": "YONDERS",
-    "link": "https://mp.weixin.qq.com/s/QRp0i_6TjrDHp7ob-rzYgw"
+    "link": "https://mp.weixin.qq.com/s/QRp0i_6TjrDHp7ob-rzYgw",
+    "project": "BARRIO",
+    "cover": "/images/research/articles/2017/03-12.jpg",
+    "coverPosition": "50% 70%"
   },
   {
     "title": "新人居！新生活！带你看看武汉的“新古田\"！II",
@@ -1410,7 +1672,9 @@
       "案例研究"
     ],
     "author": "YONDERS",
-    "link": "https://mp.weixin.qq.com/s/ufKB8Urr7aSQ9pzI9mo8fg"
+    "link": "https://mp.weixin.qq.com/s/ufKB8Urr7aSQ9pzI9mo8fg",
+    "project": "武汉古田片区",
+    "cover": "/images/research/articles/2017/01-15.jpg"
   },
   {
     "title": "新玩法！海外微民宿！澳洲拜伦公寓！",
@@ -1420,7 +1684,10 @@
       "趋势洞察"
     ],
     "author": "YONDERS",
-    "link": "https://mp.weixin.qq.com/s/1regWdcUVOoOhM3sWTXqgw"
+    "link": "https://mp.weixin.qq.com/s/1regWdcUVOoOhM3sWTXqgw",
+    "project": "澳洲拜伦公寓",
+    "cover": "/images/research/articles/2017/01-06.jpg",
+    "coverBackground": "#000000"
   },
   {
     "title": "HAPPY NEW YEAR YONDERS！",
@@ -1429,7 +1696,8 @@
       "机构动态"
     ],
     "author": "YONDER",
-    "link": "https://mp.weixin.qq.com/s/600Qkw3zHsrUN9ydhgbiQg"
+    "link": "https://mp.weixin.qq.com/s/600Qkw3zHsrUN9ydhgbiQg",
+    "cover": "/images/research/articles/2017/01-01.jpg"
   },
   {
     "title": "德芭与彩虹千禧城书店，属于你的城市客厅！",
@@ -1438,7 +1706,10 @@
       "项目复盘"
     ],
     "author": "YONDERS",
-    "link": "https://mp.weixin.qq.com/s/qGIq96yo3uQaptHfVhAyFQ"
+    "link": "https://mp.weixin.qq.com/s/qGIq96yo3uQaptHfVhAyFQ",
+    "project": "德芭与彩虹千禧城书店",
+    "cover": "/images/research/years/2016.jpg",
+    "coverPosition": "50% 15%"
   },
   {
     "title": "《一个商业街区的自我修养》",
@@ -1448,7 +1719,9 @@
       "案例研究"
     ],
     "author": "YONDERS",
-    "link": "https://mp.weixin.qq.com/s/2E4HHynO44tQsyYtt_wTTg"
+    "link": "https://mp.weixin.qq.com/s/2E4HHynO44tQsyYtt_wTTg",
+    "cover": "/images/research/articles/2016/12-22.jpg",
+    "coverPosition": "50% 16%"
   },
   {
     "title": "匠心星球X千禧城 - 一个人气，圈层，商户三位一体的‘匠心活动’",
@@ -1458,7 +1731,10 @@
       "社群实践"
     ],
     "author": "Yonder",
-    "link": "https://mp.weixin.qq.com/s/hmnuhGcrGdj62XErRl5Lrg"
+    "link": "https://mp.weixin.qq.com/s/hmnuhGcrGdj62XErRl5Lrg",
+    "project": "武汉千禧城·匠心星球",
+    "cover": "/images/research/articles/2016/12-15.jpg",
+    "coverPosition": "50% 14%"
   },
   {
     "title": "涅槃重生！带你看看武汉的“新古田\"！",
@@ -1468,7 +1744,9 @@
       "案例研究"
     ],
     "author": "王峣+Yonders",
-    "link": "https://mp.weixin.qq.com/s/GEQiCoG5wcdadjt0CgOXxg"
+    "link": "https://mp.weixin.qq.com/s/GEQiCoG5wcdadjt0CgOXxg",
+    "project": "武汉古田片区",
+    "cover": "/images/research/articles/2017/01-15.jpg"
   },
   {
     "title": "社区商业或底商=low？这个项目告诉too naive！",
@@ -1477,7 +1755,9 @@
       "案例研究"
     ],
     "author": "彼山",
-    "link": "https://mp.weixin.qq.com/s/lTwCcODj82AdzxrjYf1KGg"
+    "link": "https://mp.weixin.qq.com/s/lTwCcODj82AdzxrjYf1KGg",
+    "project": "Runway Playa Vista",
+    "cover": "/images/research/articles/2016/11-15.jpg"
   },
   {
     "title": "露营也可以做成商业体验主题？这个项目让你涨涨姿势",
@@ -1486,7 +1766,10 @@
       "案例研究"
     ],
     "author": "Yonders",
-    "link": "https://mp.weixin.qq.com/s/-BGrYDDo4yn1jOiURMn2Ew"
+    "link": "https://mp.weixin.qq.com/s/-BGrYDDo4yn1jOiURMn2Ew",
+    "project": "The Camp Site",
+    "cover": "/images/research/articles/2016/11-03.jpg",
+    "coverPosition": "50% 84%"
   },
   {
     "title": "亲身攻略 | 濑户内海悬崖边,安藤忠雄的清水混凝土酒店",
@@ -1495,7 +1778,10 @@
       "案例研究"
     ],
     "author": "Yonders",
-    "link": "https://mp.weixin.qq.com/s/a2NW2G9k6quChrftP7oReg"
+    "link": "https://mp.weixin.qq.com/s/a2NW2G9k6quChrftP7oReg",
+    "project": "TOTO淡路海风酒店",
+    "cover": "/images/research/articles/2016/10-26.jpg",
+    "coverPosition": "50% 86%"
   },
   {
     "title": "一个面朝大海，春暖花开的购物中心",
@@ -1504,7 +1790,9 @@
       "案例研究"
     ],
     "author": "彼山",
-    "link": "https://mp.weixin.qq.com/s/-rYbxR6j8Qa8gOnOqT2Tjg"
+    "link": "https://mp.weixin.qq.com/s/-rYbxR6j8Qa8gOnOqT2Tjg",
+    "project": "Pacific City",
+    "cover": "/images/research/articles/2016/10-20.jpg"
   },
   {
     "title": "土地太小？层数太多？东京这道涩谷之光照样亮瞎你的双眼",
@@ -1513,7 +1801,10 @@
       "案例研究"
     ],
     "author": "Yonders",
-    "link": "https://mp.weixin.qq.com/s/K0UhRjOYi1O85CxxPihyog"
+    "link": "https://mp.weixin.qq.com/s/K0UhRjOYi1O85CxxPihyog",
+    "project": "涩谷之光（Shibuya Hikarie）",
+    "cover": "/images/research/articles/2016/10-14.jpg",
+    "coverPosition": "50% 64%"
   },
   {
     "title": "飘洋过海来看你，澳洲第一咖啡品牌空降千禧城",
@@ -1522,7 +1813,9 @@
       "项目复盘"
     ],
     "author": "YONDERS",
-    "link": "https://mp.weixin.qq.com/s/Ayx7W4xV1WoWHLRjhkf7ow"
+    "link": "https://mp.weixin.qq.com/s/Ayx7W4xV1WoWHLRjhkf7ow",
+    "project": "武汉千禧城高乐雅咖啡",
+    "cover": "/images/research/articles/2016/10-09.jpg"
   },
   {
     "title": "这个小而迷人的商业项目可能预示着中国商业地产未来的方向",
@@ -1532,7 +1825,10 @@
       "趋势洞察"
     ],
     "author": "Yonders",
-    "link": "https://mp.weixin.qq.com/s/FQreu18_rY9p4NYGWJBpSQ"
+    "link": "https://mp.weixin.qq.com/s/FQreu18_rY9p4NYGWJBpSQ",
+    "project": "The Platform",
+    "cover": "/images/research/articles/2016/09-27.jpg",
+    "coverPosition": "50% 78%"
   },
   {
     "title": "美国商业鬼才改废工厂 变身加州最潮美食圣地",
@@ -1541,7 +1837,10 @@
       "案例研究"
     ],
     "author": "YONDERS",
-    "link": "https://mp.weixin.qq.com/s/MhQ_9WHlWmCMBDmL1UqgAQ"
+    "link": "https://mp.weixin.qq.com/s/MhQ_9WHlWmCMBDmL1UqgAQ",
+    "project": "Anaheim Packing House",
+    "cover": "/images/research/articles/2016/09-15.jpg",
+    "coverPosition": "50% 90%"
   },
   {
     "title": "隈研吾爆改旧仓库 打造东京最潮文艺圣地",
@@ -1550,7 +1849,10 @@
       "案例研究"
     ],
     "author": "未署名",
-    "link": "https://mp.weixin.qq.com/s/g9cxhfiq8j_yzg85D2OT0A"
+    "link": "https://mp.weixin.qq.com/s/g9cxhfiq8j_yzg85D2OT0A",
+    "project": "La Kagu",
+    "cover": "/images/research/articles/2016/09-09.jpg",
+    "coverPosition": "50% 44%"
   },
   {
     "title": "有了她，武汉从此媲美纽约！",
@@ -1560,6 +1862,8 @@
       "案例研究"
     ],
     "author": "Yonder Design",
-    "link": "https://mp.weixin.qq.com/s/BWrtdRKvLuoNhy51Vs23uQ"
+    "link": "https://mp.weixin.qq.com/s/BWrtdRKvLuoNhy51Vs23uQ",
+    "project": "武汉千禧城",
+    "cover": "/images/research/articles/2016/09-01.jpg"
   }
 ]

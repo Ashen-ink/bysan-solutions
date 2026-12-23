@@ -6,7 +6,9 @@ import { useSiteLanguage } from "@/components/site-language";
 import { homeNavigation } from "@/lib/home-navigation";
 import "./home-navigation.css";
 
-export default function HomeNavigation({ onProjects = false }: { onProjects?: boolean }) {
+type Page = "home" | "projects" | "project" | "research";
+
+export default function HomeNavigation({ page = "home" }: { page?: Page }) {
   const { language, setLanguage } = useSiteLanguage();
   const menuId = useId();
   const copy = homeNavigation[language];
@@ -138,12 +140,13 @@ export default function HomeNavigation({ onProjects = false }: { onProjects?: bo
         </button>
         <div ref={expanded} id={menuId} className="navigation-group" inert={!open}>
           {copy.items.map(({ label, section, href }) => {
-            const destination = href ?? (onProjects ? (section === "top" ? "/" : `/#${section}`) : null);
+            const destination = href ?? (page === "home" ? null : section === "top" ? "/" : `/#${section}`);
             const text = <span className="glass-label">{label}</span>;
             return destination ? (
               <Link
                 key={destination} href={destination} className="glass-button" onClick={closeMenu}
-                transitionTypes={onProjects && destination === "/projects" ? ["close-project"] : undefined}
+                aria-current={destination === `/${page}` ? "page" : undefined}
+                transitionTypes={page === "project" && destination === "/projects" ? ["close-project"] : undefined}
               >
                 {text}
               </Link>
