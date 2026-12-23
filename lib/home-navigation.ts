@@ -8,7 +8,7 @@ export const homeNavigation = {
       { label: "首页", section: "top" },
       { label: "全部项目", href: "/projects" },
       { label: "研究", href: "/research" },
-      { label: "联系我们", section: "contact" },
+      { label: "联系我们", href: "/contact" },
     ],
   },
   en: {
@@ -20,7 +20,7 @@ export const homeNavigation = {
       { label: "Home", section: "top" },
       { label: "All Projects", href: "/projects" },
       { label: "Research", href: "/research" },
-      { label: "Contact", section: "contact" },
+      { label: "Contact", href: "/contact" },
     ],
   },
 };

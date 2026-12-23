@@ -297,7 +297,7 @@ export const contact = {
   socials: [
     { label: "小红书", href: "https://www.xiaohongshu.com/user/profile/562a5cc54476084e974b7011" },
     { label: "微信公众号", href: null },
-  ],
+  ] as const,
 };
 
 export const nav = [

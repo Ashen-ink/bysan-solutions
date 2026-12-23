@@ -6,7 +6,7 @@ import { useSiteLanguage } from "@/components/site-language";
 import { homeNavigation } from "@/lib/home-navigation";
 import "./home-navigation.css";
 
-type Page = "home" | "projects" | "project" | "research";
+type Page = "home" | "projects" | "project" | "research" | "contact";
 
 export default function HomeNavigation({ page = "home" }: { page?: Page }) {
   const { language, setLanguage } = useSiteLanguage();

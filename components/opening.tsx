@@ -13,7 +13,7 @@ export default function Opening({ language }: { language: HomeLanguage }) {
     const section = root.current;
     if (!section) return;
     const experience = section.closest<HTMLElement>(".home-experience")!;
-    const papers = Array.from(experience.querySelectorAll<HTMLElement>(".home-paper"));
+    const papers = Array.from(experience.querySelectorAll<HTMLElement>(".approach-stage, .home-paper"));
     const spreads = Array.from(experience.querySelectorAll<HTMLElement>("[data-white-logo]"));
     const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
     let frame = 0;

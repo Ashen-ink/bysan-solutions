@@ -1,7 +1,6 @@
 "use client";
 
 import { useEffect, useRef } from "react";
-import Image from "next/image";
 import { brand } from "@/lib/brand";
 import { createRidges, drawStill, minTerrainAspect, type RidgeMotion } from "@/lib/gl/ridgeline";
 
@@ -164,8 +163,14 @@ export default function FooterTerrain() {
 
   return (
     <div className="footer-terrain" ref={scene}>
-      <span className="footer-wordmark">
-        <Image src={brand.image} width={brand.width} height={brand.height} alt={brand.name} draggable={false} unoptimized />
+      <span className="footer-wordmark" role="img" aria-label="Bysan Solutions" lang="en">
+        {/* Each viewBox frames one word in the existing bilingual logo. */}
+        <svg viewBox="22 200 146 59" aria-hidden="true">
+          <image href={brand.image} width={brand.width} height={brand.height} />
+        </svg>
+        <svg viewBox="210 200 250 59" aria-hidden="true">
+          <image href={brand.image} width={brand.width} height={brand.height} />
+        </svg>
       </span>
     </div>
   );

@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, type ReactNode } from "react";
 import BrandEntry from "@/components/brand-entry";
+import HomeApproach from "@/components/approach";
 import HomeNavigation from "@/components/home-navigation";
 import HomeIntroduction from "@/components/home-introduction";
 import HomeResearch from "@/components/home-research";
@@ -44,6 +45,7 @@ export default function HomeExperience({ children }: { children: ReactNode }) {
         <Opening language={language} />
         <HomeIntroduction />
         <HomeResearch />
+        <HomeApproach language={language} />
         {children}
       </main>
       <HomeNavigation />

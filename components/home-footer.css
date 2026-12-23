@@ -1,5 +1,5 @@
 .home-footer {
-  height: max(100svh, 56.25vw);
+  height: clamp(100svh, 56.25vw, 140svh);
   grid-template-rows: 1fr 2fr;
   color: #fff;
   background: #000;
@@ -20,8 +20,11 @@
   font-size: clamp(48px, 5.2vw, 98px);
   line-height: 1.2;
   letter-spacing: -.045em;
-  padding-left: .45em;
+  text-align: center;
+  text-wrap: balance;
 }
+
+.footer-contact h2:lang(zh) { padding-left: .45em; }
 
 .footer-contact a {
   font-size: clamp(19px, 1.8vw, 36px);
@@ -42,6 +45,7 @@
 
 .footer-terrain canvas {
   position: absolute;
+  z-index: 1;
   inset: 0;
   width: 100%;
   height: 100%;
@@ -51,23 +55,35 @@
 
 .footer-wordmark {
   position: absolute;
-  top: 41%;
-  left: 50%;
-  width: calc(max(100cqw, 240cqh) - 2 * var(--home-edge));
-  translate: -50% -72.5%;
-  overflow: clip;
-  aspect-ratio: 441 / 59;
+  inset-inline: 0;
+  top: 32%;
+  translate: 0 -50%;
+  display: grid;
+  grid-template-columns: minmax(0, 146fr) minmax(0, 250fr);
+  column-gap: calc(100% * 42 / 438);
+  justify-items: center;
   pointer-events: none;
 }
 
-.footer-wordmark img {
-  position: absolute;
-  bottom: 0;
-  left: -4.7%;
-  width: 108.2%;
-  max-width: none;
+.footer-wordmark svg {
+  display: block;
+  width: 100%;
   height: auto;
+  overflow: hidden;
   filter: brightness(0) invert(1);
+}
+
+@media (aspect-ratio < 1/1) {
+  .footer-wordmark {
+    top: 40%;
+    translate: 0 -88%;
+    grid-template-columns: 100%;
+    max-width: 90cqh;
+    margin-inline: auto;
+    row-gap: 1.6cqh;
+  }
+
+  .footer-wordmark svg:first-child { width: calc(100% * 146 / 250); }
 }
 
 @keyframes ridge-title {
