@@ -3,6 +3,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useRef } from "react";
+import { assetUrl } from "@/lib/asset-url";
 import covers from "@/lib/data/project-covers.json";
 import { homeCopy, type HomeLanguage } from "@/lib/home";
 import useRibbonScroll from "@/components/use-ribbon-scroll";
@@ -29,7 +30,7 @@ export default function ProjectRibbon({ language }: { language: HomeLanguage }) 
                   >
                     <Image
                       className="project-ribbon-image"
-                      src={cover.image}
+                      src={assetUrl(cover.image)}
                       width={cover.width}
                       height={cover.height}
                       alt=""

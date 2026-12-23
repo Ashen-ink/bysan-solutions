@@ -1,4 +1,5 @@
 import projectsData from "@/lib/data/projects.json";
+import { assetUrl } from "./asset-url";
 
 export { capabilities, renewal } from "./v4/content";
 
@@ -16,7 +17,7 @@ const EN_FIX: Record<string, string> = {
 export function project(slug: string): Project {
   const p = bySlug.get(slug);
   if (!p?.image) throw new Error(`Missing project cover: ${slug}`);
-  return { ...p, en: EN_FIX[slug] ?? p.en };
+  return { ...p, en: EN_FIX[slug] ?? p.en, image: assetUrl(p.image) };
 }
 
 export type Frame = { src: string; cn: string; en: string };

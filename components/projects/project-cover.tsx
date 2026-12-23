@@ -1,5 +1,6 @@
 import Image from "next/image";
 import { ViewTransition } from "react";
+import { assetUrl } from "@/lib/asset-url";
 import type { PortfolioProject } from "@/lib/portfolio";
 import "./project-cover.css";
 
@@ -13,7 +14,7 @@ export default function ProjectCover({ project }: { project: Cover }) {
     >
       <div className="project-cover">
         <Image
-          src={project.hero.src} alt={project.cn} fill unoptimized
+          src={assetUrl(project.hero.src)} alt={project.cn} fill unoptimized
           style={{ objectPosition: project.hero.position }}
           loading="eager" fetchPriority="high" draggable={false}
         />

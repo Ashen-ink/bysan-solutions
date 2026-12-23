@@ -2,6 +2,7 @@
 
 import Image from "next/image";
 import { useEffect, useRef } from "react";
+import { assetUrl } from "@/lib/asset-url";
 import covers from "@/lib/data/project-covers.json";
 import "./home-grid.css";
 
@@ -120,7 +121,7 @@ export default function HomeGrid() {
         </ul>
         <div className="home-grid-trail" ref={trail} aria-hidden="true">
           {covers.map(cover => (
-            <Image key={cover.slug} src={cover.image} width={cover.width} height={cover.height} alt="" draggable={false} unoptimized />
+            <Image key={cover.slug} src={assetUrl(cover.image)} width={cover.width} height={cover.height} alt="" draggable={false} unoptimized />
           ))}
         </div>
       </div>
