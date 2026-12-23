@@ -5,6 +5,7 @@
   "scripts": {
     "dev": "next dev",
     "build": "next build",
+    "projects:sync": "bun scripts/build-project-field.mjs && bun scripts/index-projects.mjs",
     "start": "next start",
     "lint": "eslint"
   },
@@ -16,7 +17,8 @@
     "lenis": "^1.3.30",
     "next": "16.4.6",
     "react": "19.3.0",
-    "react-dom": "19.3.0"
+    "react-dom": "19.3.0",
+    "sharp": "0.35.5"
   },
   "devDependencies": {
     "@tailwindcss/turbopack": "4.3.3",

@@ -141,7 +141,10 @@ export default function HomeNavigation({ onProjects = false }: { onProjects?: bo
             const destination = href ?? (onProjects ? (section === "top" ? "/" : `/#${section}`) : null);
             const text = <span className="glass-label">{label}</span>;
             return destination ? (
-              <Link key={destination} href={destination} className="glass-button" onClick={closeMenu}>
+              <Link
+                key={destination} href={destination} className="glass-button" onClick={closeMenu}
+                transitionTypes={onProjects && destination === "/projects" ? ["close-project"] : undefined}
+              >
                 {text}
               </Link>
             ) : (

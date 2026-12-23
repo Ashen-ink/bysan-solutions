@@ -9,9 +9,10 @@
   "status": "完成",
   "client": "瑞安房地产",
   "category": "产品线研究",
-  "image": "/images/projects/ruian-community-research.jpg",
+  "image": "/projects/01-瑞安COMMUNITY+研究/封面.jpg",
   "width": 1600,
-  "height": 1200
+  "height": 1200,
+  "folder": "01-瑞安COMMUNITY+研究"
  },
  {
   "slug": "fengxian-nanqiao-xintiandi-shanghai",
@@ -23,10 +24,11 @@
   "status": "进行中",
   "client": "瑞安房地产",
   "category": "社区策划",
-  "image": "/images/projects/fengxian-nanqiao-xintiandi-shanghai.jpg",
+  "image": "/projects/02-奉贤南桥新天地·上海/封面.jpg",
   "width": 1600,
   "height": 1200,
-  "serviceStatus": "完成"
+  "serviceStatus": "完成",
+  "folder": "02-奉贤南桥新天地·上海"
  },
  {
   "slug": "sanlin-xintiandi-shanghai",
@@ -38,9 +40,10 @@
   "status": "进行中",
   "client": "瑞安房地产",
   "category": "社区策划",
-  "image": "/images/projects/sanlin-xintiandi-shanghai.jpg",
+  "image": "/projects/03-三林新天地·上海/封面.jpg",
   "width": 1600,
-  "height": 1200
+  "height": 1200,
+  "folder": "03-三林新天地·上海"
  },
  {
   "slug": "luxe-lakes-water-town-a7-and-a8-chengdu",
@@ -52,9 +55,10 @@
   "status": "建成",
   "client": "万华投资集团",
   "category": "项目策略",
-  "image": "/images/projects/luxe-lakes-water-town-a7-and-a8-chengdu.jpg",
+  "image": "/projects/04-麓湖水镇A7&A8·成都/封面.jpg",
   "width": 1600,
-  "height": 1200
+  "height": 1200,
+  "folder": "04-麓湖水镇A7&A8·成都"
  },
  {
   "slug": "nanhai-yiku-shenzhen",
@@ -66,9 +70,10 @@
   "status": "建成",
   "client": "招商蛇口",
   "category": "场景创新",
-  "image": "/images/projects/nanhai-yiku-shenzhen.png",
+  "image": "/projects/05-南海意库·深圳/封面.png",
   "width": 686,
-  "height": 451
+  "height": 451,
+  "folder": "05-南海意库·深圳"
  },
  {
   "slug": "minghua-wheel-shenzhen",
@@ -80,9 +85,10 @@
   "status": "建成",
   "client": "招商蛇口",
   "category": "场景创新",
-  "image": "/images/projects/minghua-wheel-shenzhen.png",
+  "image": "/projects/06-明华轮·深圳/封面.png",
   "width": 1567,
-  "height": 1002
+  "height": 1002,
+  "folder": "06-明华轮·深圳"
  },
  {
   "slug": "joy-city-commercial-planning",
@@ -94,9 +100,10 @@
   "status": "建成",
   "client": "大悦城控股",
   "category": "产品线研究",
-  "image": "/images/projects/joy-city-commercial-planning.jpg",
+  "image": "/projects/07-大悦城商业策划/其他版本/首页.jpg",
   "width": 1500,
-  "height": 1125
+  "height": 1125,
+  "folder": "07-大悦城商业策划"
  },
  {
   "slug": "meituan-drone-delivery",
@@ -108,9 +115,10 @@
   "status": "完成",
   "client": "美团",
   "category": "场景创新",
-  "image": "/images/projects/meituan-drone-delivery.jpg",
+  "image": "/projects/08-美团无人机配送/封面.jpg",
   "width": 1600,
-  "height": 1200
+  "height": 1200,
+  "folder": "08-美团无人机配送"
  },
  {
   "slug": "zhangjiang-water-ring-shanghai",
@@ -122,9 +130,10 @@
   "status": "进行中",
   "client": "张江集团",
   "category": "公共空间策划",
-  "image": "/images/projects/zhangjiang-water-ring-shanghai.jpg",
+  "image": "/projects/09-张江水环·上海/封面.jpg",
   "width": 1400,
-  "height": 933
+  "height": 933,
+  "folder": "09-张江水环·上海"
  },
  {
   "slug": "west-hongqiao-shanghai",
@@ -136,9 +145,10 @@
   "status": "进行中",
   "client": "西虹桥公司",
   "category": "商业策划",
-  "image": "/images/projects/west-hongqiao-shanghai.jpg",
+  "image": "/projects/10-西虹桥·上海/封面.jpg",
   "width": 819,
-  "height": 1024
+  "height": 1024,
+  "folder": "10-西虹桥·上海"
  },
  {
   "slug": "central-china-science-eco-city-wuhan",
@@ -150,9 +160,10 @@
   "status": "进行中",
   "client": "",
   "category": "项目策略",
-  "image": "/images/projects/central-china-science-eco-city-wuhan.jpg",
+  "image": "/projects/11-华中科学生态城·武汉/封面.jpg",
   "width": 1080,
-  "height": 675
+  "height": 675,
+  "folder": "11-华中科学生态城·武汉"
  },
  {
   "slug": "lu1885-luli-shanghai",
@@ -164,9 +175,10 @@
   "status": "建成",
   "client": "陆家嘴集团",
   "category": "场景创新",
-  "image": "/images/projects/lu1885-luli-shanghai.jpg",
+  "image": "/projects/12-LU1885陆里/封面.jpg",
   "width": 1600,
-  "height": 1200
+  "height": 1200,
+  "folder": "12-LU1885陆里"
  },
  {
   "slug": "poly-time-lane-hangzhou",
@@ -177,7 +189,8 @@
   "city": "杭州",
   "status": "建成",
   "client": "保利地产",
-  "category": "场景创新"
+  "category": "场景创新",
+  "folder": "13-保利时光里·杭州"
  },
  {
   "slug": "poly-time-lane-chengdu",
@@ -189,9 +202,10 @@
   "status": "建成",
   "client": "保利地产",
   "category": "场景创新",
-  "image": "/images/projects/poly-time-lane-chengdu.jpg",
+  "image": "/projects/14-保利时光里·成都/封面.jpg",
   "width": 1280,
-  "height": 812
+  "height": 812,
+  "folder": "14-保利时光里·成都"
  },
  {
   "slug": "poly-time-lane-beijing",
@@ -202,7 +216,8 @@
   "city": "北京",
   "status": "进行中",
   "client": "保利地产",
-  "category": "场景创新"
+  "category": "场景创新",
+  "folder": "15-保利时光里·北京"
  },
  {
   "slug": "huashan-river-shangan-park-wuhan",
@@ -214,9 +229,10 @@
   "status": "建成",
   "client": "武汉联投集团",
   "category": "场景创新",
-  "image": "/images/projects/huashan-river-shangan-park-wuhan.jpg",
+  "image": "/projects/16-花山河上岸公园·武汉/其他版本/首页.jpg",
   "width": 800,
-  "height": 600
+  "height": 600,
+  "folder": "16-花山河上岸公园·武汉"
  },
  {
   "slug": "wuhan-xintiandi-and-one-square-wuhan",
@@ -228,9 +244,10 @@
   "status": "建成",
   "client": "瑞安房地产",
   "category": "项目策略",
-  "image": "/images/projects/wuhan-xintiandi-and-one-square-wuhan.jpg",
+  "image": "/projects/17-武汉新天地及壹方·武汉/封面.jpg",
   "width": 1400,
-  "height": 1087
+  "height": 1087,
+  "folder": "17-武汉新天地及壹方·武汉"
  },
  {
   "slug": "songzhuang-shoukai-long-street",
@@ -242,9 +259,10 @@
   "status": "进行中",
   "client": "首开集团",
   "category": "场景创新",
-  "image": "/images/projects/songzhuang-shoukai-long-street.jpg",
+  "image": "/projects/18-宋庄首开LONG街/封面.jpg",
   "width": 1400,
-  "height": 788
+  "height": 788,
+  "folder": "18-宋庄首开LONG街"
  },
  {
   "slug": "c-park-shanghai",
@@ -256,9 +274,10 @@
   "status": "建成",
   "client": "新长宁集团",
   "category": "项目策略",
-  "image": "/images/projects/c-park-shanghai.jpg",
+  "image": "/projects/19-C-PARK·上海/其他版本/首页.jpg",
   "width": 1080,
-  "height": 719
+  "height": 719,
+  "folder": "19-C-PARK·上海"
  },
  {
   "slug": "iag-art-museum-shanghai",
@@ -270,9 +289,10 @@
   "status": "建成",
   "client": "新长宁集团",
   "category": "场景创新",
-  "image": "/images/projects/iag-art-museum-shanghai.jpg",
+  "image": "/projects/20-iag美术馆·上海/其他版本/首页.jpg",
   "width": 1199,
-  "height": 1800
+  "height": 1800,
+  "folder": "20-iag美术馆·上海"
  },
  {
   "slug": "hengshan-market-shanghai",
@@ -284,9 +304,10 @@
   "status": "进行中",
   "client": "上海创邑资产",
   "category": "场景创新",
-  "image": "/images/projects/hengshan-market-shanghai.jpg",
+  "image": "/projects/21-上海衡山集/其他版本/首页.jpg",
   "width": 1800,
-  "height": 1209
+  "height": 1209,
+  "folder": "21-上海衡山集"
  },
  {
   "slug": "looyard-changsha",
@@ -298,9 +319,10 @@
   "status": "建成",
   "client": "湖南环場商业",
   "category": "场景创新",
-  "image": "/images/projects/looyard-changsha.jpg",
+  "image": "/projects/22-LOOYARD·长沙/封面.jpg",
   "width": 1024,
-  "height": 513
+  "height": 513,
+  "folder": "22-LOOYARD·长沙"
  },
  {
   "slug": "guangyu-city-metro-commercial-tianjin",
@@ -312,9 +334,10 @@
   "status": "建成",
   "client": "天津轨道交通集团",
   "category": "场景创新",
-  "image": "/images/projects/guangyu-city-metro-commercial-tianjin.jpg",
+  "image": "/projects/23-光屿城地铁商业·天津/其他版本/首页.jpg",
   "width": 801,
-  "height": 534
+  "height": 534,
+  "folder": "23-光屿城地铁商业·天津"
  },
  {
   "slug": "beitun-market-props-system-shanghai",
@@ -325,7 +348,8 @@
   "city": "上海",
   "status": "建成",
   "client": "彼屯",
-  "category": "场景创新"
+  "category": "场景创新",
+  "folder": "24-彼屯市集道具系统·上海"
  },
  {
   "slug": "xiaotian-lab-shanghai",
@@ -337,9 +361,10 @@
   "status": "建成",
   "client": "",
   "category": "场景创新",
-  "image": "/images/projects/xiaotian-lab-shanghai.jpg",
+  "image": "/projects/25-小田实验室/其他版本/首页.jpg",
   "width": 1800,
-  "height": 1310
+  "height": 1310,
+  "folder": "25-小田实验室"
  },
  {
   "slug": "beitun-between-shanghai",
@@ -351,9 +376,10 @@
   "status": "进行中",
   "client": "彼屯",
   "category": "场景创新",
-  "image": "/images/projects/beitun-between-shanghai.jpg",
+  "image": "/projects/26-彼屯Between·上海/封面.jpg",
   "width": 1200,
-  "height": 800
+  "height": 800,
+  "folder": "26-彼屯Between·上海"
  },
  {
   "slug": "millennium-city-wuhan",
@@ -364,7 +390,8 @@
   "city": "武汉",
   "status": "建成",
   "client": "千禧城",
-  "category": "项目策略"
+  "category": "项目策略",
+  "folder": "27-千禧城·武汉"
  },
  {
   "slug": "millennium-city-xuzhou",
@@ -375,7 +402,8 @@
   "city": "徐州",
   "status": "建成",
   "client": "千禧城",
-  "category": "项目策略"
+  "category": "项目策略",
+  "folder": "28-千禧城·徐州"
  },
  {
   "slug": "cr-land-community-commercial-research",
@@ -386,7 +414,8 @@
   "city": "多地",
   "status": "建成",
   "client": "华润置地",
-  "category": "产品线研究"
+  "category": "产品线研究",
+  "folder": "29-华润社区商业研究"
  },
  {
   "slug": "vanke-wansheng-retail-trend-research",
@@ -397,7 +426,8 @@
   "city": "多地",
   "status": "",
   "client": "万科集团",
-  "category": "产品线研究"
+  "category": "产品线研究",
+  "folder": "30-万晟商业趋势研究"
  },
  {
   "slug": "ruian-residential-product-trend-research",
@@ -408,7 +438,8 @@
   "city": "上海",
   "status": "建成",
   "client": "瑞安房地产",
-  "category": "产品线研究"
+  "category": "产品线研究",
+  "folder": "31-瑞安居住产品趋势研究·上海"
  },
  {
   "slug": "ruian-xujing-project-shanghai",
@@ -420,9 +451,10 @@
   "status": "暂停",
   "client": "瑞安房地产",
   "category": "前期策划",
-  "image": "/images/projects/xujing-panlong-aerial-shanghai.jpg",
+  "image": "/projects/32-瑞安徐泾项目·上海/其他版本/首页.jpg",
   "width": 2000,
-  "height": 1331
+  "height": 1331,
+  "folder": "32-瑞安徐泾项目·上海"
  },
  {
   "slug": "yangpu-riverside-project-shanghai",
@@ -434,9 +466,10 @@
   "status": "暂停",
   "client": "瑞安房地产",
   "category": "前期策划",
-  "image": "/images/projects/yangpu-riverside-night-shanghai.jpg",
+  "image": "/projects/33-杨浦滨江项目·上海/其他版本/首页.jpg",
   "width": 1920,
-  "height": 1077
+  "height": 1077,
+  "folder": "33-杨浦滨江项目·上海"
  },
  {
   "slug": "qingpu-new-city-project-shanghai",
@@ -448,9 +481,10 @@
   "status": "暂停",
   "client": "瑞安房地产",
   "category": "前期策划",
-  "image": "/images/projects/qingpu-new-city-project-shanghai.jpg",
+  "image": "/projects/34-青浦新城项目·上海/其他版本/首页.jpg",
   "width": 1500,
-  "height": 1125
+  "height": 1125,
+  "folder": "34-青浦新城项目·上海"
  },
  {
   "slug": "wuhan-youth-palace-renewal",
@@ -461,7 +495,8 @@
   "city": "武汉",
   "status": "建成",
   "client": "武汉青少年宫",
-  "category": "场景创新"
+  "category": "场景创新",
+  "folder": "35-武汉青少年宫"
  },
  {
   "slug": "ali-yintai-urban-renewal",
@@ -472,7 +507,8 @@
   "city": "多地",
   "status": "暂停",
   "client": "阿里银泰",
-  "category": "片区规划"
+  "category": "片区规划",
+  "folder": "36-阿里银泰城市更新"
  },
  {
   "slug": "xujiahui-business-district-shanghai",
@@ -483,7 +519,8 @@
   "city": "上海",
   "status": "暂停",
   "client": "阿里银泰",
-  "category": "项目策略"
+  "category": "项目策略",
+  "folder": "37-徐家汇商圈"
  },
  {
   "slug": "shisanwan-lane-hangzhou",
@@ -494,7 +531,8 @@
   "city": "杭州",
   "status": "暂停",
   "client": "银泰商业集团",
-  "category": "项目策略"
+  "category": "项目策略",
+  "folder": "38-十三湾巷"
  },
  {
   "slug": "meilongzhen-plaza-shanghai",
@@ -505,7 +543,8 @@
   "city": "上海",
   "status": "暂停",
   "client": "银泰商业集团",
-  "category": "项目策略"
+  "category": "项目策略",
+  "folder": "39-梅陇镇广场"
  },
  {
   "slug": "wangfujing-no-277-urban-renewal-concept-plan-beijing",
@@ -516,7 +555,8 @@
   "city": "北京",
   "status": "",
   "client": "锦和集团",
-  "category": "片区规划"
+  "category": "片区规划",
+  "folder": "40-北京王府井277号城市更新概念规划"
  },
  {
   "slug": "shenzhen-yidan-center",
@@ -527,7 +567,8 @@
   "city": "深圳",
   "status": "建成",
   "client": "陈一丹基金会",
-  "category": "项目策略"
+  "category": "项目策略",
+  "folder": "41-深圳一丹"
  },
  {
   "slug": "sanlin-riverside-shanghai",
@@ -539,9 +580,10 @@
   "status": "建成",
   "client": "上海地产集团",
   "category": "片区规划",
-  "image": "/images/projects/sanlin-riverside-shanghai.jpg",
+  "image": "/projects/42-三林滨江·上海/其他版本/首页.jpg",
   "width": 1080,
-  "height": 608
+  "height": 608,
+  "folder": "42-三林滨江·上海"
  },
  {
   "slug": "taihua-mall-suzhou",
@@ -552,7 +594,8 @@
   "city": "苏州",
   "status": "建成",
   "client": "泰华集团",
-  "category": "项目策略"
+  "category": "项目策略",
+  "folder": "43-泰华商城·苏州"
  },
  {
   "slug": "hechang-neighborhood-center-wuxi",
@@ -563,7 +606,8 @@
   "city": "无锡",
   "status": "建成",
   "client": "新泽文商旅",
-  "category": "场景创新"
+  "category": "场景创新",
+  "folder": "44-和畅睦邻中心·无锡"
  },
  {
   "slug": "shanghai-museum-east-shop",
@@ -575,9 +619,10 @@
   "status": "建成",
   "client": "上海博物馆",
   "category": "场景创新",
-  "image": "/images/projects/shanghai-museum-east-shop.jpg",
+  "image": "/projects/45-上海博物东馆纪念品商店·上海/其他版本/首页.jpg",
   "width": 800,
-  "height": 533
+  "height": 533,
+  "folder": "45-上海博物东馆纪念品商店·上海"
  },
  {
   "slug": "xintiandi-fashion-shanghai",
@@ -589,9 +634,10 @@
   "status": "建成",
   "client": "瑞安房地产",
   "category": "场景创新",
-  "image": "/images/projects/xintiandi-fashion-shanghai.jpg",
+  "image": "/projects/46-新天地时尚·上海/封面.jpg",
   "width": 1115,
-  "height": 1400
+  "height": 1400,
+  "folder": "46-新天地时尚·上海"
  },
  {
   "slug": "huamu-time-lane-scene-enhancement-shanghai",
@@ -602,7 +648,8 @@
   "city": "上海",
   "status": "建成",
   "client": "保利地产",
-  "category": "场景创新"
+  "category": "场景创新",
+  "folder": "47-花木时光里场景提升"
  },
  {
   "slug": "shoukai-long-street-beijing",
@@ -614,9 +661,10 @@
   "status": "建成",
   "client": "首开集团",
   "category": "场景创新",
-  "image": "/images/projects/shoukai-long-street-beijing.jpg",
+  "image": "/projects/48-首开LONG街·北京/封面.jpg",
   "width": 1400,
-  "height": 933
+  "height": 933,
+  "folder": "48-首开LONG街·北京"
  },
  {
   "slug": "beyond-pingwu-road-shanghai",
@@ -628,9 +676,10 @@
   "status": "建成",
   "client": "锦和集团",
   "category": "项目策略",
-  "image": "/images/projects/beyond-pingwu-road-shanghai.jpg",
+  "image": "/projects/49-越界平武路·上海/封面.jpg",
   "width": 818,
-  "height": 1400
+  "height": 1400,
+  "folder": "49-越界平武路·上海"
  },
  {
   "slug": "beyond-xiangde-li-shanghai",
@@ -642,9 +691,10 @@
   "status": "建成",
   "client": "锦和集团",
   "category": "项目策略",
-  "image": "/images/projects/beyond-xiangde-li-shanghai.jpg",
+  "image": "/projects/50-越界祥德里·上海/封面.jpg",
   "width": 1400,
-  "height": 963
+  "height": 963,
+  "folder": "50-越界祥德里·上海"
  },
  {
   "slug": "beyond-jinhe-original-cube-shanghai",
@@ -655,7 +705,8 @@
   "city": "上海",
   "status": "建成",
   "client": "锦和集团",
-  "category": "场景创新"
+  "category": "场景创新",
+  "folder": "51-越界锦和原立方·上海"
  },
  {
   "slug": "yunchuang-mix-youth-kingdom-quzhou",
@@ -666,7 +717,8 @@
   "city": "衢州",
   "status": "建成",
   "client": "云创产教融合园",
-  "category": "场景创新"
+  "category": "场景创新",
+  "folder": "52-云创mix青年国度·衢州"
  },
  {
   "slug": "dongan-road-district-renewal-positioning-shanghai",
@@ -677,7 +729,8 @@
   "city": "上海",
   "status": "",
   "client": "保利地产",
-  "category": "片区规划"
+  "category": "片区规划",
+  "folder": "53-上海东安路片区整体更新策划定位"
  },
  {
   "slug": "wuna-hotel-ganzhou",
@@ -688,7 +741,8 @@
   "city": "赣州",
   "status": "建成",
   "client": "希言文旅",
-  "category": "场景创新"
+  "category": "场景创新",
+  "folder": "54-雾纳酒店·赣州"
  },
  {
   "slug": "new-century-department-store-changzhou",
@@ -699,7 +753,8 @@
   "city": "常州",
   "status": "建成",
   "client": "新世纪百货",
-  "category": "项目策略"
+  "category": "项目策略",
+  "folder": "55-新世纪百货·常州"
  },
  {
   "slug": "pinghu-intime-department-store",
@@ -710,7 +765,8 @@
   "city": "嘉兴",
   "status": "建成",
   "client": "银泰商业集团",
-  "category": "项目策略"
+  "category": "项目策略",
+  "folder": "56-平湖银泰百货·嘉兴"
  },
  {
   "slug": "yangcheng-fanhua-li-suzhou",
@@ -721,7 +777,8 @@
   "city": "苏州",
   "status": "建成",
   "client": "龙湖集团",
-  "category": "项目策略"
+  "category": "项目策略",
+  "folder": "57-阳澄繁花里·苏州"
  },
  {
   "slug": "tianyuan-hui-nantong",
@@ -732,7 +789,8 @@
   "city": "南通",
   "status": "建成",
   "client": "南通天元置业",
-  "category": "项目策略"
+  "category": "项目策略",
+  "folder": "58-天元汇·南通"
  },
  {
   "slug": "yunli-smart-park-shenzhen",
@@ -743,7 +801,8 @@
   "city": "深圳",
   "status": "建成",
   "client": "深圳市物资集团",
-  "category": "项目策略"
+  "category": "项目策略",
+  "folder": "59-云里智能园·深圳"
  },
  {
   "slug": "dehua-winery-quanzhou",
@@ -754,6 +813,7 @@
   "city": "泉州",
   "status": "建成",
   "client": "德化酒庄",
-  "category": "场景创新"
+  "category": "场景创新",
+  "folder": "60-德化酒庄·泉州"
  }
 ]

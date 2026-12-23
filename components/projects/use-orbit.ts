@@ -1,18 +1,28 @@
-import { useEffect, useRef, useState } from "react";
+import { useLayoutEffect, useRef, useState } from "react";
 import type { PortfolioProject } from "@/lib/portfolio";
 import {
   advanceCamera, clamp, dragRotation, entryCamera, focusCamera, homeCamera,
-  makeView, orbitLayout, pinchDistance, wheelDistance, type Camera,
+  orbitLayout, pinchDistance, wheelDistance, type Camera, type FieldLayout,
 } from "./orbit-layout";
-import { createImages } from "./field-images";
+import { createImages, type FieldImages } from "./field-images";
 import { createWheelHandler, pairGeometry, transformPair } from "./field-gestures";
 import { drawField } from "./draw-field";
 import type { Pointer } from "./project-hit";
 
+type OrbitState = {
+  camera: Camera;
+  target: Camera;
+  returnTo: Camera | null;
+  selected: number | null;
+  time: number;
+  progress: number;
+};
+type FieldAssets = { projects: PortfolioProject[]; images: FieldImages; layout: FieldLayout };
 type Controls = {
-  highlight: (index: number | null) => void;
+  highlight: (index: number | null, immediate?: boolean) => void;
   select: (index: number) => void;
-  dispose: () => void;
+  redraw: () => void;
+  dispose: () => OrbitState;
 };
 type Activity = { index: number | null; source: "canvas" | "list" | "selection" };
 type Drag = { x: number; y: number; start: Camera; moved: boolean };
@@ -22,17 +32,34 @@ export function useOrbit(projects: PortfolioProject[]) {
   const canvas = useRef<HTMLCanvasElement>(null);
   const hint = useRef<HTMLDivElement>(null);
   const controls = useRef<Controls | null>(null);
+  // Next keeps the archive in Activity while a project is open, but stops its effects.
+  const saved = useRef<OrbitState | null>(null);
+  const cache = useRef<FieldAssets | null>(null);
   const [activity, setActivity] = useState<Activity>({ index: null, source: "canvas" });
 
-  useEffect(() => {
+  useLayoutEffect(() => {
     const element = canvas.current!;
     const ctx = element.getContext("2d");
     if (!ctx) return;
-    const orbit = mountField(element, ctx, hint.current!, projects, setActivity);
+    // Keep the focused photos ready while the detail covers the archive.
+    // A pending load can only schedule a frame on the currently visible field.
+    if (cache.current?.projects !== projects) {
+      cache.current?.images.dispose();
+      cache.current = {
+        projects,
+        layout: orbitLayout(projects),
+        images: createImages(projects, () => controls.current?.redraw()),
+      };
+    }
+    const orbit = mountField(element, ctx, hint.current!, cache.current, setActivity, saved.current);
     controls.current = orbit;
     return () => {
       controls.current = null;
-      orbit.dispose();
+      saved.current = orbit.dispose();
+      if (saved.current.selected === null) {
+        cache.current?.images.dispose();
+        cache.current = null;
+      }
     };
   }, [projects]);
 
@@ -40,50 +67,63 @@ export function useOrbit(projects: PortfolioProject[]) {
 }
 
 function mountField(canvas: HTMLCanvasElement, ctx: CanvasRenderingContext2D, hint: HTMLElement,
-  projects: PortfolioProject[], onActivity: (activity: Activity) => void): Controls {
+  { projects, images, layout }: FieldAssets, onActivity: (activity: Activity) => void, saved: OrbitState | null): Controls {
   const motion = matchMedia("(prefers-reduced-motion: reduce)");
   const aborter = new AbortController();
   const { signal } = aborter;
-  const root = canvas.parentElement!;
+  const stage = canvas.parentElement!;
+  const root = stage.parentElement!;
+  if (saved?.selected != null) root.dataset.resumed = "true";
   let viewport = root.clientWidth;
-  let width = canvas.clientWidth, height = canvas.clientHeight, pixelRatio = 0;
-  const layout = orbitLayout(projects);
-  let progress = motion.matches ? 1 : 0;
-  let target = homeCamera(viewport);
-  let camera = entryCamera(target, progress);
+  let width = stage.clientWidth, height = stage.clientHeight, canvasWidth = canvas.clientWidth, pixelRatio = 0;
+  let progress = motion.matches ? 1 : saved?.progress ?? 0;
+  let target = saved?.target ?? homeCamera(viewport);
+  let camera = saved?.camera ?? entryCamera(target, progress);
   let velocity = stopped();
-  let idle = 0, time = 0, raf = 0;
+  let idle = 0, time = saved?.time ?? 0, raf = 0;
   let pointer: Pointer | null = null;
-  let preview: number | null = null, previewOrigin: Camera | null = null;
-  let published: Activity = { index: null, source: "canvas" };
-  const pan = { x: 0, y: 0 };
-  let panAfter = 0;
+  let preview: number | null = null;
+  let hoverTimer: number | undefined;
+  const visibility = new Float32Array(projects.length).fill(1);
+  const previousVisibility = new Float32Array(projects.length);
+  let fadeStart: number | null = null;
+  let published: Activity = saved?.selected != null
+    ? { index: saved.selected, source: "selection" }
+    : { index: null, source: "canvas" };
   let drag: Drag | null = null;
   let pinch: { pair: ReturnType<typeof pairGeometry>; start: Camera } | null = null;
   let gesture: Camera | null = null;
   const fingers = new Map<number, Pointer>();
-  let selected: number | null = null, returnTo: Camera | null = null;
+  let selected = saved?.selected ?? null;
+  let returnTo = saved?.returnTo ?? null;
   let drawn: ReturnType<typeof drawField> | undefined;
   let lastHint = "";
-  const images = createImages(projects, schedule);
 
   function schedule() {
     if (!raf && !signal.aborted && !document.hidden) raf = requestAnimationFrame(tick);
   }
 
   function resize() {
-    const nextWidth = canvas.clientWidth, nextHeight = canvas.clientHeight;
+    const nextWidth = stage.clientWidth, nextHeight = stage.clientHeight;
+    const nextCanvasWidth = canvas.clientWidth;
+    if (!nextWidth || !nextHeight || !nextCanvasWidth) return;
     const ratio = Math.min(2, window.devicePixelRatio || 1);
-    if (width === nextWidth && height === nextHeight && ratio === pixelRatio && viewport === root.clientWidth) return;
+    const resizeBuffer = canvasWidth !== nextCanvasWidth || height !== nextHeight || ratio !== pixelRatio;
+    if (!resizeBuffer && width === nextWidth && viewport === root.clientWidth) return;
     const previous = homeCamera(viewport);
     viewport = root.clientWidth;
     width = nextWidth;
     height = nextHeight;
-    pixelRatio = ratio;
-    canvas.width = Math.round(width * ratio);
-    canvas.height = Math.round(height * ratio);
-    ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
-    for (const view of [target, previewOrigin, returnTo]) {
+    if (resizeBuffer) {
+      canvasWidth = nextCanvasWidth;
+      pixelRatio = ratio;
+      const bufferWidth = Math.round(canvasWidth * ratio);
+      const bufferHeight = Math.round(height * ratio);
+      if (canvas.width !== bufferWidth) canvas.width = bufferWidth;
+      if (canvas.height !== bufferHeight) canvas.height = bufferHeight;
+      ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
+    }
+    for (const view of [target, returnTo]) {
       if (view?.distance === previous.distance) view.distance = homeCamera(viewport).distance;
     }
     // ResizeObserver runs after animation frames. Repaint the cleared buffer
@@ -93,9 +133,7 @@ function mountField(canvas: HTMLCanvasElement, ctx: CanvasRenderingContext2D, hi
   }
 
   function showHint(index: number | null) {
-    const photo = index !== null && drawn?.covers[index];
-    const origin = selected === null && pointer ? pointer : photo;
-    if (index === null || !origin || drag?.moved || pinch || (selected === null && pointer?.touch)) {
+    if (index === null || !pointer || pointer.touch || drag?.moved || pinch) {
       hint.style.opacity = "0";
       return;
     }
@@ -108,60 +146,52 @@ function mountField(canvas: HTMLCanvasElement, ctx: CanvasRenderingContext2D, hi
       hint.lastElementChild!.textContent = meta;
       lastHint = name + meta;
     }
-    const anchored = selected !== null;
-    const left = origin.x - hint.offsetWidth / 2;
-    const top = anchored && photo ? origin.y + photo.width * 0.375 + 10 : origin.y + 12;
+    const left = pointer.x - hint.offsetWidth / 2;
+    const top = pointer.y + 12;
     const x = clamp(left, 8, width - hint.offsetWidth - 8);
     const y = clamp(top, 8, height - hint.offsetHeight - 8);
     hint.style.transform = "translate(" + Math.round(x) + "px," + Math.round(y) + "px)";
     hint.style.opacity = "1";
   }
 
-  function highlight(index: number | null) {
-    if (preview === index) return;
+  function highlight(index: number | null, immediate = false) {
+    window.clearTimeout(hoverTimer);
+    if (preview === index || (selected !== null && index !== null)) return;
+    // Ignore rows crossed in passing. Only a click may reposition the camera.
+    if (index !== null && !immediate) {
+      hoverTimer = window.setTimeout(() => highlight(index, true), 75);
+      return;
+    }
     if (index !== null) {
-      // Keep a single return point for the whole visit to the list.
-      if (preview === null) {
-        previewOrigin = target;
-        const view = returnTo ?? target;
-        target = { ...view, distance: Math.max(1.8, view.distance) };
-      }
       pointer = null;
       idle = 0;
-      panAfter = performance.now() + 140;
-    } else if (previewOrigin) {
-      target = previewOrigin;
-      previewOrigin = null;
     }
+    previousVisibility.set(visibility);
+    fadeStart = performance.now();
     preview = index;
     schedule();
   }
 
-  function updatePan(breath: number) {
-    // Highlight immediately but wait for the pointer to settle before moving
-    // the view. Scrolling through many rows should not spin the collection.
-    let x = 0, y = 0;
-    if (preview !== null) {
-      if (!motion.matches && performance.now() < panAfter) return;
-      const view = makeView(camera, width, height, viewport < 700);
-      const [px, py, pz] = layout.covers[preview].position;
-      const point = view.project(px * breath, py * breath, pz * breath);
-      if (!point || point.depth < 0.5) return;
-      x = width / 2 - point.x;
-      y = height / 2 - point.y;
+  function fadePreview() {
+    if (fadeStart === null) return;
+    const t = motion.matches ? 1 : clamp((performance.now() - fadeStart) / 180);
+    const remaining = (1 - t) ** 3;
+    for (let i = 0; i < visibility.length; i++) {
+      const level = preview === null || preview === i ? 1 : 0;
+      visibility[i] = level + (previousVisibility[i] - level) * remaining;
     }
-    const ease = motion.matches ? 1 : 0.12;
-    pan.x = Math.abs(x - pan.x) < 0.1 ? x : pan.x + (x - pan.x) * ease;
-    pan.y = Math.abs(y - pan.y) < 0.1 ? y : pan.y + (y - pan.y) * ease;
+    if (t === 1) fadeStart = null;
   }
 
   function draw() {
+    // Keep the last frame visible when resuming until both sheets are available.
+    if (saved?.progress === 1 && !images.loaded) return;
     const breath = 1 + 0.012 * Math.sin(2.4 * time);
     const opacity = Math.min(1, 6 * progress);
-    updatePan(breath);
+    fadePreview();
     drawn = drawField(ctx, images, layout, {
-      width, height, camera, time, breath, opacity, focus: preview === null ? selected : null,
-      preview, pan, narrow: viewport < 700, entering: progress < 1,
+      width, canvasWidth, height, camera, time, breath, opacity, focus: preview === null ? selected : null,
+      preview, visibility, narrow: viewport < 700, entering: progress < 1,
       pointer: drag?.moved || pinch || selected !== null || (drag && pointer?.touch) ? null : pointer,
       previous: drawn?.active ?? null,
     });
@@ -173,14 +203,14 @@ function mountField(canvas: HTMLCanvasElement, ctx: CanvasRenderingContext2D, hi
       published = { index, source };
       onActivity(published);
     }
-    showHint(preview === null ? index : null);
+    showHint(source === "canvas" ? index : null);
   }
 
   function tick() {
     raf = 0;
     if (document.hidden) return;
     let moving = false;
-    const hovering = pointer !== null && published.source === "canvas" && published.index !== null;
+    const hovering = preview !== null || (pointer !== null && published.source === "canvas" && published.index !== null);
     if (!motion.matches && !hovering) time += 0.004;
     if (progress < 1) {
       if (images.loaded) progress = Math.min(1, progress + 1 / 84);
@@ -193,7 +223,7 @@ function mountField(canvas: HTMLCanvasElement, ctx: CanvasRenderingContext2D, hi
       target.yaw += 0.0006 * idle * idle;
     }
     draw();
-    const atRest = hovering && published.index !== null && pan.x === 0 && pan.y === 0 && progress === 1;
+    const atRest = hovering && published.index !== null && progress === 1 && fadeStart === null;
     if ((!motion.matches && !atRest) || moving) schedule();
   }
 
@@ -335,6 +365,8 @@ function mountField(canvas: HTMLCanvasElement, ctx: CanvasRenderingContext2D, hi
 
   window.addEventListener("keydown", event => {
     if (event.defaultPrevented || event.metaKey || event.ctrlKey || event.altKey) return;
+    if (event.key === "Escape" && event.repeat) return;
+    if (event.target instanceof HTMLInputElement) return;
     if (event.key === "Escape" && preview !== null) highlight(null);
     else if (event.key === "Escape" && selected !== null) leaveFocus(true);
     else if (event.key === "Escape" || event.key === "0") reset();
@@ -357,17 +389,20 @@ function mountField(canvas: HTMLCanvasElement, ctx: CanvasRenderingContext2D, hi
   document.addEventListener("visibilitychange", schedule, { signal });
   window.addEventListener("resize", resize, { signal });
   const observer = new ResizeObserver(resize);
+  observer.observe(stage);
   observer.observe(canvas);
   resize();
 
   return {
     select,
     highlight,
+    redraw: schedule,
     dispose() {
+      window.clearTimeout(hoverTimer);
       aborter.abort();
       observer.disconnect();
       cancelAnimationFrame(raf);
-      images.dispose();
+      return { camera, target, returnTo, selected, time, progress };
     },
   };
 }

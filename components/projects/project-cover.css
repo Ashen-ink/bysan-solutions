@@ -1,0 +1,73 @@
+.project-cover {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  background: #f3f3f3;
+}
+.project-cover img { object-fit: cover; }
+
+::view-transition-group(.project-cover-zoom) {
+  z-index: 1;
+  animation-duration: 650ms;
+  animation-timing-function: cubic-bezier(.5, 0, .22, 1);
+}
+::view-transition-old(.project-cover-zoom),
+::view-transition-new(.project-cover-zoom) {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  /* Lift straight out of the card before the shared bounds expand to the edges. */
+  :root:active-view-transition-type(open-project)::view-transition-group(.project-cover-zoom) {
+    animation-delay: 105ms;
+    animation-fill-mode: both;
+  }
+  :root:active-view-transition-type(open-project)::view-transition-image-pair(.project-cover-zoom) {
+    animation: cover-lift 755ms both;
+  }
+  ::view-transition-old(.archive-out) {
+    animation: archive-out 560ms 90ms ease both;
+  }
+
+  /* The archive is viewport-sized. Reveal it along the moving top edge so
+     even a long, scrolled article can't slide earlier paragraphs into view. */
+  ::view-transition-group(.project-drop),
+  ::view-transition-group(.archive-return) {
+    animation: none;
+    z-index: 1;
+  }
+  ::view-transition-group(.archive-return) { z-index: 2; }
+  ::view-transition-old(.project-drop),
+  ::view-transition-new(.archive-return) {
+    animation: project-drop 620ms cubic-bezier(.64, 0, .24, 1) both;
+    mix-blend-mode: normal;
+  }
+  ::view-transition-new(.archive-return) { animation-name: archive-reveal; }
+}
+@keyframes project-drop {
+  from { translate: 0 0; }
+  to { translate: 0 100dvh; }
+}
+@keyframes archive-reveal {
+  from { clip-path: inset(0 0 100%); }
+  to { clip-path: inset(0 0 0); }
+}
+@keyframes cover-lift {
+  0% { transform: translateY(0); animation-timing-function: cubic-bezier(.42, 0, .65, 1); }
+  30% { transform: translateY(-11dvh); animation-timing-function: cubic-bezier(.42, 0, .2, 1); }
+  100% { transform: translateY(0); }
+}
+@keyframes archive-out { to { opacity: 0; } }
+
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(.project-drop),
+  ::view-transition-group(.archive-return),
+  ::view-transition-old(.project-drop),
+  ::view-transition-new(.archive-return),
+  ::view-transition-group(.project-cover-zoom),
+  ::view-transition-old(.project-cover-zoom),
+  ::view-transition-new(.project-cover-zoom),
+  ::view-transition-old(.archive-out) { animation-duration: 0s; }
+}

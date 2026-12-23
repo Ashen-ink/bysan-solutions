@@ -65,9 +65,9 @@ export function advanceCamera(camera: Camera, target: Camera, velocity: Camera) 
 }
 
 // Cache the view basis once per frame. Each photograph has its own divisor.
-export function makeView(camera: Camera, width: number, height: number, narrow = width < 700, pan = { x: 0, y: 0 }) {
+export function makeView(camera: Camera, width: number, height: number, narrow = width < 700) {
   const focal = 0.9 * (narrow ? Math.min(width * 1.55, height * 0.92) : Math.min(width, height));
-  const cx = width / 2 + pan.x, cy = height / 2 + pan.y;
+  const cx = width / 2, cy = height / 2;
   const cosYaw = Math.cos(camera.yaw), sinYaw = Math.sin(camera.yaw);
   const cp = Math.cos(camera.pitch), sp = Math.sin(camera.pitch);
   const cr = Math.cos(camera.roll), sr = Math.sin(camera.roll);

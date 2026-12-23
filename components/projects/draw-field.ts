@@ -10,6 +10,8 @@ type Photo = Projection & { tile: Tile; width: number; dotRadius: number };
 export type Frame = {
   camera: Camera;
   width: number;
+  // The lens uses the unobscured stage, while photos continue behind the glass.
+  canvasWidth?: number;
   height: number;
   time: number;
   breath: number;
@@ -17,7 +19,7 @@ export type Frame = {
   entering: boolean;
   focus: number | null;
   preview: number | null;
-  pan: { x: number; y: number };
+  visibility?: Float32Array;
   narrow: boolean;
   pointer: Pointer | null;
   previous: number | null;
@@ -54,7 +56,7 @@ function projectPhotos(view: View, frame: Frame, layout: FieldLayout, richness: 
       const dotRadius = previewing || width > minWidth ? 0 : kind === "cover" ? Math.max(1.5, 0.12 * width) : Math.max(0.9, 0.007 * p.f);
       const photo = { ...p, tile, width, dotRadius };
       if (kind === "cover") covers[tile.project] = photo;
-      if (p.x < -width / 2 || p.x > view.width + width / 2 ||
+      if (p.x < -width / 2 || p.x > (frame.canvasWidth ?? view.width) + width / 2 ||
           p.y < -width * 0.375 || p.y > view.height + width * 0.375) continue;
       photos.push(photo);
     }
@@ -74,7 +76,7 @@ function paintPhoto(ctx: Context, images: FieldImages, photo: Photo, opacity: nu
 
 export function drawField(ctx: Context, images: FieldImages, layout: FieldLayout, frame: Frame) {
   const { width, height, camera, opacity, focus, pointer, preview } = frame;
-  const view = makeView(camera, width, height, frame.narrow, frame.pan);
+  const view = makeView(camera, width, height, frame.narrow);
   const richness = view.narrow ? clamp((2.4 - camera.distance) / 0.3) : 1;
   // Short landscape screens would otherwise show dots for every cover.
   const minCover = thresholds.cover * clamp(view.scale * camera.distance / 540, 0.4, 1);
@@ -83,14 +85,16 @@ export function drawField(ctx: Context, images: FieldImages, layout: FieldLayout
   const related = active === null || preview !== null ? null : layout.related[active];
   const isolated = preview ?? focus;
 
-  ctx.clearRect(0, 0, width, height);
+  ctx.clearRect(0, 0, frame.canvasWidth ?? width, height);
 
   for (const photo of photos) {
     const { kind, project } = photo.tile;
     if (focus === project && kind === "cover") continue;
     const show = isolated !== null ? isolated === project : !related || related[project];
-    let alpha = show ? 1 : isolated !== null ? 0.15 : 0.22;
-    if (kind === "detail" && project !== preview) alpha = richness * (show ? Math.min(0.95, 0.5 + photo.f / 900) : 0.12);
+    const level = !related && focus === null && frame.visibility ? frame.visibility[project] : Number(show);
+    const lit = kind === "cover" || project === preview ? 1 : richness * Math.min(0.95, 0.5 + photo.f / 900);
+    const dim = kind === "detail" ? richness * 0.12 : related ? 0.22 : 0.15;
+    const alpha = lit * level + dim * (1 - level);
     paintPhoto(ctx, images, photo, opacity * alpha, !frame.entering && show);
   }
   const focused = focus === null ? null : covers[focus];

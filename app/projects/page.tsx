@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
+import { ViewTransition } from "react";
 import ProjectArchive from "@/components/projects/project-archive";
-import { portfolio } from "@/lib/portfolio";
+import { getPortfolio } from "@/lib/portfolio";
 import { site } from "@/lib/content";
 
 export const metadata: Metadata = {
@@ -9,5 +10,13 @@ export const metadata: Metadata = {
 };
 
 export default function ProjectsPage() {
-  return <ProjectArchive projects={portfolio} />;
+  return (
+    <ViewTransition
+      default="none"
+      exit={{ "open-project": "archive-out", default: "none" }}
+      enter={{ "close-project": "archive-return", default: "none" }}
+    >
+      <ProjectArchive projects={getPortfolio()} />
+    </ViewTransition>
+  );
 }

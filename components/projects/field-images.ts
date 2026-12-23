@@ -1,5 +1,5 @@
 import type { PortfolioProject } from "@/lib/portfolio";
-import { detailColors, heroColors } from "@/lib/data/project-field.json";
+import { detailColors, detailSlots, detailSources, heroColors, heroSlots } from "@/lib/data/project-field.json";
 import type { Tile } from "./orbit-layout";
 
 export const heroSheet = "/images/project-field/covers.webp";
@@ -35,41 +35,31 @@ export function createImages(projects: PortfolioProject[], redraw: () => void) {
       requests++;
       image = load(url, () => requests--);
       zoomed.set(url, image);
-      if (zoomed.size > 10) zoomed.delete(zoomed.keys().next().value!);
+      if (zoomed.size > 40) zoomed.delete(zoomed.keys().next().value!);
     }
     return image;
   }
 
   function paint(ctx: CanvasRenderingContext2D, tile: Tile, x: number, y: number, width: number, zoom: boolean) {
     const isCover = tile.kind === "cover";
-    const project = projects[tile.project];
-    let cols = isCover ? 6 : 21;
-    let cell = tile.cell;
-    let source = isCover ? covers : details;
-    let sw = isCover ? 240 : 64;
-    if (zoom && !isCover && width > 56) {
-      const large = original("/images/project-field/zoom/" + project.slug + ".webp");
-      if (ready(large)) {
-        source = large;
-        cols = 4;
-        cell -= project.gallery.start;
-        sw = 384;
+    const cell = (isCover ? heroSlots : detailSlots)[tile.cell];
+    if (cell < 0 || (zoom && width > (isCover ? 180 : 56))) {
+      const photo = original(isCover ? projects[tile.project].image : detailSources[tile.cell]);
+      if (photo && ready(photo)) {
+        const sw = Math.min(photo.naturalWidth, photo.naturalHeight / 0.75);
+        const sh = sw * 0.75;
+        ctx.drawImage(photo, (photo.naturalWidth - sw) / 2, (photo.naturalHeight - sh) / 2,
+          sw, sh, x - width / 2, y - width * 0.375, width, width * 0.75);
+        return true;
       }
     }
-    if (!ready(source)) return false;
-    let sh = sw * 0.75;
-    let sx = cell % cols * sw;
-    let sy = Math.floor(cell / cols) * sh;
-    if (zoom && isCover && width > 180) {
-      const photo = original(project.image);
-      if (ready(photo)) {
-        source = photo;
-        sw = Math.min(photo.naturalWidth, photo.naturalHeight / 0.75);
-        sh = sw * 0.75;
-        sx = (photo.naturalWidth - sw) / 2;
-        sy = (photo.naturalHeight - sh) / 2;
-      }
-    }
+    const source = isCover ? covers : details;
+    if (cell < 0 || !ready(source)) return false;
+    const cols = isCover ? 6 : 21;
+    const sw = isCover ? 240 : 64;
+    const sh = sw * 0.75;
+    const sx = cell % cols * sw;
+    const sy = Math.floor(cell / cols) * sh;
     ctx.drawImage(source, sx, sy, sw, sh, x - width / 2, y - width * 0.375, width, width * 0.75);
     return true;
   }

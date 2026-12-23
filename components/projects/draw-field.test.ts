@@ -1,17 +1,18 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { portfolio } from "../../lib/portfolio";
+import { getPortfolio } from "../../lib/portfolio";
 import { drawField, type Frame } from "./draw-field";
 import type { FieldImages } from "./field-images";
 import { homeCamera, makeView, orbitLayout } from "./orbit-layout";
 
+const portfolio = getPortfolio();
 const layout = orbitLayout(portfolio);
 
 function render(overrides: Partial<Frame>) {
   const frame: Frame = {
     width: 640, height: 720, narrow: false, camera: homeCamera(1280),
     time: 0, breath: 1, opacity: 1, entering: false, focus: null,
-    preview: null, pointer: null, previous: null, pan: { x: 0, y: 0 },
+    preview: null, pointer: null, previous: null,
     ...overrides,
   };
   const covers: { project: number; x: number; y: number; width: number }[] = [];
@@ -38,14 +39,13 @@ function render(overrides: Partial<Frame>) {
   return { covers, details, active: result.active };
 }
 
-test("list hover reveals each whole group without a separate enlargement, outline or links", () => {
+test("list hover reveals each group in place without moving or enlarging it", () => {
   for (const [width, height, narrow] of [[640, 720, false], [390, 380, true]] as const) {
     const camera = homeCamera(narrow ? 390 : 1280);
     const view = makeView(camera, width, height, narrow);
     for (const { project, position } of layout.covers) {
       const point = view.project(...position)!;
-      const pan = { x: width / 2 - point.x, y: height / 2 - point.y };
-      const scene = render({ width, height, narrow, camera, pan, preview: project, previous: 0 });
+      const scene = render({ width, height, narrow, camera, preview: project, previous: 0 });
       assert.equal(scene.active, project);
       const { start, count } = portfolio[project].gallery;
       assert.deepEqual(scene.details.sort((a, b) => a - b), Array.from({ length: count }, (_, i) => start + i));
@@ -53,7 +53,8 @@ test("list hover reveals each whole group without a separate enlargement, outlin
       const [cover] = scene.covers;
       assert.equal(cover.project, project);
       assert.equal(cover.width, point.f * 0.085);
-      assert.ok(Math.abs(cover.x - width / 2) < 1e-6 && Math.abs(cover.y - height / 2) < 1e-6);
+      assert.equal(cover.x, point.x);
+      assert.equal(cover.y, point.y);
     }
   }
 });

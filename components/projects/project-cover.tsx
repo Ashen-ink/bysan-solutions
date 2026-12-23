@@ -1,0 +1,23 @@
+import Image from "next/image";
+import { ViewTransition } from "react";
+import type { PortfolioProject } from "@/lib/portfolio";
+import "./project-cover.css";
+
+type Cover = Pick<PortfolioProject, "slug" | "cn" | "hero">;
+
+export default function ProjectCover({ project }: { project: Cover }) {
+  return (
+    <ViewTransition
+      name={`cover-${project.slug}`} default="none"
+      share={{ "open-project": "project-cover-zoom", default: "none" }}
+    >
+      <div className="project-cover">
+        <Image
+          src={project.hero.src} alt={project.cn} fill unoptimized
+          style={{ objectPosition: project.hero.position }}
+          loading="eager" fetchPriority="high" draggable={false}
+        />
+      </div>
+    </ViewTransition>
+  );
+}

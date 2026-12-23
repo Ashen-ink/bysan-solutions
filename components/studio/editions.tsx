@@ -7,10 +7,10 @@ import articles from "@/lib/data/research.json";
 import "./editions.css";
 
 const issues = [
-  { slug: "huashan-river-shangan-park-wuhan", match: "上岸公园", style: "river", title: "上岸", subtitle: "十记" },
-  { slug: "beitun-between-shanghai", match: "彼屯共创场", style: "stairs", title: "重建附近", subtitle: "Between" },
-  { slug: "lu1885-luli-shanghai", match: "陆里1885", style: "lawn", title: "LU1885" },
-  { slug: "minghua-wheel-shenzhen", match: "从明华轮聊起", style: "ship", title: "明华轮", subtitle: "戏剧与线下商业" },
+  { slug: "huashan-river-shangan-park-wuhan", image: "/projects/16-花山河上岸公园·武汉/其他版本/画册-2.webp", match: "上岸公园", style: "river", title: "上岸", subtitle: "十记" },
+  { slug: "beitun-between-shanghai", image: "/projects/26-彼屯Between·上海/其他版本/画册-2.webp", match: "彼屯共创场", style: "stairs", title: "重建附近", subtitle: "Between" },
+  { slug: "lu1885-luli-shanghai", image: "/projects/12-LU1885陆里/其他版本/画册-2.webp", match: "陆里1885", style: "lawn", title: "LU1885" },
+  { slug: "minghua-wheel-shenzhen", image: "/projects/06-明华轮·深圳/其他版本/画册-1.webp", match: "从明华轮聊起", style: "ship", title: "明华轮", subtitle: "戏剧与线下商业" },
 ].map(issue => ({ ...issue, article: articles.find(item => item.title.includes(issue.match))! }));
 
 export default function Editions() {
@@ -45,7 +45,7 @@ export default function Editions() {
             onFocus={() => setActive(i)} onBlur={() => setActive(null)}>
             <span className={`edition-cover edition-${issue.style}`} aria-hidden="true">
               <span className="edition-image">
-                <Image src={`/images/folio/${issue.slug}/${issue.style === "ship" ? 0 : 1}.webp`} alt="" fill unoptimized draggable={false} />
+                <Image src={issue.image} alt="" fill unoptimized draggable={false} />
               </span>
               <strong>{issue.title}</strong>
               {issue.subtitle && <span className="edition-subtitle">{issue.subtitle}</span>}

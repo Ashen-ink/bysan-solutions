@@ -1,13 +1,15 @@
 import assert from "node:assert/strict";
 import { existsSync } from "node:fs";
 import { test } from "node:test";
-import { portfolio } from "../../lib/portfolio";
+import { getPortfolio } from "../../lib/portfolio";
 import { createWheelHandler, pairGeometry, transformPair } from "./field-gestures";
 import field from "../../lib/data/project-field.json";
 import {
   advanceCamera, dragRotation, entryCamera, focusCamera, homeCamera,
   makeView, orbitLayout, pinchDistance, wheelDistance,
 } from "./orbit-layout";
+
+const portfolio = getPortfolio();
 
 function near(actual: number, expected: number, epsilon = 1e-6) {
   assert.ok(Math.abs(actual - expected) < epsilon, actual + " ≠ " + expected);

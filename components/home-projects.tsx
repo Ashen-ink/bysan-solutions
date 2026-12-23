@@ -2,10 +2,25 @@ import Image from "next/image";
 import Link from "next/link";
 import "./home-projects.css";
 
+const garden = "/projects/12-LU1885陆里";
+const museum = "/projects/20-iag美术馆·上海";
+
 const exhibitions = [
-  { name: "「凝结二十」CLOT 20 周年回顾展", date: "2023.09", image: "/images/practice/iag-clot.jpg", alt: "展厅里的图腾墙与服装" },
-  { name: "「摸着收藏家过河」周大为收藏展", date: "2023.11", image: "/images/practice/iag-collection.jpg", alt: "观众俯身端详展品" },
-  { name: "「THE 哆啦A梦展」", date: "2024.08", image: "/images/practice/iag-doraemon.jpg", alt: "孩子凑近观看墙绘" },
+  {
+    name: "「凝结二十」CLOT 20 周年回顾展", date: "2023.09",
+    image: museum + "/配图/010-CLOT-20-周年回顾展-图腾墙.jpg",
+    width: 896, height: 597, alt: "展厅里的图腾墙与服装",
+  },
+  {
+    name: "「摸着收藏家过河」周大为收藏展", date: "2023.11",
+    image: museum + "/配图/013-周大为收藏展-展厅.jpg",
+    width: 652, height: 434, alt: "观众俯身端详展品",
+  },
+  {
+    name: "「THE 哆啦A梦展」", date: "2024.08",
+    image: museum + "/配图/016-艺术院线主题展-墙绘.jpg",
+    width: 922, height: 614, alt: "孩子凑近观看墙绘",
+  },
 ];
 
 export default function HomeProjects() {
@@ -20,13 +35,13 @@ export default function HomeProjects() {
 
       <article className="practice-work practice-garden" aria-labelledby="garden-title">
         <div className="practice-scene" data-reveal="photo" data-white-logo>
-          <Image src="/images/practice/lu1885-pavilion.jpg" alt="陆里草坪旁的木构围亭与屋顶的黄色月亮" fill unoptimized />
+          <Image src={garden + "/配图/022-after.jpg"} alt="陆里草坪旁的木构围亭与屋顶的黄色月亮" fill unoptimized />
         </div>
         <div className="practice-detail" data-reveal="photo">
-          <Image src="/images/practice/lu1885-garden.jpg" alt="人们在林间草坪的躺椅上午休" fill unoptimized />
+          <Image src={garden + "/配图/035.jpg"} alt="人们在林间草坪的躺椅上午休" fill unoptimized />
         </div>
         <h3 id="garden-title" data-reveal="line">
-          <a href="https://www.workbuddy.link/p/aizPULFWwi3576PkXI6MWA" target="_blank" rel="noreferrer">LU1885 陆里</a>
+          <Link href="/projects/lu1885-luli-shanghai">LU1885 陆里</Link>
           <span>上海</span>
         </h3>
         <p data-reveal="copy">
@@ -37,10 +52,10 @@ export default function HomeProjects() {
 
       <article className="practice-work practice-museum" aria-labelledby="museum-title">
         <div className="practice-scene">
-          <Image src="/images/practice/iag-atrium.jpg" alt="阳光从美术馆中庭的天窗落在白色叠级上" width={2400} height={1800} unoptimized />
+          <Image src={museum + "/其他版本/原站封面.jpg"} alt="阳光从美术馆中庭的天窗落在白色叠级上" width={2400} height={1800} unoptimized />
         </div>
         <h3 id="museum-title" data-reveal="line">
-          <a href="https://www.workbuddy.link/p/ZaHEnyCB6BKjkJpb9cVKT3" target="_blank" rel="noreferrer">iag 美术馆</a>
+          <Link href="/projects/iag-art-museum-shanghai">iag 美术馆</Link>
           <span>上海</span>
         </h3>
         <p data-reveal="copy">
@@ -50,7 +65,7 @@ export default function HomeProjects() {
         {exhibitions.map(show => (
           <figure key={show.image}>
             <div className="exhibition-image" data-reveal="photo">
-              <Image src={show.image} width={900} height={600} alt={show.alt} unoptimized />
+              <Image src={show.image} width={show.width} height={show.height} alt={show.alt} unoptimized />
             </div>
             <figcaption data-reveal="copy">{show.name}<time dateTime={show.date.replace(".", "-")}>{show.date}</time></figcaption>
           </figure>

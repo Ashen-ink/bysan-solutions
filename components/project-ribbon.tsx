@@ -1,6 +1,7 @@
 "use client";
 
 import Image from "next/image";
+import Link from "next/link";
 import { useRef } from "react";
 import covers from "@/lib/data/project-covers.json";
 import { homeCopy, type HomeLanguage } from "@/lib/home";
@@ -21,24 +22,29 @@ export default function ProjectRibbon({ language }: { language: HomeLanguage }) 
               {covers.map((cover) => {
                 const title = language === "zh" ? cover.cn : cover.en;
                 return (
-                  <figure key={cover.slug} className="project-ribbon-card">
+                  <Link
+                    key={cover.slug} className="project-ribbon-card"
+                    href={`/projects/${cover.slug}`} prefetch={false}
+                    draggable={false} tabIndex={-1} aria-label={title}
+                  >
                     <Image
                       className="project-ribbon-image"
                       src={cover.image}
                       width={cover.width}
                       height={cover.height}
-                      alt={copy === 1 ? title : ""}
+                      alt=""
                       loading={copy === 1 ? "eager" : "lazy"}
                       unoptimized
                       draggable={false}
                     />
-                    <figcaption aria-hidden="true">{title}</figcaption>
-                  </figure>
+                    <span aria-hidden="true">{title}</span>
+                  </Link>
                 );
               })}
             </div>
           ))}
         </div>
+        <span className="sr-only" aria-live="polite" data-ribbon-announcement />
       </div>
     </div>
   );

@@ -1,33 +1,37 @@
-import covers from "./data/project-covers.json";
 import projects from "./data/projects.json";
 import tags from "./data/project-tags.json";
 import field from "./data/project-field.json";
 import series from "./data/project-series.json";
+import { readProjectFile } from "./project-file";
 
-const bySlug = new Map(covers.map(cover => [cover.slug, cover]));
 const metadata = new Map(Object.entries(tags));
 const galleries = new Map(Object.entries(field.projects));
 const families = new Map(Object.entries(series).flatMap(([name, slugs]) =>
   slugs.map(slug => [slug, { name, lead: slugs[0] }] as const)
 ));
 
-export const portfolio = projects.map(({ slug, cn, en, city, service, client }) => {
-  const cover = bySlug.get(slug);
-  const gallery = galleries.get(slug);
-  const data = metadata.get(slug);
-  if (!cover || !gallery || !data) throw new Error(`Incomplete portfolio entry: ${slug}`);
-  return {
-    slug,
-    cn: city && cn.endsWith("·" + city) ? cn.slice(0, -(city.length + 1)) : cn,
-    en,
-    city,
-    service,
-    client,
-    series: families.get(slug) ?? null,
-    ...data,
-    gallery,
-    image: cover.image,
-  };
-});
+export function getPortfolio() {
+  return projects.map(({ slug, folder, cn, en, city, service, client, category }) => {
+    const gallery = galleries.get(slug);
+    const data = metadata.get(slug);
+    if (!gallery || !data) throw new Error(`Incomplete portfolio entry: ${slug}`);
+    const { cover, hero, intro } = readProjectFile(folder);
+    return {
+      slug,
+      cn: city && cn.endsWith("·" + city) ? cn.slice(0, -(city.length + 1)) : cn,
+      en,
+      city,
+      service,
+      client,
+      category,
+      description: intro[0] ?? "",
+      series: families.get(slug) ?? null,
+      ...data,
+      gallery,
+      image: cover,
+      hero: { src: hero.src, position: hero.position },
+    };
+  });
+}
 
-export type PortfolioProject = (typeof portfolio)[number];
+export type PortfolioProject = ReturnType<typeof getPortfolio>[number];

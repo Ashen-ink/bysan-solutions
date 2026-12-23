@@ -10,6 +10,8 @@ export default function useRibbonScroll(root: RefObject<HTMLDivElement | null>) 
     const group = ribbon?.querySelector<HTMLDivElement>(".project-ribbon-group");
     const card = ribbon?.querySelector<HTMLElement>(".project-ribbon-card");
     if (!ribbon || !viewport || !group || !card) return;
+    const links = viewport.querySelectorAll<HTMLAnchorElement>(".project-ribbon-card");
+    const announcement = viewport.querySelector<HTMLElement>("[data-ribbon-announcement]");
 
     const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
     let frame = 0;
@@ -25,11 +27,24 @@ export default function useRibbonScroll(root: RefObject<HTMLDivElement | null>) 
     let autoSpeed = 0;
     let hovered = viewport.matches(":hover");
     let keyboardFocused = false;
+    let current: HTMLAnchorElement | undefined;
     let pointer: number | null = null;
     let pointerX = 0;
+    let dragging = false;
     let pointerTime = 0;
     let pointerVelocity = 0;
     let size = { width: 0, cardWidth: 0, step: 0 };
+
+    // Keep the infinite ribbon at one tab stop, including its two visual copies.
+    const markCurrent = () => {
+      const middle = target + (size.width - size.cardWidth) / 2;
+      const next = keyboardFocused ? links[Math.round(middle / size.step)] : undefined;
+      if (current === next) return;
+      current?.removeAttribute("data-current");
+      current = next;
+      current?.setAttribute("data-current", "");
+      if (announcement) announcement.textContent = current?.getAttribute("aria-label") ?? "";
+    };
 
     const place = (next: number) => {
       position = next;
@@ -67,6 +82,7 @@ export default function useRibbonScroll(root: RefObject<HTMLDivElement | null>) 
         target += shift;
         place(position + shift);
       }
+      if (keyboardFocused) markCurrent();
 
       if (autoplay || Math.abs(target - position) > .1 || Math.abs(inertia) > 5) {
         requestFrame();
@@ -100,13 +116,16 @@ export default function useRibbonScroll(root: RefObject<HTMLDivElement | null>) 
       const id = pointer;
       pointer = null;
       delete ribbon.dataset.dragging;
-      inertia = !cancelled && !motion.matches && performance.now() - pointerTime < 100 ? pointerVelocity : 0;
+      inertia = dragging && !cancelled && !motion.matches && performance.now() - pointerTime < 100 ? pointerVelocity : 0;
       if (viewport.hasPointerCapture(id)) viewport.releasePointerCapture(id);
       requestFrame();
     };
 
     const onPointerDown = (event: PointerEvent) => {
-      if (event.pointerType !== "mouse" || event.button !== 0 || !event.isPrimary) return;
+      if (!event.isPrimary) return;
+      dragging = false;
+      if (event.pointerType !== "mouse" || event.button !== 0) return;
+      if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
       event.preventDefault();
       pointer = event.pointerId;
       pointerX = event.clientX;
@@ -115,15 +134,22 @@ export default function useRibbonScroll(root: RefObject<HTMLDivElement | null>) 
       inertia = 0;
       autoSpeed = 0;
       keyboardFocused = false;
+      markCurrent();
       target = viewport.scrollLeft;
-      ribbon.dataset.dragging = "true";
-      viewport.setPointerCapture(pointer);
     };
 
     const onPointerMove = (event: PointerEvent) => {
       if (pointer !== event.pointerId) return;
+      if (!(event.buttons & 1)) return release(true);
       const time = performance.now();
       const delta = pointerX - event.clientX;
+      // Capturing on press would send ordinary link clicks to the viewport.
+      if (!dragging) {
+        if (Math.abs(delta) < 5) return;
+        dragging = true;
+        ribbon.dataset.dragging = "true";
+        viewport.setPointerCapture(event.pointerId);
+      }
       const speed = Math.max(-1800, Math.min(1800, delta * 1000 / Math.max(1, time - pointerTime)));
       pointerVelocity = pointerVelocity * .3 + speed * .7;
       pointerX = event.clientX;
@@ -135,6 +161,9 @@ export default function useRibbonScroll(root: RefObject<HTMLDivElement | null>) 
 
     const onPointerUp = () => release(false);
     const onPointerCancel = () => release(true);
+    const onClick = (event: MouseEvent) => {
+      if (dragging && event.detail > 0) event.preventDefault();
+    };
     const onPointerEnter = () => {
       hovered = true;
       autoSpeed = 0;
@@ -143,6 +172,7 @@ export default function useRibbonScroll(root: RefObject<HTMLDivElement | null>) 
       requestFrame();
     };
     const onPointerLeave = () => {
+      if (!dragging) release(true);
       hovered = false;
       requestFrame();
     };
@@ -157,6 +187,7 @@ export default function useRibbonScroll(root: RefObject<HTMLDivElement | null>) 
     };
     const onBlur = () => {
       keyboardFocused = false;
+      markCurrent();
       requestFrame();
     };
 
@@ -188,6 +219,15 @@ export default function useRibbonScroll(root: RefObject<HTMLDivElement | null>) 
     };
 
     const onKeyDown = (event: KeyboardEvent) => {
+      if (event.target !== viewport) return;
+      if (event.key === "Enter") {
+        event.preventDefault();
+        if (event.repeat) return;
+        keyboardFocused = true;
+        markCurrent();
+        current?.click();
+        return;
+      }
       if (event.key !== "ArrowLeft" && event.key !== "ArrowRight") return;
       event.preventDefault();
       inertia = 0;
@@ -219,6 +259,7 @@ export default function useRibbonScroll(root: RefObject<HTMLDivElement | null>) 
     observer.observe(ribbon);
     sizeObserver.observe(viewport);
     viewport.addEventListener("pointerdown", onPointerDown);
+    viewport.addEventListener("click", onClick, true);
     viewport.addEventListener("pointerenter", onPointerEnter);
     viewport.addEventListener("pointerleave", onPointerLeave);
     viewport.addEventListener("pointermove", onPointerMove);
@@ -241,6 +282,7 @@ export default function useRibbonScroll(root: RefObject<HTMLDivElement | null>) 
       observer.disconnect();
       sizeObserver.disconnect();
       viewport.removeEventListener("pointerdown", onPointerDown);
+      viewport.removeEventListener("click", onClick, true);
       viewport.removeEventListener("pointerenter", onPointerEnter);
       viewport.removeEventListener("pointerleave", onPointerLeave);
       viewport.removeEventListener("pointermove", onPointerMove);
