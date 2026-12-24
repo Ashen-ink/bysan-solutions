@@ -37,6 +37,8 @@ export default function useRibbonScroll(root: RefObject<HTMLDivElement | null>) 
     let dragging = false;
     let pointerTime = 0;
     let pointerVelocity = 0;
+    let touching = false;
+    let resumeTimer = 0;
     let size = { width: 0, cardWidth: 0, step: 0 };
 
     // Keep the infinite ribbon at one tab stop, including its two visual copies.
@@ -57,7 +59,9 @@ export default function useRibbonScroll(root: RefObject<HTMLDivElement | null>) 
     };
 
     const requestFrame = () => {
-      if (!disposed && visible && !document.hidden && !frame) frame = requestAnimationFrame(update);
+      if (!disposed && visible && !document.hidden && !frame && !touching && !resumeTimer) {
+        frame = requestAnimationFrame(update);
+      }
     };
 
     function update(time: number) {
@@ -215,12 +219,33 @@ export default function useRibbonScroll(root: RefObject<HTMLDivElement | null>) 
       requestFrame();
     };
 
+    // Writing scrollLeft during a native swipe stops momentum scrolling.
+    const onTouchStart = () => {
+      touching = true;
+      window.clearTimeout(resumeTimer);
+      cancelAnimationFrame(frame);
+      resumeTimer = frame = previousTime = autoSpeed = inertia = 0;
+    };
+    const resumeAfterSwipe = () => {
+      window.clearTimeout(resumeTimer);
+      resumeTimer = window.setTimeout(() => {
+        resumeTimer = 0;
+        position = target = viewport.scrollLeft;
+        requestFrame();
+      }, 320);
+    };
+    const onTouchEnd = (event: TouchEvent) => {
+      if (event.touches.length) return;
+      touching = false;
+      resumeAfterSwipe();
+    };
     const onScroll = () => {
       if (viewport.scrollLeft === written) return;
       position = viewport.scrollLeft;
       target = position;
       inertia = 0;
-      requestFrame();
+      if (resumeTimer) resumeAfterSwipe();
+      else requestFrame();
     };
 
     const onKeyDown = (event: KeyboardEvent) => {
@@ -272,6 +297,9 @@ export default function useRibbonScroll(root: RefObject<HTMLDivElement | null>) 
     viewport.addEventListener("pointercancel", onPointerCancel);
     viewport.addEventListener("lostpointercapture", onPointerCancel);
     viewport.addEventListener("wheel", onWheel, { passive: false });
+    viewport.addEventListener("touchstart", onTouchStart, { passive: true });
+    viewport.addEventListener("touchend", onTouchEnd, { passive: true });
+    viewport.addEventListener("touchcancel", onTouchEnd, { passive: true });
     viewport.addEventListener("scroll", onScroll, { passive: true });
     viewport.addEventListener("keydown", onKeyDown);
     viewport.addEventListener("focus", onFocus);
@@ -296,6 +324,10 @@ export default function useRibbonScroll(root: RefObject<HTMLDivElement | null>) 
       viewport.removeEventListener("pointercancel", onPointerCancel);
       viewport.removeEventListener("lostpointercapture", onPointerCancel);
       viewport.removeEventListener("wheel", onWheel);
+      window.clearTimeout(resumeTimer);
+      viewport.removeEventListener("touchstart", onTouchStart);
+      viewport.removeEventListener("touchend", onTouchEnd);
+      viewport.removeEventListener("touchcancel", onTouchEnd);
       viewport.removeEventListener("scroll", onScroll);
       viewport.removeEventListener("keydown", onKeyDown);
       viewport.removeEventListener("focus", onFocus);

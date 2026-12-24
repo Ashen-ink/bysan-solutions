@@ -77,6 +77,13 @@
 .project-ribbon-card[data-current] { outline: 1px solid currentColor; outline-offset: 3px; }
 .project-ribbon[data-dragging="true"] .project-ribbon-card > span { opacity: 0; }
 
+@media (max-width: 760px) and (orientation: portrait) {
+  .project-ribbon { --ribbon-width: clamp(180px, 56vw, 292px); }
+}
+@media (max-height: 480px) and (max-width: 960px) {
+  .project-ribbon { --ribbon-width: clamp(116px, 38svh, 180px); top: 43%; }
+}
+
 .js .home-experience:has(.brand-intro:not([data-phase="leaving"])) .project-ribbon { opacity: 0; }
 
 .js .home-experience:not(:has(.brand-intro:not([data-phase="leaving"]))) .project-ribbon {
