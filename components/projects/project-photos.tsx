@@ -37,6 +37,7 @@ export function ProjectPhotos({ children }: { children: ReactNode }) {
   const [current, setCurrent] = useState<Slide | null>(null);
   const [zoom, setZoom] = useState(false);
   const viewport = useRef<HTMLDivElement>(null);
+  const swipe = useRef<{ x: number; y: number } | null>(null);
 
   useEffect(() => {
     const element = dialog.current;
@@ -89,7 +90,24 @@ export function ProjectPhotos({ children }: { children: ReactNode }) {
           <Cross2Icon aria-hidden />
         </button>
         {current && <>
-          <div className="case-view" data-zoom={zoom} ref={viewport}>
+          <div className="case-view" data-zoom={zoom} ref={viewport}
+            onTouchStart={event => {
+              const finger = event.touches[0];
+              swipe.current = !zoom && current.count > 1 && event.touches.length === 1
+                ? { x: finger.clientX, y: finger.clientY } : null;
+            }}
+            onTouchCancel={() => { swipe.current = null; }}
+            onTouchEnd={event => {
+              const start = swipe.current;
+              swipe.current = null;
+              if (!start || zoom || event.touches.length) return;
+              const dx = event.changedTouches[0].clientX - start.x;
+              const dy = event.changedTouches[0].clientY - start.y;
+              if (Math.abs(dx) < 40 || Math.abs(dx) < Math.abs(dy) * 1.5) return;
+              event.preventDefault();
+              show(current.index + (dx < 0 ? 1 : -1));
+            }}
+          >
             <button type="button" aria-label={zoom ? "缩回图片" : "放大图片"} onClick={toggleZoom}>
               <Image
                 key={current.src} src={current.src} alt={current.caption}

@@ -29,7 +29,10 @@ function Spread({ images, title }: { images: ProjectPhoto[]; title: string }) {
   return (
     <div className="case-spread">
       {rows(images).map((row, i) => (
-        <div className="case-row" key={i}>
+        <div
+          className="case-row" key={i}
+          data-portrait-pair={(row.length === 2 && row.every(image => ratio(image) < 1)) || undefined}
+        >
           {row.map((image, j) => {
             const label = image.caption || image.alt || title;
             return (

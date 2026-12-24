@@ -127,6 +127,60 @@
 .project-detail-copy dl div { display: grid; grid-template-columns: 7.5em 1fr; gap: 1em; }
 .project-detail-copy dt { color: #757575; }
 
+@media (max-width: 960px) {
+  .project-detail {
+    --edge: var(--mobile-edge);
+    --text-edge: var(--edge);
+  }
+  .project-detail-logo, .project-detail-actions { top: var(--mobile-top); }
+  .project-detail-logo { width: var(--mobile-logo); }
+  .project-detail-actions { align-items: flex-start; }
+  .project-detail-copy {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 32px;
+    padding-block: clamp(44px, 8vw, 72px);
+    overflow-wrap: anywhere;
+  }
+  .project-detail-intro {
+    font-size: clamp(18px, 4.65vw, 23px);
+    line-height: 1.7;
+    max-width: 34em;
+  }
+  .project-detail-copy dl { gap: .8em; line-height: 1.6; }
+  .project-detail-copy dl div { grid-template-columns: min(30%, 7.5em) minmax(0, 1fr); }
+}
+
+@media (max-width: 600px) {
+  .project-detail-hero { height: 100svh; }
+  .project-detail-hero .project-cover::after {
+    background:
+      radial-gradient(ellipse 48% 21% at 0 0, var(--logo-shade), transparent),
+      linear-gradient(to top, rgb(var(--shade) / .68), rgb(var(--shade) / .4) 23%, transparent 58%);
+  }
+  .project-detail-caption {
+    bottom: var(--mobile-bottom);
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 16px;
+  }
+  .project-detail-title { overflow-wrap: anywhere; }
+  .project-detail-title h1 { font-size: clamp(32px, 9.5vw, 46px); line-height: 1.18; }
+  .project-detail-title h1[data-long="true"] { font-size: clamp(28px, 7.7vw, 40px); }
+  .project-detail-title p { font-size: 15px; line-height: 1.45; margin-top: 12px; }
+  .project-detail-down { width: 44px; height: 44px; margin: 0 0 0 -8px; font-size: 28px; }
+}
+
+@media (max-width: 364px) {
+  .project-detail-actions .project-detail-back { width: 44px; padding: 0; }
+  .project-detail-back span { position: absolute; clip-path: inset(50%); }
+}
+
+@media (max-width: 960px) and (max-height: 480px) {
+  .project-detail-title h1, .project-detail-title h1[data-long="true"] { font-size: 30px; }
+  .project-detail-title p { margin-top: 8px; font-size: 14px; }
+  .project-detail-caption { gap: 12px; }
+}
+
 @media (prefers-reduced-motion: no-preference) {
   .project-detail-down svg { transition: transform .4s var(--ease-expo); }
   .project-detail-down:hover svg { transform: translateY(5px); }
