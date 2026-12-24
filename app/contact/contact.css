@@ -112,6 +112,39 @@
 }
 .contact-qr img { width: 100%; height: auto; }
 
+@media (max-width: 760px), (max-width: 960px) and (max-height: 559px) {
+  .contact-page {
+    --home-edge: var(--mobile-edge);
+    min-height: 100dvh;
+    padding-block: var(--mobile-top) var(--mobile-bottom);
+  }
+  .contact-logo { width: var(--mobile-logo); }
+  .contact-copy, .contact-socials > * { min-height: 44px; }
+  .contact-qr { width: min(320px, 90vw, 100dvh - 72px); }
+  .contact-qr button { padding: 15px; }
+}
+
+@media (max-width: 600px) and (orientation: portrait) {
+  .contact-page { padding-bottom: max(var(--mobile-bottom), clamp(40px, 5.5svh, 54px)); }
+  .contact-caption { margin-bottom: clamp(12px, 2.5svh, 28px); }
+  .contact-caption h1 { font-size: clamp(20px, 5.5vw, 26px); }
+  .contact-address {
+    grid-template-columns: minmax(0, 1fr);
+    font-size: 21.3cqw;
+    line-height: 1;
+    white-space: normal;
+  }
+  .contact-address span, .contact-arrow { grid-area: 1 / 1; }
+  .contact-address span { justify-self: stretch; }
+  .contact-arrow {
+    place-self: start end;
+    width: .55em;
+    height: .55em;
+    margin-top: .2em;
+  }
+  .contact-ridge { height: 12cqw; margin-top: 4cqw; }
+}
+
 @media (prefers-reduced-motion: no-preference) {
   .contact-caption, .contact-address span, .contact-arrow, .contact-socials {
     animation: contact-type-in .8s var(--ease-expo) backwards;

@@ -23,6 +23,7 @@ function followPointer(event: PointerEvent<HTMLAnchorElement>) {
 
 export default function ContactPanel({ email, xiaohongshu }: { email: string; xiaohongshu: string }) {
   const zh = useSiteLanguage().language === "zh";
+  const split = email.indexOf("@") + 1;
   const address = useRef<HTMLSpanElement>(null);
   const [copied, setCopied] = useState<"idle" | "copied" | "select">("idle");
 
@@ -64,7 +65,7 @@ export default function ContactPanel({ email, xiaohongshu }: { email: string; xi
         <a className="contact-address" href={`mailto:${email}`}
           onPointerMove={followPointer}
           onPointerLeave={event => event.currentTarget.style.removeProperty("--summit")}>
-          <span ref={address} lang="en">{email}</span>
+          <span ref={address} lang="en">{email.slice(0, split)}<wbr />{email.slice(split)}</span>
           <svg className="contact-arrow" viewBox="0 0 24 24" fill="none" aria-hidden="true">
             <path d="M2 22 22 2 M2 2H22V22" stroke="currentColor" strokeWidth="2.4" />
           </svg>
