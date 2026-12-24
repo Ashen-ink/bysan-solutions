@@ -2,9 +2,16 @@
 
 import { ArrowLeftIcon } from "@radix-ui/react-icons";
 import Link from "next/link";
+import { useSearchParams } from "next/navigation";
 import { useEffect, useRef } from "react";
+import { useSiteLanguage } from "@/components/site-language";
 
 export default function ProjectBackLink() {
+  const params = useSearchParams();
+  const fromHome = params.get("from") === "home";
+  const section = params.get("section");
+  const home = section === "garden" || section === "museum" ? `/#${section}-title` : "/";
+  const zh = useSiteLanguage().language === "zh";
   const link = useRef<HTMLAnchorElement>(null);
 
   useEffect(() => {
@@ -23,11 +30,11 @@ export default function ProjectBackLink() {
 
   return (
     <Link
-      ref={link} href="/projects" replace transitionTypes={["close-project"]} aria-keyshortcuts="Escape"
+      ref={link} href={fromHome ? home : "/projects"} replace transitionTypes={["close-project"]} aria-keyshortcuts="Escape"
       className="project-detail-back glass-toolbar glass-group"
     >
       <ArrowLeftIcon aria-hidden />
-      <span>全部项目</span>
+      <span>{fromHome ? (zh ? "首页" : "Home") : (zh ? "全部项目" : "All Projects")}</span>
     </Link>
   );
 }

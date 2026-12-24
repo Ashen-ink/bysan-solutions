@@ -27,6 +27,7 @@
 .practice-work img { object-fit: cover; }
 
 .practice-work h3 {
+  scroll-margin-top: calc(50svh - .625em);
   display: flex;
   align-items: baseline;
   gap: .8em;

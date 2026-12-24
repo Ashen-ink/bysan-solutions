@@ -25,7 +25,7 @@ export default function ProjectRibbon({ language }: { language: HomeLanguage }) 
                 return (
                   <Link
                     key={cover.slug} className="project-ribbon-card"
-                    href={`/projects/${cover.slug}`} prefetch={false}
+                    href={`/projects/${cover.slug}?from=home`} prefetch={false}
                     draggable={false} tabIndex={-1} aria-label={title}
                   >
                     <Image

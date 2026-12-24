@@ -41,7 +41,7 @@ export default function HomeProjects() {
           <Image src={garden + "/配图/035.jpg"} alt="人们在林间草坪的躺椅上午休" fill unoptimized />
         </div>
         <h3 id="garden-title" data-reveal="line">
-          <Link href="/projects/lu1885-luli-shanghai">LU1885 陆里</Link>
+          <Link href="/projects/lu1885-luli-shanghai?from=home&section=garden">LU1885 陆里</Link>
           <span>上海</span>
         </h3>
         <p data-reveal="copy">
@@ -55,7 +55,7 @@ export default function HomeProjects() {
           <Image src={museum + "/其他版本/原站封面.jpg"} alt="阳光从美术馆中庭的天窗落在白色叠级上" width={2400} height={1800} unoptimized />
         </div>
         <h3 id="museum-title" data-reveal="line">
-          <Link href="/projects/iag-art-museum-shanghai">iag 美术馆</Link>
+          <Link href="/projects/iag-art-museum-shanghai?from=home&section=museum">iag 美术馆</Link>
           <span>上海</span>
         </h3>
         <p data-reveal="copy">

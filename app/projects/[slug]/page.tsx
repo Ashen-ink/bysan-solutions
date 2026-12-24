@@ -52,7 +52,9 @@ export default async function ProjectPage(props: Props) {
           </Link>
           <div className="project-detail-actions">
             <HomeNavigation page="project" />
-            <ProjectBackLink />
+            <Suspense fallback={null}>
+              <ProjectBackLink />
+            </Suspense>
           </div>
         </header>
         <article>

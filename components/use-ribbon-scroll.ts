@@ -1,9 +1,13 @@
 "use client";
 
-import { useEffect, type RefObject } from "react";
+import { useEffect, useRef, type RefObject } from "react";
 import covers from "@/lib/data/project-covers.json";
 
 export default function useRibbonScroll(root: RefObject<HTMLDivElement | null>) {
+  // Next hides the home page while a project is open. Retain the fractional
+  // card index so the same image stays in view even after a viewport resize.
+  const savedCenter = useRef(0);
+
   useEffect(() => {
     const ribbon = root.current;
     const viewport = ribbon?.querySelector<HTMLDivElement>(".project-ribbon-viewport");
@@ -95,7 +99,8 @@ export default function useRibbonScroll(root: RefObject<HTMLDivElement | null>) 
       const measuredCycle = group.getBoundingClientRect().width;
       const measuredCard = card.getBoundingClientRect();
       if (initialized && measuredCycle === cycle && viewport.clientWidth === size.width && measuredCard.width === size.cardWidth) return;
-      const center = initialized ? (viewport.scrollLeft - cycle + (size.width - size.cardWidth) / 2) / size.step : 0;
+      if (!measuredCycle || !viewport.clientWidth) return;
+      const center = initialized ? (viewport.scrollLeft - cycle + (size.width - size.cardWidth) / 2) / size.step : savedCenter.current;
       cycle = measuredCycle;
       size = {
         width: viewport.clientWidth,
@@ -276,6 +281,7 @@ export default function useRibbonScroll(root: RefObject<HTMLDivElement | null>) 
     motion.addEventListener("change", requestFrame);
 
     return () => {
+      if (initialized) savedCenter.current = (position - cycle + (size.width - size.cardWidth) / 2) / size.step;
       disposed = true;
       release(true);
       cancelAnimationFrame(frame);
