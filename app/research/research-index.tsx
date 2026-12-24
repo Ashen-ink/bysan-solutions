@@ -23,11 +23,16 @@ function ArticleFilters({ filters, update }: { filters: Filters; update: (next: 
   return (
     <div className="research-filters" role="search" aria-label={zh ? "筛选文章" : "Filter articles"}>
       <div className="research-search">
-        <input ref={search} type="search" value={query} autoComplete="off" spellCheck={false}
+        <input ref={search} type="search" enterKeyHint="search" value={query} autoComplete="off" spellCheck={false}
           placeholder={placeholder} aria-label={placeholder} aria-controls="research-entries"
           onChange={event => update({ ...filters, query: event.target.value })}
           onKeyDown={event => {
-            if (event.key !== "Escape" || event.nativeEvent.isComposing) return;
+            if (event.nativeEvent.isComposing) return;
+            if (event.key === "Enter" && window.matchMedia("(max-width: 520px)").matches) {
+              event.currentTarget.blur();
+              return;
+            }
+            if (event.key !== "Escape") return;
             event.preventDefault();
             if (query) update({ ...filters, query: "" });
             else event.currentTarget.blur();
