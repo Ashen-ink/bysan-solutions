@@ -1,5 +1,12 @@
 @import "tailwindcss";
 
+:root {
+  --mobile-edge: clamp(16px, 4.6vw, 24px);
+  --mobile-logo: clamp(72px, 18.5vw, 82px);
+  --mobile-top: max(16px, env(safe-area-inset-top, 0px));
+  --mobile-bottom: max(16px, env(safe-area-inset-bottom, 0px));
+}
+
 @theme {
   --font-sans:
     "Helvetica Neue", Helvetica, Arial, "PingFang SC", "Hiragino Sans GB",
