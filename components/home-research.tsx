@@ -27,7 +27,9 @@ export default function HomeResearch() {
       autoplay: "pause",
       interval: 6000,
       rewind: false,
-      waitForTransition: true,
+      // Trackpad scrolling can cancel the CSS transition before transitionend.
+      // Let the next arrow click or snap take over immediately.
+      waitForTransition: false,
       breakpoints: { 500: { perPage: 1, gap: 10 } },
       i18n: { prev: "上一页", next: "下一页", carousel: "文章轮播", slide: "文章", slideLabel: "第 %s 篇，共 %s 篇" },
     });
