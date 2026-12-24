@@ -35,6 +35,7 @@ export default function HomeGrid() {
     const layer = trail.current;
     const stage = layer?.parentElement;
     if (!layer || !stage) return;
+    if (window.matchMedia("(hover: none)").matches) return;
 
     const sources = layer.querySelectorAll<HTMLImageElement>("img");
     const prints = document.createElement("div");

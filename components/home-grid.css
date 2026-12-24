@@ -58,6 +58,21 @@
   opacity: 0;
 }
 
+@media (max-width: 760px) {
+  .home-partners { padding-block: 38px 56px; }
+  .home-partners h2 { margin-bottom: 22px; font-size: clamp(24px, 7vw, 32px); }
+  .home-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
+  .home-grid-cell img { padding: 12% 16%; }
+}
+@media (max-width: 520px) {
+  .home-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .home-grid-cell { aspect-ratio: 2.1; }
+  .home-grid-cell img { padding: 8% 22%; }
+}
+@media (hover: none) {
+  .home-grid-trail { display: none; }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .home-grid-trail {
     display: none;

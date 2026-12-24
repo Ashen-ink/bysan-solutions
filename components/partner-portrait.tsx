@@ -40,6 +40,7 @@ export default function PartnerPortrait({
     const stage = stageRef.current;
     const img = imageRef.current;
     if (!stage || !img) return;
+    if (window.matchMedia("(hover: none)").matches) return;
 
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
     const controller = new AbortController();

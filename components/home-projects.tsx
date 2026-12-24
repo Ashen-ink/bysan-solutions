@@ -62,14 +62,16 @@ export default function HomeProjects() {
           <strong>以内容生态激活空间。</strong>
           在位于长宁区核心城市绿洲腹地海粟公园的新家 CPARK 中，我们为 iag 设计了一张“精致的白纸”。纸张的质地旨在为未来空间中的展示、活动与事件，提供一个低调的、精致的、开放的基础性平台。
         </p>
-        {exhibitions.map(show => (
-          <figure key={show.image}>
-            <div className="exhibition-image" data-reveal="photo">
-              <Image src={show.image} width={show.width} height={show.height} alt={show.alt} unoptimized />
-            </div>
-            <figcaption data-reveal="copy">{show.name}<time dateTime={show.date.replace(".", "-")}>{show.date}</time></figcaption>
-          </figure>
-        ))}
+        <div className="practice-exhibitions" data-lenis-prevent-horizontal>
+          {exhibitions.map(show => (
+            <figure key={show.image}>
+              <div className="exhibition-image" data-reveal="photo">
+                <Image src={show.image} width={show.width} height={show.height} alt={show.alt} unoptimized />
+              </div>
+              <figcaption data-reveal="copy">{show.name}<time dateTime={show.date.replace(".", "-")}>{show.date}</time></figcaption>
+            </figure>
+          ))}
+        </div>
       </article>
       <Link className="paper-link project-archive" data-reveal="copy" href="/projects">
         查看全部项目 ↗

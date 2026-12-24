@@ -84,6 +84,7 @@
   margin-top: 2.05em;
 }
 
+.practice-exhibitions { display: contents; }
 .practice-museum figure {
   grid-column: span 4;
   margin-top: var(--paper-gutter);
@@ -131,4 +132,44 @@
       animation-timeline: --atrium;
     }
   }
+}
+
+@media (max-width: 880px) {
+  .home-projects {
+    --paper-gutter: clamp(32px, 7vw, 48px);
+    padding-top: clamp(72px, 14vw, 108px);
+  }
+  .home-projects .paper-heading, .home-projects .paper-description { grid-column: 1 / -1; }
+  .home-projects .paper-heading {
+    font-size: clamp(26px, 7vw, 42px);
+    line-height: 1.28;
+    text-wrap: balance;
+  }
+  .home-projects .paper-label { margin-bottom: 20px; }
+  .home-projects .paper-description { margin-top: 20px; text-wrap: pretty; max-width: 38em; }
+  .practice-work { display: flex; flex-direction: column; align-items: stretch; min-width: 0; }
+  .practice-work h3 { margin-top: 18px; font-size: 23px; gap: .55em; }
+  .practice-work p { max-width: 38em; text-wrap: pretty; margin-top: 14px; }
+  .practice-work strong { margin-bottom: .35em; }
+  .practice-garden .practice-scene { aspect-ratio: 4 / 3; }
+  .practice-garden .practice-detail { order: 1; width: 76%; align-self: end; margin-top: 24px; }
+  .practice-garden p { align-self: start; }
+  .practice-museum { margin-top: clamp(56px, 12vw, 88px); }
+  .practice-exhibitions {
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: min(81vw, 400px);
+    gap: 12px;
+    margin: 28px calc(-1 * var(--home-edge)) 0;
+    padding-inline: var(--home-edge);
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-padding-inline: var(--home-edge);
+    scroll-snap-type: x proximity;
+    scrollbar-width: none;
+  }
+  .practice-exhibitions figure { grid-column: auto; min-width: 0; margin: 0; scroll-snap-align: start; }
+  .practice-exhibitions figcaption { gap: 8px; margin-top: 10px; }
+  .practice-exhibitions time { flex: none; }
+  .home-projects .project-archive { padding-block: 8px; font-size: 17px; }
 }

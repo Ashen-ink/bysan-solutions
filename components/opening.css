@@ -70,12 +70,20 @@ body:has(.home-experience) { background: #000; }
   to { transform: translateY(0); }
 }
 
-@media (max-width: 600px) {
+@media (max-width: 760px), (max-width: 960px) and (max-height: 559px) {
+  .home-experience {
+    --home-edge: var(--mobile-edge);
+    --home-logo-width: var(--mobile-logo);
+    --home-grid-gap: 10px;
+  }
+  .home-experience .brand-header {
+    --brand-edge: var(--mobile-top);
+    inset-inline: var(--home-edge);
+  }
   .opening-slogan {
-    bottom: 40px;
-    font-size: clamp(22px, 6.6vw, 40px);
+    bottom: max(var(--mobile-bottom), 5svh);
+    font-size: clamp(21px, 6.8vw, 40px);
     line-height: 1.3;
-    letter-spacing: -.035em;
   }
 }
 
@@ -89,4 +97,18 @@ body:has(.home-experience) { background: #000; }
   font-size: clamp(28px, 3.5vw, 64px);
   line-height: 1.2;
   letter-spacing: -.03em;
+}
+
+@media (max-width: 600px) {
+  .opening[data-language="en"] .opening-slogan {
+    font-size: clamp(20px, 6vw, 32px);
+    text-wrap: balance;
+  }
+}
+
+@media (max-height: 480px) and (max-width: 960px) {
+  .opening .opening-slogan, .opening[data-language="en"] .opening-slogan {
+    bottom: var(--mobile-bottom);
+    font-size: clamp(18px, 6.2svh, 27px);
+  }
 }

@@ -34,6 +34,15 @@
   letter-spacing: -.025em;
 }
 
+@media (max-width: 760px) {
+  .home-introduction {
+    --body: clamp(21px, 5.7vw, 28px);
+    padding-block: 44px clamp(38px, 11vw, 64px);
+  }
+  .home-introduction h2, .home-introduction .about-text { grid-column: 1 / -1; }
+  .home-introduction .about-text { line-height: 1.55; }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .home-introduction .about-text [data-char] { color: var(--ink); }
   .home-introduction .about-text [data-follow],
