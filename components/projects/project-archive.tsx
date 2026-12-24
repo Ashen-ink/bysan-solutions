@@ -3,7 +3,7 @@
 import { ArrowRightIcon, Cross2Icon, ListBulletIcon, MagnifyingGlassIcon } from "@radix-ui/react-icons";
 import Image from "next/image";
 import Link from "next/link";
-import { memo, useMemo, useRef, useState, type RefObject } from "react";
+import { memo, useCallback, useEffect, useMemo, useRef, useState, type RefObject } from "react";
 import { preload } from "react-dom";
 import type { PortfolioProject } from "@/lib/portfolio";
 import { brand } from "@/lib/brand";
@@ -13,6 +13,8 @@ import { detailSheet, heroSheet } from "./field-images";
 import ProjectCover from "./project-cover";
 import { useOrbit } from "./use-orbit";
 import "./project-archive.css";
+
+const compactList = "(max-width: 760px), (max-width: 960px) and (max-height: 559px)";
 
 function matchingIndices(projects: PortfolioProject[], query: string) {
   const terms = query.normalize("NFKC").toLowerCase().split(/[\s,、·]+/).filter(Boolean);
@@ -33,10 +35,11 @@ type RowProps = {
   followPointerRef: RefObject<boolean>;
   tabbable: boolean;
   setTabStop: (index: number) => void;
+  closeList: () => void;
 };
 
 const ProjectRow = memo(function ProjectRow({
-  project, index, current, selected, controls, followPointerRef, tabbable, setTabStop,
+  project, index, current, selected, controls, followPointerRef, tabbable, setTabStop, closeList,
 }: RowProps) {
   function resumePointer() {
     if (followPointerRef.current) return;
@@ -65,7 +68,11 @@ const ProjectRow = memo(function ProjectRow({
       <button
         className="folio-project" type="button" tabIndex={tabbable ? 0 : -1}
         aria-current={current || undefined} aria-pressed={selected}
-        onClick={() => controls.current?.select(index)}
+        onClick={() => {
+          const compact = window.matchMedia(compactList).matches;
+          if (!compact || !selected) controls.current?.select(index);
+          if (compact) closeList();
+        }}
       >
         <span className="folio-row-title">{project.cn}</span>
         <span className="folio-row-city">{project.city}</span>
@@ -85,6 +92,8 @@ export default function ProjectArchive({ projects }: { projects: PortfolioProjec
   const [tabStop, setTabStop] = useState(0);
   const [query, setQuery] = useState("");
   const search = useRef<HTMLInputElement>(null);
+  const panel = useRef<HTMLElement>(null);
+  const toggle = useRef<HTMLButtonElement>(null);
   const results = useRef<HTMLUListElement>(null);
   // The canvas always uses the original project indices, even after a search.
   const matches = useMemo(() => matchingIndices(projects, query), [projects, query]);
@@ -93,6 +102,31 @@ export default function ProjectArchive({ projects }: { projects: PortfolioProjec
   const followPointerRef = useRef(true);
   const { canvas, hint, controls, activity } = useOrbit(projects);
   const focused = activity.source === "selection" && activity.index !== null ? projects[activity.index] : null;
+
+  // A software keyboard can cover a fixed panel without resizing the layout viewport.
+  useEffect(() => {
+    const list = panel.current;
+    const viewport = window.visualViewport;
+    if (!open || !list || !viewport) return;
+    const fit = () => {
+      const covered = viewport.scale === 1
+        ? Math.max(0, window.innerHeight - viewport.height - viewport.offsetTop) : 0;
+      list.style.setProperty("--covered-bottom", `${covered}px`);
+    };
+    fit();
+    viewport.addEventListener("resize", fit);
+    viewport.addEventListener("scroll", fit);
+    return () => {
+      viewport.removeEventListener("resize", fit);
+      viewport.removeEventListener("scroll", fit);
+      list.style.removeProperty("--covered-bottom");
+    };
+  }, [open]);
+
+  const closeList = useCallback(() => {
+    setOpen(false);
+    toggle.current?.focus({ preventScroll: true });
+  }, []);
 
   function filterProjects(value: string) {
     followPointerRef.current = false;
@@ -118,7 +152,7 @@ export default function ProjectArchive({ projects }: { projects: PortfolioProjec
       <div className="folio-actions">
         <HomeNavigation page="projects" />
         <button
-          type="button" className="folio-toggle glass-toolbar glass-group"
+          ref={toggle} type="button" className="folio-toggle glass-toolbar glass-group"
           aria-controls="folio-list" aria-expanded={open} aria-label={toggleLabel}
           onClick={() => {
             followPointerRef.current = false;
@@ -131,11 +165,11 @@ export default function ProjectArchive({ projects }: { projects: PortfolioProjec
         </button>
       </div>
       <div ref={hint} className="folio-hint" aria-hidden="true"><span /><small /></div>
-      <aside id="folio-list" className="folio-list" inert={!open} aria-label={language === "zh" ? "作品列表" : "Project list"}>
+      <aside ref={panel} id="folio-list" className="folio-list" inert={!open} aria-label={language === "zh" ? "作品列表" : "Project list"}>
         <div className="folio-search" role="search">
           <MagnifyingGlassIcon aria-hidden />
           <input
-            ref={search} type="search" value={query} autoComplete="off" spellCheck={false}
+            ref={search} type="search" enterKeyHint="search" value={query} autoComplete="off" spellCheck={false}
             aria-label={language === "zh" ? "按项目名、城市或服务搜索" : "Search by project, city or service"}
             placeholder={language === "zh" ? "搜索项目、城市、策划或设计" : "Search projects, cities or services"}
             aria-controls="folio-results"
@@ -184,7 +218,7 @@ export default function ProjectArchive({ projects }: { projects: PortfolioProjec
             <ProjectRow
               key={projects[index].slug} project={projects[index]} index={index} controls={controls} followPointerRef={followPointerRef}
               current={activity.index === index} selected={activity.source === "selection" && activity.index === index}
-              tabbable={activeStop === index} setTabStop={setTabStop}
+              tabbable={activeStop === index} setTabStop={setTabStop} closeList={closeList}
             />
           ))}
           {!matches.length && (
