@@ -20,8 +20,10 @@ export default function ProjectRibbon({ language }: { language: HomeLanguage }) 
         <div className="project-ribbon-track">
           {[0, 1, 2].map((copy) => (
             <div key={copy} className="project-ribbon-group" aria-hidden={copy !== 1 || undefined}>
-              {covers.map((cover) => {
+              {covers.map((cover, index) => {
                 const title = language === "zh" ? cover.cn : cover.en;
+                // The ribbon opens on the first card of the middle copy.
+                const atStart = (copy === 1 && index < 2) || (copy === 0 && index === covers.length - 1);
                 return (
                   <Link
                     key={cover.slug} className="project-ribbon-card"
@@ -34,7 +36,7 @@ export default function ProjectRibbon({ language }: { language: HomeLanguage }) 
                       width={cover.width}
                       height={cover.height}
                       alt=""
-                      loading={copy === 1 ? "eager" : "lazy"}
+                      loading={atStart ? "eager" : "lazy"}
                       unoptimized
                       draggable={false}
                     />
