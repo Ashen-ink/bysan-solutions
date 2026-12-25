@@ -31,8 +31,8 @@
     animation: archive-out 560ms 90ms ease both;
   }
 
-  /* The archive is viewport-sized. Reveal it along the moving top edge so
-     even a long, scrolled article can't slide earlier paragraphs into view. */
+  /* The outgoing snapshot is the full article, positioned above the viewport
+     by the scroll offset. Only its visible portion should travel down. */
   ::view-transition-group(.project-drop),
   ::view-transition-group(.archive-return) {
     animation: none;
@@ -43,6 +43,9 @@
   ::view-transition-new(.archive-return) {
     animation: project-drop 620ms cubic-bezier(.64, 0, .24, 1) both;
     mix-blend-mode: normal;
+  }
+  ::view-transition-old(.project-drop) {
+    clip-path: inset(var(--project-exit-top, 0px) 0 0);
   }
   ::view-transition-new(.archive-return) { animation-name: archive-reveal; }
 }

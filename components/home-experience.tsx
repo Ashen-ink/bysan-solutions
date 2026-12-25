@@ -1,6 +1,7 @@
 "use client";
 
-import { useEffect, useRef, type ReactNode } from "react";
+import { useEffect, useLayoutEffect, useRef, type MouseEvent, type ReactNode } from "react";
+import { useLenis } from "lenis/react";
 import BrandEntry from "@/components/brand-entry";
 import HomeApproach from "@/components/approach";
 import HomeNavigation from "@/components/home-navigation";
@@ -13,6 +14,32 @@ import "./home-motion.css";
 export default function HomeExperience({ children }: { children: ReactNode }) {
   const { language } = useSiteLanguage();
   const main = useRef<HTMLElement>(null);
+  const lenis = useLenis();
+  const projectOrigin = useRef<{ y: number; width: number; height: number; heading?: string } | null>(null);
+
+  function rememberProject(event: MouseEvent<HTMLElement>) {
+    if (event.button || event.metaKey || event.ctrlKey || event.altKey || event.shiftKey) return;
+    if (!(event.target instanceof Element) || !event.target.closest('a[href^="/projects/"]')) return;
+    lenis?.reset();
+    projectOrigin.current = {
+      y: window.scrollY, width: window.innerWidth, height: window.innerHeight,
+      heading: event.target.closest(".practice-work")?.querySelector("h3")?.id,
+    };
+  }
+
+  useLayoutEffect(() => {
+    // Restore before paint. Use the section instead if resizing changed the layout.
+    const origin = projectOrigin.current;
+    projectOrigin.current = null;
+    const id = location.hash.slice(1) || origin?.heading;
+    const section = id ? document.getElementById(id) : null;
+    if (origin && (!section || (origin.width === window.innerWidth && origin.height === window.innerHeight))) {
+      window.scrollTo({ top: origin.y, behavior: "instant" });
+    } else if (section?.matches(".practice-work h3")) {
+      section.scrollIntoView();
+    } else return;
+    lenis?.reset();
+  }, [lenis]);
 
   useEffect(() => {
     // Next scrolls to the section on cross-page navigation. Keep the URL
@@ -41,7 +68,7 @@ export default function HomeExperience({ children }: { children: ReactNode }) {
   return (
     <div className="home-experience" id="top">
       <BrandEntry />
-      <main ref={main}>
+      <main ref={main} onClick={rememberProject}>
         <Opening language={language} />
         <HomeIntroduction />
         <HomeResearch />
