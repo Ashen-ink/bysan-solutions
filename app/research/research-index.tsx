@@ -6,12 +6,8 @@ import Image from "next/image";
 import { useRef, useState, type ReactNode } from "react";
 import { useSiteLanguage } from "@/components/site-language";
 import { assetUrl } from "@/lib/asset-url";
+import { topicNames } from "@/lib/research-topics";
 import { allArticles, findArticles, topics, videoGroups, years, type Filters } from "./catalogue";
-
-const topicNames: Record<string, string> = {
-  项目复盘: "Project reviews", 社群实践: "Communities", 趋势洞察: "Trends",
-  案例研究: "Case studies", 机构动态: "Studio news", 出版资讯: "Publications", 活动资讯: "Events",
-};
 
 function ArticleFilters({ filters, update }: { filters: Filters; update: (next: Filters) => void }) {
   const zh = useSiteLanguage().language === "zh";
@@ -67,6 +63,7 @@ function ArticleFilters({ filters, update }: { filters: Filters; update: (next: 
 
 type Entry = {
   title: string;
+  titleEn: string;
   link: string;
   cover: string;
   coverPosition?: string;
@@ -79,6 +76,7 @@ function ResearchEntry({ item, eager, children, ratio }: {
   children: ReactNode;
   ratio?: string;
 }) {
+  const zh = useSiteLanguage().language === "zh";
   return (
     <li>
       <a href={item.link} target="_blank" rel="noopener noreferrer" className="research-entry">
@@ -87,7 +85,7 @@ function ResearchEntry({ item, eager, children, ratio }: {
             loading={eager ? "eager" : "lazy"}
             style={{ objectPosition: item.coverPosition, objectFit: item.coverBackground ? "contain" : "cover" }} />
         </span>
-        <h2 lang="zh-CN">{item.title}</h2>
+        <h2>{zh ? item.title : item.titleEn}</h2>
         <div className="research-caption">{children}</div>
       </a>
     </li>
@@ -133,13 +131,13 @@ export default function ResearchIndex() {
             {videoGroups.map((group, groupIndex) => group.videos.map((video, index) => (
               <ResearchEntry key={video.link} item={video} eager={groupIndex === 0 && index < 3}
                 ratio={`${video.width} / ${video.height}`}>
-                {zh ? group.title : group.en} · <span lang="zh-CN">{video.label}</span>
+                {zh ? group.title : group.en} · <span>{zh ? video.label : video.labelEn}</span>
               </ResearchEntry>
             )))}
           </ul>
         ) : (
           <>
-            <output className="sr-only">{zh ? `${articles.length} 篇文章` : `${articles.length} articles`}</output>
+            <output className="sr-only">{zh ? `${articles.length} 篇文章` : `${articles.length} ${articles.length === 1 ? "article" : "articles"}`}</output>
             {articles.length ? (
               <ul className="research-grid">
                 {articles.map((article, index) => (

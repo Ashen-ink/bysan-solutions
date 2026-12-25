@@ -4,13 +4,9 @@ import "./globals.css";
 import "./versions.css";
 import SmoothScroll from "@/components/smooth-scroll";
 import { SiteLanguageProvider } from "@/components/site-language";
-import { site } from "@/lib/content";
+import { homeMetadata } from "@/lib/page-metadata";
 
-export const metadata: Metadata = {
-  title: site.cn,
-  description:
-    "彼山是一家专注于城市、商业与生活方式的咨询与设计机构，以策划、设计与运营，探索城市与空间的更多可能。",
-};
+export const metadata: Metadata = homeMetadata.zh;
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (

@@ -74,6 +74,7 @@
   justify-content: space-between;
   gap: 2em;
 }
+.project-detail-title { min-width: 0; overflow-wrap: anywhere; }
 .project-detail-title h1 {
   font-size: clamp(40px, 4.85vw, 100px);
   font-weight: 400;
@@ -163,7 +164,6 @@
     grid-template-columns: minmax(0, 1fr);
     gap: 16px;
   }
-  .project-detail-title { overflow-wrap: anywhere; }
   .project-detail-title h1 { font-size: clamp(32px, 9.5vw, 46px); line-height: 1.18; }
   .project-detail-title h1[data-long="true"] { font-size: clamp(28px, 7.7vw, 40px); }
   .project-detail-title p { font-size: 15px; line-height: 1.45; margin-top: 12px; }

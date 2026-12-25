@@ -1,4 +1,5 @@
 import { useLayoutEffect, useRef, useState } from "react";
+import { englishLabel } from "@/lib/project-language";
 import type { PortfolioProject } from "@/lib/portfolio";
 import {
   advanceCamera, clamp, dragRotation, entryCamera, focusCamera, homeCamera,
@@ -144,9 +145,12 @@ function mountField(canvas: HTMLCanvasElement, ctx: CanvasRenderingContext2D, hi
       return;
     }
     const project = projects[index];
-    const name = project.cn;
+    const en = hint.lang === "en";
+    const name = en ? project.en : project.cn;
     const meta = [project.series?.name, ...project.topics, project.city, project.period]
-      .filter((item, i, all) => item && all.indexOf(item) === i).join(" · ");
+      .filter((item): item is string => !!item)
+      .map(item => en ? englishLabel(item) : item)
+      .filter((item, i, all) => all.indexOf(item) === i).join(" · ");
     if (lastHint !== name + meta) {
       hint.firstElementChild!.textContent = name;
       hint.lastElementChild!.textContent = meta;

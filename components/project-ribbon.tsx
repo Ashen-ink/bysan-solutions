@@ -4,6 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { useRef } from "react";
 import { assetUrl } from "@/lib/asset-url";
+import { englishCoverName } from "@/lib/project-language";
 import covers from "@/lib/data/project-covers.json";
 import { homeCopy, type HomeLanguage } from "@/lib/home";
 import useRibbonScroll from "@/components/use-ribbon-scroll";
@@ -21,7 +22,7 @@ export default function ProjectRibbon({ language }: { language: HomeLanguage }) 
           {[0, 1, 2].map((copy) => (
             <div key={copy} className="project-ribbon-group" aria-hidden={copy !== 1 || undefined}>
               {covers.map((cover, index) => {
-                const title = language === "zh" ? cover.cn : cover.en;
+                const title = language === "zh" ? cover.cn : englishCoverName(cover);
                 // The ribbon opens on the first card of the middle copy.
                 const atStart = (copy === 1 && index < 2) || (copy === 0 && index === covers.length - 1);
                 return (

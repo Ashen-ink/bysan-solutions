@@ -35,6 +35,8 @@ test("search matches names, cities and services without applying hidden shortcut
   assert.deepEqual(search("   "), [0, 1, 2, 3, 4]);
   assert.deepEqual(search(" ｌｕ1885 陆里 "), [3]);
   assert.deepEqual(search("深圳 design"), [2]);
+  assert.deepEqual(search("Shenzhen planning drone"), [2]);
+  assert.deepEqual(search("SHANGHAI Operations"), [1]);
   assert.deepEqual(search("MEITUAN 策划"), [2]);
   assert.deepEqual(search("彼屯 上海"), [1]);
   assert.deepEqual(search("多地 设计"), []);

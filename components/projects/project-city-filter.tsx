@@ -2,6 +2,7 @@
 
 import { CheckIcon, ChevronDownIcon } from "@radix-ui/react-icons";
 import { useId, useLayoutEffect, useRef, useState, type KeyboardEvent, type RefObject } from "react";
+import { englishLabel } from "@/lib/project-language";
 import { useSiteLanguage } from "@/components/site-language";
 
 type Props = {
@@ -13,6 +14,7 @@ type Props = {
 
 export default function ProjectCityFilter({ ref, cities, value, onChange }: Props) {
   const zh = useSiteLanguage().language === "zh";
+  const cityLabel = (city: string) => zh ? city : englishLabel(city);
   const label = zh ? "选择城市" : "Select city";
   const options = ["", ...cities];
   const id = useId();
@@ -73,7 +75,7 @@ export default function ProjectCityFilter({ ref, cities, value, onChange }: Prop
           setActive(open ? null : options.indexOf(value));
         }}
       >
-        <span>{value || (zh ? label : "City")}</span>
+        <span>{cityLabel(value) || (zh ? label : "City")}</span>
         <ChevronDownIcon aria-hidden />
       </button>
       <ul ref={list} id={id} className="folio-city-options" role="listbox" aria-label={label} hidden={!open}
@@ -84,7 +86,7 @@ export default function ProjectCityFilter({ ref, cities, value, onChange }: Prop
             aria-selected={city === value} data-active={index === active}
             onClick={() => choose(city)}
           >
-            {city || (zh ? "全部城市" : "All cities")}
+            {cityLabel(city) || (zh ? "全部城市" : "All cities")}
             {city === value && <CheckIcon aria-hidden />}
           </li>
         ))}

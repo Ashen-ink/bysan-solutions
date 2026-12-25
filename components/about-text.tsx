@@ -3,30 +3,32 @@
 import { type CSSProperties, Fragment, useRef } from "react";
 import { gsap, ScrollTrigger, useGSAP } from "@/lib/gsap";
 import { project, type Project } from "@/lib/content";
+import type { HomeLanguage } from "@/lib/home";
+import { homeIntroduction } from "@/lib/home-introduction";
 import InlineImg from "./inline-img";
 import "./about-text.css";
 
-const TEXT: (string | Project)[] = [
-  "彼山是一家专注于城市、商业",
+const photos = [
   project("c-park-shanghai"),
-  "与生活方式的咨询与设计机构。通过策划、设计与运营的跨领域协作，参与不同尺度的城市",
   project("sanlin-riverside-shanghai"),
-  "发展、项目开发与产品创新，探索空间",
   project("beitun-between-shanghai"),
-  "价值与生活体验的持续提升。",
 ];
 
 type Seg = { chars: { c: string; i: number }[] } | { p: Project; at: number };
-const SEGS: Seg[] = [];
-let count = 0;
-for (const x of TEXT) {
-  if (typeof x === "string") SEGS.push({ chars: Array.from(x).map((c) => ({ c, i: count++ })) });
-  else SEGS.push({ p: x, at: count - 1 });
+function typeset(language: HomeLanguage) {
+  const segments: Seg[] = [];
+  let count = 0;
+  homeIntroduction[language].text.forEach((text, i) => {
+    segments.push({ chars: Array.from(text, c => ({ c, i: count++ })) });
+    if (photos[i]) segments.push({ p: photos[i], at: count - 1 });
+  });
+  return { segments, count };
 }
-const N = count;
+const paragraphs = { zh: typeset("zh"), en: typeset("en") };
 const BAND = 12;
 
-export default function AboutText() {
+export default function AboutText({ language = "zh" }: { language?: HomeLanguage }) {
+  const { segments, count: N } = paragraphs[language];
   const para = useRef<HTMLParagraphElement>(null);
 
   useGSAP(() => {
@@ -113,7 +115,7 @@ export default function AboutText() {
 
   return (
     <p ref={para} className="about-text">
-      {SEGS.map((s, n) =>
+      {segments.map((s, n) =>
         "chars" in s ? (
           <Fragment key={n}>
             {s.chars.map(({ c, i }) => (
@@ -123,7 +125,7 @@ export default function AboutText() {
             ))}
           </Fragment>
         ) : (
-          <InlineImg key={n} p={s.p} at={s.at} />
+          <InlineImg key={n} p={s.p} at={s.at} language={language} />
         ),
       )}
     </p>

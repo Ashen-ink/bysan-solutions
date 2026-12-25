@@ -111,11 +111,11 @@ export default function HomeNavigation({ page = "home" }: { page?: Page }) {
     >
       <div className="glass-group language-shell" role="group" aria-label={copy.languageLabel} inert={!open}>
         <div ref={languages} className="language-group">
-          <button type="button" className="glass-button language-button" aria-label={copy.languages.zh} aria-pressed={language === "zh"} onClick={() => setLanguage("zh")}>
+          <button type="button" lang="zh-CN" className="glass-button language-button" aria-label={copy.languages.zh} aria-pressed={language === "zh"} onClick={() => setLanguage("zh")}>
             <span className="glass-label">中</span>
           </button>
           <span className="language-divider glass-label" aria-hidden="true">/</span>
-          <button type="button" className="glass-button language-button" aria-label={copy.languages.en} aria-pressed={language === "en"} onClick={() => setLanguage("en")}>
+          <button type="button" lang="en" className="glass-button language-button" aria-label={copy.languages.en} aria-pressed={language === "en"} onClick={() => setLanguage("en")}>
             <span className="glass-label">EN</span>
           </button>
         </div>

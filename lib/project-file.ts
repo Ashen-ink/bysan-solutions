@@ -24,6 +24,9 @@ export function readPhoto(folder: string, line: string) {
 // Only the detail route needs to read image dimensions and render the chapters.
 export function readProjectFile(folder: string) {
   const file = join(process.cwd(), "public/projects", folder, "项目.md");
+  const english: Record<string, string> = JSON.parse(
+    readFileSync(join(process.cwd(), "public/projects", folder, "project.en.json"), "utf8")
+  );
   const source = readFileSync(file, "utf8").replace(/\r\n?/g, "\n");
   const [header, ...story] = source.split(/^---[ \t]*$/m);
   const chunks = header.trim().split(/\n[ \t]*\n+/);
@@ -45,8 +48,7 @@ export function readProjectFile(folder: string) {
     return [line.slice(2, sep), line.slice(sep + 1)];
   }) : [];
   return {
-    title, subtitle, cover: cover.src, hero, facts,
+    title, subtitle, cover: cover.src, hero, facts, english,
     intro: chunks, story: story.join("\n").trim().split(/\n[ \t]*\n+/).filter(Boolean),
   };
 }
-

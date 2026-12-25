@@ -6,12 +6,13 @@ import BrandEntry from "@/components/brand-entry";
 import HomeApproach from "@/components/approach";
 import HomeNavigation from "@/components/home-navigation";
 import HomeIntroduction from "@/components/home-introduction";
+import type { HomeArticle } from "@/lib/home-research";
 import HomeResearch from "@/components/home-research";
 import Opening from "@/components/opening";
 import { useSiteLanguage } from "@/components/site-language";
 import "./home-motion.css";
 
-export default function HomeExperience({ children }: { children: ReactNode }) {
+export default function HomeExperience({ children, articles }: { children: ReactNode; articles: HomeArticle[] }) {
   const { language } = useSiteLanguage();
   const main = useRef<HTMLElement>(null);
   const lenis = useLenis();
@@ -71,7 +72,7 @@ export default function HomeExperience({ children }: { children: ReactNode }) {
       <main ref={main} onClick={rememberProject}>
         <Opening language={language} />
         <HomeIntroduction />
-        <HomeResearch />
+        <HomeResearch articles={articles} language={language} />
         <HomeApproach language={language} />
         {children}
       </main>

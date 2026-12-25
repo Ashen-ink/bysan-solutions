@@ -1,10 +1,9 @@
 import { approachOrder, type ApproachChapter } from "@/lib/approach";
-import { cameraAt } from "./camera";
+import { cameraAt, fullFrame, stackedFrame } from "./camera";
 import type { Drawing } from "./drawing";
 import { createPlates } from "./stills";
 import { floorEdge, site, step, upstairs } from "./step";
 
-const fullFrame = { x: 0.5, y: 0.5, w: 1, h: 1 };
 const plotArrival = 1.25;
 const strategyStart = 1.25;
 const strategyReady = 1.75;
@@ -162,11 +161,11 @@ function play(root: HTMLElement) {
     if (progress === lastProgress && shift === lastShift) return;
     lastProgress = progress;
     lastShift = shift;
-    const view = {
+    const view = onPlot ? {
       ...fullFrame,
       x: fullFrame.x + (rightFrame.x - fullFrame.x) * shift,
       w: fullFrame.w + (rightFrame.w - fullFrame.w) * shift,
-    };
+    } : stackedFrame(progress);
     drawing?.paint(progress, view);
 
     if (onPlot && progress < site.reading) {

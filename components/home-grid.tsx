@@ -81,6 +81,7 @@ function PartnerWorks({ partner, column, columns }: FolderProps) {
 }
 
 export default function HomeGrid({ partners }: { partners: HomePartner[] }) {
+  const zh = useSiteLanguage().language === "zh";
   const grid = useRef<HTMLDivElement>(null);
   const trigger = useRef<HTMLButtonElement>(null);
   const reveal = useRef(false);
@@ -143,7 +144,7 @@ export default function HomeGrid({ partners }: { partners: HomePartner[] }) {
     return (
       <div
         id={`partner-folder-${row}`} className="partner-folder" role="region"
-        aria-label={partner?.name} inert={!open} data-open={open}
+        aria-label={zh ? partner?.name : partner?.en} inert={!open} data-open={open}
       >
         <div className="partner-folder-clip">
           {partner && <PartnerWorks key={partner.logo} partner={partner} column={column} columns={columns} />}
@@ -154,9 +155,9 @@ export default function HomeGrid({ partners }: { partners: HomePartner[] }) {
 
   return (
     <section className="home-partners" aria-labelledby="partners-heading">
-      <h2 id="partners-heading" data-reveal="line">与行业领先者同行</h2>
+      <h2 id="partners-heading" data-reveal="line">{zh ? "与行业领先者同行" : "Our clients and partners"}</h2>
       <div className="home-grid" ref={grid}>
-        {partners.map(({ name, logo, works }, index) => {
+        {partners.map(({ name, en, logo, works }, index) => {
           const row = columns ? Math.floor(index / columns) : 0;
           const column = index % (columns || 5);
           const open = active === index;
@@ -171,7 +172,7 @@ export default function HomeGrid({ partners }: { partners: HomePartner[] }) {
                 aria-controls={works.length && columns ? `partner-folder-${row}` : undefined}
                 onClick={() => toggle(index)}
               >
-                <Image src={`/images/partner-logos/${logo}.svg`} alt={name} fill unoptimized />
+                <Image src={`/images/partner-logos/${logo}.svg`} alt={zh ? name : en} fill unoptimized />
               </button>
               {last && renderFolder(row)}
             </Fragment>

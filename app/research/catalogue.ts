@@ -1,6 +1,8 @@
 // Source: https://www.workbuddy.link/p/kfJCVZSw6LJZGaKxRl1cVs
 // The original page keeps articles in research-data.js and videos in the HTML.
 import articles from "@/lib/data/research.json";
+import { topicNames } from "@/lib/research-topics";
+import { authorNames, projects } from "./search-terms";
 import videoGroups from "@/lib/data/research-videos.json";
 
 export { articles, videoGroups };
@@ -13,11 +15,14 @@ export type Filters = { year: string; topic: string; query: string };
 export const allArticles: Filters = { year: "", topic: "", query: "" };
 
 function normalize(text: string) {
-  return text.normalize("NFKC").toLowerCase().replace(/[\s·—-]+/g, "");
+  return text.normalize("NFKC").toLowerCase().replace(/[\s’'·—-]+/g, "");
 }
 
-const searchIndex = articles.map(({ title, author, project, date, tags }) =>
-  [title, author, project ?? "", date, date.replaceAll("-", "."), ...tags].map(normalize).join("\n")
+const searchIndex = articles.map(({ title, titleEn, author, project, date, tags }) =>
+  [
+    title, titleEn, author, authorNames(author), project ?? "", projects[project ?? ""] ?? "",
+    date, date.replaceAll("-", "."), ...tags, ...tags.map(tag => topicNames[tag]),
+  ].map(normalize).join("\n")
 );
 
 export function findArticles({ year, topic, query }: Filters) {

@@ -105,6 +105,11 @@
   text-overflow: ellipsis;
   white-space: nowrap;
 }
+.partner-work-title:lang(en) {
+  white-space: normal;
+  overflow-wrap: anywhere;
+  text-wrap: pretty;
+}
 .partner-works > button {
   position: absolute;
   top: calc(50% - 1em);

@@ -1,9 +1,14 @@
+"use client";
+
 import { ArrowRightIcon, ArrowTopRightIcon, DownloadIcon } from "@radix-ui/react-icons";
 import Image from "next/image";
 import Link from "next/link";
-import { projectStory, type Chapter, type ProjectPhoto } from "@/lib/project-story";
+import { useSiteLanguage } from "@/components/site-language";
+import type { Chapter, ProjectPhoto } from "@/lib/project-story";
 import { ProjectComparison, ProjectPhotos } from "./project-photos";
 import "./project-story.css";
+
+type Translate = (source: string) => string;
 
 const ratio = (photo: ProjectPhoto) => photo.width / photo.height;
 
@@ -25,7 +30,8 @@ function rows(images: ProjectPhoto[]) {
   return result;
 }
 
-function Spread({ images, title }: { images: ProjectPhoto[]; title: string }) {
+function Spread({ images, title, t }: { images: ProjectPhoto[]; title: string; t: Translate }) {
+  const zh = useSiteLanguage().language === "zh";
   return (
     <div className="case-spread">
       {rows(images).map((row, i) => (
@@ -34,16 +40,16 @@ function Spread({ images, title }: { images: ProjectPhoto[]; title: string }) {
           data-portrait-pair={(row.length === 2 && row.every(image => ratio(image) < 1)) || undefined}
         >
           {row.map((image, j) => {
-            const label = image.caption || image.alt || title;
+            const label = t(image.caption || image.alt || title);
             return (
               <figure key={j} style={{ flexGrow: ratio(image) }}>
-                <a href={image.src} data-photo={label} aria-label={"查看大图　" + label}>
+                <a href={image.src} data-photo={label} aria-label={(zh ? "查看大图　" : "Enlarge image — ") + label}>
                   <Image
                     src={image.src} width={image.width} height={image.height}
-                    alt={image.alt || label} unoptimized
+                    alt={t(image.alt) || label} unoptimized
                   />
                 </a>
-                {image.caption && <figcaption>{image.caption}</figcaption>}
+                {image.caption && <figcaption>{t(image.caption)}</figcaption>}
               </figure>
             );
           })}
@@ -53,24 +59,24 @@ function Spread({ images, title }: { images: ProjectPhoto[]; title: string }) {
   );
 }
 
-function StoryBlock({ block, title }: { block: Chapter["blocks"][number]; title: string }) {
+function StoryBlock({ block, title, t }: { block: Chapter["blocks"][number]; title: string; t: Translate }) {
   switch (block.kind) {
-    case "text": return <p className="case-paragraph">{block.text}</p>;
-    case "subhead": return <h3>{block.text}</h3>;
-    case "note": return <p className="case-note">{block.text}</p>;
-    case "images": return <Spread images={block.images} title={title} />;
+    case "text": return <p className="case-paragraph">{t(block.text)}</p>;
+    case "subhead": return <h3>{t(block.text)}</h3>;
+    case "note": return <p className="case-note">{t(block.text)}</p>;
+    case "images": return <Spread images={block.images} title={title} t={t} />;
     case "logos": return (
       <div className="case-logos">
         {block.images.map(image =>
-          <Image key={image.src} src={image.src} width={image.width} height={image.height} alt={image.alt} unoptimized />
+          <Image key={image.src} src={image.src} width={image.width} height={image.height} alt={t(image.alt)} unoptimized />
         )}
       </div>
     );
-    case "compare": return <ProjectComparison before={block.before} after={block.after} />;
+    case "compare": return <ProjectComparison before={{ ...block.before, alt: t(block.before.alt) }} after={{ ...block.after, alt: t(block.after.alt) }} />;
     case "list": return (
       <ul className="case-items">
         {block.rows.map((row, i) => (
-          <li key={i}>{row.map((item, j) => <span key={j}>{item}</span>)}</li>
+          <li key={i}>{row.map((item, j) => <span key={j}>{t(item)}</span>)}</li>
         ))}
       </ul>
     );
@@ -80,9 +86,9 @@ function StoryBlock({ block, title }: { block: Chapter["blocks"][number]; title:
         <a href={href} className="case-article" target="_blank" rel="noopener noreferrer">
           <Image src={thumbnail.src} width={thumbnail.width} height={thumbnail.height} alt="" unoptimized />
           <span>
-            {thumbnail.caption && <small>{thumbnail.caption}</small>}
-            <span>{thumbnail.alt}</span>
-            {summary && <small>{summary}</small>}
+            {thumbnail.caption && <small>{t(thumbnail.caption)}</small>}
+            <span>{t(thumbnail.alt)}</span>
+            {summary && <small>{t(summary)}</small>}
           </span>
           <ArrowTopRightIcon aria-hidden />
         </a>
@@ -90,45 +96,34 @@ function StoryBlock({ block, title }: { block: Chapter["blocks"][number]; title:
     }
     case "attachment": return (
       <a href={block.href} className="case-reference" download>
-        {block.label}<DownloadIcon aria-hidden />
+        {t(block.label)}<DownloadIcon aria-hidden />
       </a>
     );
     case "link": return block.href.startsWith("/") ? (
       <Link href={block.href} className="case-reference" prefetch={false}>
-        {block.label}<ArrowRightIcon aria-hidden />
+        {t(block.label)}<ArrowRightIcon aria-hidden />
       </Link>
     ) : (
       <a href={block.href} className="case-reference" target="_blank" rel="noopener noreferrer">
-        {block.label}<ArrowTopRightIcon aria-hidden />
+        {t(block.label)}<ArrowTopRightIcon aria-hidden />
       </a>
     );
   }
 }
 
-type StoryProps = { folder: string; story: string[]; title: string; opening: string };
+type StoryProps = { chapters: Chapter[]; title: string; english: Record<string, string> };
 
-export default async function ProjectStory({ folder, story, title, opening }: StoryProps) {
-  const chapters = await projectStory(folder, story);
-  if (!chapters.length) return null;
-  // In a photo-only album the opening shot closes the sequence, uncropped.
-  // Keep captions, comparisons and authored chapters in their original order.
-  const first = chapters[0].blocks[0];
-  const album = chapters.length === 1 && chapters[0].blocks.length === 1;
-  if (album && first?.kind === "images" && first.images.every(photo => !photo.caption)) {
-    const index = first.images.findIndex(photo => photo.src === opening);
-    if (index >= 0 && index < first.images.length - 1) {
-      const [cover] = first.images.splice(index, 1);
-      first.images.push(cover);
-    }
-  }
+export default function ProjectStory({ chapters, title, english }: StoryProps) {
+  const zh = useSiteLanguage().language === "zh";
+  const t = (text: string) => zh ? text : english[text] ?? text;
   return (
     <ProjectPhotos>
       {chapters.map((chapter, i) => (
         <section key={i} className="case-section">
-          {chapter.title && <h2>{chapter.title}</h2>}
+          {chapter.title && <h2>{t(chapter.title)}</h2>}
           <div className="case-content">
             {chapter.blocks.map((block, j) => (
-              <StoryBlock key={j} block={block} title={chapter.title || title} />
+              <StoryBlock key={j} block={block} title={chapter.title || title} t={t} />
             ))}
           </div>
         </section>
@@ -136,4 +131,3 @@ export default async function ProjectStory({ folder, story, title, opening }: St
     </ProjectPhotos>
   );
 }
-

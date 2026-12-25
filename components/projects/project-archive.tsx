@@ -6,6 +6,7 @@ import Link from "next/link";
 import { memo, useMemo, useRef, useState, useSyncExternalStore, type RefObject } from "react";
 import { preload } from "react-dom";
 import { assetUrl } from "@/lib/asset-url";
+import { englishLabel } from "@/lib/project-language";
 import type { PortfolioProject } from "@/lib/portfolio";
 import { brand } from "@/lib/brand";
 import HomeNavigation from "@/components/home-navigation";
@@ -42,6 +43,7 @@ type RowProps = {
 const ProjectRow = memo(function ProjectRow({
   project, index, current, selected, controls, followPointerRef, tabbable, setTabStop,
 }: RowProps) {
+  const zh = useSiteLanguage().language === "zh";
   function resumePointer() {
     if (followPointerRef.current) return;
     followPointerRef.current = true;
@@ -71,8 +73,8 @@ const ProjectRow = memo(function ProjectRow({
         aria-current={current || undefined} aria-pressed={selected}
         onClick={() => controls.current?.select(index)}
       >
-        <span className="folio-row-title">{project.cn}</span>
-        <span className="folio-row-city">{project.city}</span>
+        <span className="folio-row-title">{zh ? project.cn : project.en}</span>
+        <span className="folio-row-city">{zh ? project.city : englishLabel(project.city)}</span>
       </button>
     </li>
   );
@@ -85,8 +87,8 @@ function MobileProjectRow({ project, first, zh }: { project: PortfolioProject; f
         <span className="folio-row-cover">
           <Image src={assetUrl(project.image)} alt="" fill unoptimized loading="eager" fetchPriority={first ? "high" : "low"} />
         </span>
-        <span className="folio-row-title">{zh ? project.cn : project.en || project.cn}</span>
-        <span className="folio-row-city">{project.city}</span>
+        <span className="folio-row-title">{zh ? project.cn : project.en}</span>
+        <span className="folio-row-city">{zh ? project.city : englishLabel(project.city)}</span>
         <span className="folio-row-service">{zh ? project.service : serviceLabel(project.service)}</span>
         <ArrowTopRightIcon aria-hidden />
       </Link>
@@ -145,10 +147,10 @@ export default function ProjectArchive({ projects }: { projects: PortfolioProjec
 
   return (
     <main className="folio" data-list-open={listOpen} data-mobile={mobile} data-lenis-prevent>
-      <h1 className="sr-only">彼山全部项目</h1>
-      <Link className="folio-logo" href="/" prefetch={false} aria-label="彼山设计，返回首页">
+      <h1 className="sr-only">{zh ? "彼山全部项目" : "All projects by Bysan Solutions"}</h1>
+      <Link className="folio-logo" href="/" prefetch={false} aria-label={zh ? "彼山设计，返回首页" : "Bysan Solutions home"}>
         <Image
-          src={brand.image} alt={brand.name} width={brand.width} height={brand.height}
+          src={brand.image} alt={zh ? brand.name : "Bysan Solutions"} width={brand.width} height={brand.height}
           unoptimized loading="eager" fetchPriority="high" draggable={false}
         />
       </Link>
@@ -167,7 +169,7 @@ export default function ProjectArchive({ projects }: { projects: PortfolioProjec
           <span>{toggleLabel}</span>
         </button>}
       </div>
-      {desktop && <div ref={hint} className="folio-hint" aria-hidden="true"><span /><small /></div>}
+      {desktop && <div ref={hint} lang={language} className="folio-hint" aria-hidden="true"><span /><small /></div>}
       <section id="folio-list" className="folio-list" inert={!listOpen} aria-label={zh ? "作品列表" : "Project list"}
         onKeyDown={event => {
           if (searching && event.key === "Escape" && !event.nativeEvent.isComposing) {
@@ -214,7 +216,7 @@ export default function ProjectArchive({ projects }: { projects: PortfolioProjec
             {searching ? <Cross2Icon aria-hidden /> : <MagnifyingGlassIcon aria-hidden />}
           </button>
           <output className="sr-only" aria-live="polite">
-            {matches.length}{zh ? " 个项目" : " projects"}
+            {matches.length}{zh ? " 个项目" : matches.length === 1 ? " project" : " projects"}
           </output>
         </div>
         <ul
@@ -266,26 +268,32 @@ export default function ProjectArchive({ projects }: { projects: PortfolioProjec
 function ProjectCard({ project }: { project: PortfolioProject }) {
   const { language } = useSiteLanguage();
   const [visited, setVisited] = useState(false);
-  const meta = [project.city, project.service, project.client, project.period].filter(Boolean);
+  const zh = language === "zh";
+  const title = zh ? project.cn : project.en;
+  const description = zh ? project.description : project.descriptionEn;
+  const meta = (zh
+    ? [project.city, project.service, project.client, project.period]
+    : [englishLabel(project.city), serviceLabel(project.service), englishLabel(project.client), project.period]
+  ).filter(Boolean);
 
   return (
     <Link
       className="folio-card" href={`/projects/${project.slug}`} prefetch transitionTypes={["open-project"]}
       data-visited={visited} onNavigate={() => setVisited(true)}
       aria-labelledby="folio-card-title folio-card-action"
-      aria-describedby={project.description ? "folio-card-meta folio-card-description" : "folio-card-meta"}
+      aria-describedby={description ? "folio-card-meta folio-card-description" : "folio-card-meta"}
     >
       <div className="folio-card-copy">
         <div className="folio-card-heading">
-          <h2 id="folio-card-title">{project.cn}</h2>
+          <h2 id="folio-card-title">{title}</h2>
           <span id="folio-card-action">
             {language === "zh" ? "查看详情" : "View project"}<ArrowRightIcon aria-hidden />
           </span>
         </div>
         <p id="folio-card-meta">{meta.join(" · ")}</p>
-        {project.description && <p id="folio-card-description">{project.description}</p>}
+        {description && <p id="folio-card-description">{description}</p>}
       </div>
-      <ProjectCover project={project} />
+      <ProjectCover project={project} title={title} />
     </Link>
   );
 }

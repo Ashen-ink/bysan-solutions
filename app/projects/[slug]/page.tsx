@@ -1,15 +1,14 @@
-import { ArrowDownIcon } from "@radix-ui/react-icons";
 import type { Metadata } from "next";
-import Image from "next/image";
-import Link from "next/link";
+import HomeLink from "@/components/home-link";
 import { notFound } from "next/navigation";
 import { Suspense, ViewTransition } from "react";
 import HomeNavigation from "@/components/home-navigation";
 import ProjectBackLink from "@/components/projects/project-back-link";
-import ProjectCover from "@/components/projects/project-cover";
+import ProjectIntro from "@/components/projects/project-intro";
+import { projectStory } from "@/lib/project-story";
 import ProjectStory from "@/components/projects/project-story";
-import { brand } from "@/lib/brand";
-import { site } from "@/lib/content";
+import PageMetadata from "@/components/page-metadata";
+import { projectMetadata } from "@/lib/page-metadata";
 import projects from "@/lib/data/projects.json";
 import { readProjectFile } from "@/lib/project-file";
 import "./project-detail.css";
@@ -33,23 +32,37 @@ async function getProject({ params }: Props) {
 
 export async function generateMetadata(props: Props): Promise<Metadata> {
   const { detail } = await getProject(props);
-  return {
-    title: [detail.title, site.cn + " " + site.en].join(" · "),
-    description: detail.intro[0] || detail.title,
-  };
+  return projectMetadata(detail).zh;
+}
+
+async function Story({ folder, detail }: { folder: string; detail: ReturnType<typeof readProjectFile> }) {
+  const chapters = await projectStory(folder, detail.story);
+  if (!chapters.length) return null;
+  const opening = detail.hero.src;
+  // In a photo-only album the opening shot closes the sequence, uncropped.
+  // Keep captions, comparisons and authored chapters in their original order.
+  const first = chapters[0].blocks[0];
+  const album = chapters.length === 1 && chapters[0].blocks.length === 1;
+  if (album && first?.kind === "images" && first.images.every(photo => !photo.caption)) {
+    const index = first.images.findIndex(photo => photo.src === opening);
+    if (index >= 0 && index < first.images.length - 1) {
+      const [cover] = first.images.splice(index, 1);
+      first.images.push(cover);
+    }
+  }
+  return <ProjectStory chapters={chapters} title={detail.title} english={detail.english} />;
 }
 
 export default async function ProjectPage(props: Props) {
   const { project, detail } = await getProject(props);
-  const { hero, title, subtitle } = detail;
+  const { hero, title, subtitle, intro, facts, english } = detail;
 
   return (
     <ViewTransition default="none" exit={{ "close-project": "project-drop", default: "none" }}>
       <main className="project-detail" data-dark-logo={hero.darkLogo}>
+        <PageMetadata {...projectMetadata(detail)} />
         <header className="project-detail-header">
-          <Link href="/" aria-label="彼山设计，返回首页" className="project-detail-logo">
-            <Image src={brand.image} width={brand.width} height={brand.height} alt={brand.name} unoptimized />
-          </Link>
+          <HomeLink className="project-detail-logo" />
           <div className="project-detail-actions">
             <HomeNavigation page="project" />
             <Suspense fallback={null}>
@@ -58,33 +71,9 @@ export default async function ProjectPage(props: Props) {
           </div>
         </header>
         <article>
-          <div className="project-detail-hero" data-dark-title={hero.darkTitle}>
-            <ProjectCover project={{ slug: project.slug, cn: title, hero }} />
-            <div className="project-detail-caption" key={project.slug}>
-              <hgroup className="project-detail-title">
-                <h1 data-long={title.length > 14}>{title}</h1>
-                {subtitle && <p>{subtitle}</p>}
-              </hgroup>
-              <a href="#project-intro" className="project-detail-down" aria-label="查看项目资料">
-                <ArrowDownIcon aria-hidden />
-              </a>
-            </div>
-          </div>
-          <section className="project-detail-copy" id="project-intro" aria-label="项目资料">
-            <div className="project-detail-intro">
-              {detail.intro.map((paragraph, index) => <p key={index}>{paragraph}</p>)}
-            </div>
-            <dl>
-              {detail.facts.map(([label, value]) => value && (
-                <div key={label}>
-                  <dt>{label}</dt>
-                  <dd>{value}</dd>
-                </div>
-              ))}
-            </dl>
-          </section>
+          <ProjectIntro slug={project.slug} city={project.city} detail={{ title, subtitle, hero, intro, facts, english }} />
           <Suspense fallback={null}>
-            <ProjectStory folder={project.folder} story={detail.story} title={title} opening={hero.src} />
+            <Story folder={project.folder} detail={detail} />
           </Suspense>
         </article>
       </main>

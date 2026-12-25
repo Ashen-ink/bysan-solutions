@@ -219,6 +219,9 @@
 }
 .folio-city { position: relative; }
 .folio-city > button { width: 100%; min-width: 100px; justify-content: space-between; }
+.folio-city:lang(en) { min-width: 0; }
+.folio-city:lang(en) > button { min-width: 0; }
+.folio-city:lang(en) > button span { overflow: hidden; text-overflow: ellipsis; }
 .folio-city svg { width: 14px; height: 14px; flex: none; transition: transform .25s var(--ease-expo); }
 .folio-city [aria-expanded="true"] svg { transform: rotate(180deg); }
 .folio-city-options {
@@ -267,8 +270,7 @@
 }
 @container (max-width: 428px) {
   .folio-filters:lang(en) { gap: 4px; font-size: 12px; }
-  .folio-filters:lang(en) .folio-filter { padding-inline: 9px; }
-  .folio-city:lang(en) > button { min-width: 76px; }
+  .folio-filters:lang(en) .folio-filter { padding-inline: 8px; }
 }
 .folio-search-toggle {
   display: grid;
@@ -490,11 +492,20 @@
   .folio-project:active { opacity: .6; }
 
   @container (max-width: 599px) {
-    .folio-filters:lang(en) { font-size: clamp(12px, 3.3vw, 14px); }
-    .folio-filters:lang(en) > .folio-filter { min-width: max-content; letter-spacing: -.025em; }
-    .folio-filters:lang(en) > button:nth-child(3) { grid-column: 3 / 5; }
-    .folio-city:lang(en) { grid-column: 5; }
-    .folio-city:lang(en) > button { gap: 2px; }
+    .folio-filters:lang(en) {
+      display: flex;
+      gap: clamp(6px, 2.5vw, 14px);
+      font-size: clamp(12px, 3.3vw, 14px);
+    }
+    .folio-filters:lang(en) > .folio-filter { flex: none; letter-spacing: -.025em; }
+    .folio-city:lang(en) { flex: 1; }
+    .folio-city:lang(en) > button { gap: 2px; justify-content: flex-start; }
+    .folio-search-toggle:lang(en) { width: 32px; }
+    .folio-project:lang(en) { grid-template-rows: 1fr auto auto; row-gap: 3px; }
+    .folio-row-cover:lang(en) { grid-row: 1 / 4; }
+    .folio-row-city:lang(en) { grid-area: 2 / 3 / auto / 6; }
+    .folio-row-service:lang(en) { grid-area: 3 / 3 / auto / 6; }
+    .folio-project:lang(en) svg { grid-row: 2 / 4; }
   }
 
   @container (min-width: 600px) {

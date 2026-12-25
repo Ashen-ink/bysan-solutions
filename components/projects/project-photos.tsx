@@ -3,12 +3,14 @@
 import { ArrowLeftIcon, ArrowRightIcon, Cross2Icon } from "@radix-ui/react-icons";
 import Image from "next/image";
 import { useEffect, useRef, useState, type MouseEvent, type ReactNode } from "react";
+import { useSiteLanguage } from "@/components/site-language";
 import type { ProjectPhoto } from "@/lib/project-story";
 
 export function ProjectComparison({ before, after }: { before: ProjectPhoto; after: ProjectPhoto }) {
   const [split, setSplit] = useState(50);
-  const left = before.alt || "改造前";
-  const right = after.alt || "改造后";
+  const zh = useSiteLanguage().language === "zh";
+  const left = before.alt || (zh ? "改造前" : "Before");
+  const right = after.alt || (zh ? "改造后" : "After");
   return (
     <figure className="case-comparison" style={{ aspectRatio: after.width / after.height }}>
       <Image src={after.src} alt={right} fill unoptimized />
@@ -19,7 +21,7 @@ export function ProjectComparison({ before, after }: { before: ProjectPhoto; aft
         <span>↔</span>
       </div>
       <input
-        type="range" min="0" max="100" value={split} aria-label={left + "与" + right + "对照"}
+        type="range" min="0" max="100" value={split} aria-label={zh ? left + "与" + right + "对照" : `Compare ${left} and ${right}`}
         aria-valuetext={left + " " + split + "%"}
         onChange={event => setSplit(event.target.valueAsNumber)}
       />
@@ -32,6 +34,7 @@ type Slide = { src: string; caption: string; index: number; count: number };
 // The server-rendered links double as a reading-order index. Opening a photo
 // needs no second copy of the full image list in the client payload.
 export function ProjectPhotos({ children }: { children: ReactNode }) {
+  const zh = useSiteLanguage().language === "zh";
   const dialog = useRef<HTMLDialogElement>(null);
   const frames = useRef<HTMLAnchorElement[]>([]);
   const [current, setCurrent] = useState<Slide | null>(null);
@@ -78,7 +81,7 @@ export function ProjectPhotos({ children }: { children: ReactNode }) {
     <>
       <div className="case-story" onClick={open}>{children}</div>
       <dialog
-        ref={dialog} className="case-viewer" aria-label="项目图片" data-lenis-prevent
+        ref={dialog} className="case-viewer" aria-label={zh ? "项目图片" : "Project images"} data-lenis-prevent
         onClose={() => { setCurrent(null); frames.current = []; }}
         onKeyDown={event => {
           if (!current || !["ArrowRight", "ArrowLeft"].includes(event.key)) return;
@@ -86,7 +89,7 @@ export function ProjectPhotos({ children }: { children: ReactNode }) {
           show(current.index + (event.key === "ArrowRight" ? 1 : -1));
         }}
       >
-        <button className="case-close" type="button" onClick={() => dialog.current?.close()} aria-label="关闭大图">
+        <button className="case-close" type="button" onClick={() => dialog.current?.close()} aria-label={zh ? "关闭大图" : "Close image"}>
           <Cross2Icon aria-hidden />
         </button>
         {current && <>
@@ -108,7 +111,7 @@ export function ProjectPhotos({ children }: { children: ReactNode }) {
               show(current.index + (dx < 0 ? 1 : -1));
             }}
           >
-            <button type="button" aria-label={zoom ? "缩回图片" : "放大图片"} onClick={toggleZoom}>
+            <button type="button" aria-label={zoom ? (zh ? "缩回图片" : "Zoom out") : (zh ? "放大图片" : "Zoom in")} onClick={toggleZoom}>
               <Image
                 key={current.src} src={current.src} alt={current.caption}
                 fill unoptimized loading="eager" draggable={false}
@@ -118,11 +121,11 @@ export function ProjectPhotos({ children }: { children: ReactNode }) {
           <div className="case-viewer-bar">
             <span>{current.caption}</span>
             {current.count > 1 && <>
-              <button type="button" aria-label="上一张" onClick={() => show(current.index - 1)}>
+              <button type="button" aria-label={zh ? "上一张" : "Previous image"} onClick={() => show(current.index - 1)}>
                 <ArrowLeftIcon aria-hidden />
               </button>
               <output>{current.index + 1} / {current.count}</output>
-              <button type="button" aria-label="下一张" onClick={() => show(current.index + 1)}>
+              <button type="button" aria-label={zh ? "下一张" : "Next image"} onClick={() => show(current.index + 1)}>
                 <ArrowRightIcon aria-hidden />
               </button>
             </>}
@@ -132,4 +135,3 @@ export function ProjectPhotos({ children }: { children: ReactNode }) {
     </>
   );
 }
-

@@ -1,3 +1,4 @@
+import { englishLabel } from "@/lib/project-language";
 import type { PortfolioProject } from "@/lib/portfolio";
 
 export const services = ["策划", "设计", "运营"] as const;
@@ -18,7 +19,7 @@ function normalize(text: string) {
 export function matchesProject(project: Project, { service, city, query }: ProjectFilters) {
   // Search the whole archive while the shortcut controls are hidden.
   if (query !== undefined) {
-    const text = normalize([project.cn, project.en, project.city, project.service, serviceLabel(project.service)].join(" "));
+    const text = normalize([project.cn, project.en, project.city, englishLabel(project.city), project.service, serviceLabel(project.service)].join(" "));
     return normalize(query).trim().split(/\s+/).every(word => text.includes(word));
   }
   return (!city || project.city === city) && (!service || project.service.split("+").includes(service));

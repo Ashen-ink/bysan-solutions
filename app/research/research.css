@@ -120,6 +120,7 @@
 }
 .research-cover img { transition: transform .75s var(--turn); }
 .research-entry h2 {
+  overflow-wrap: anywhere;
   margin-top: clamp(12px, 1vw, 22px);
   font-size: clamp(17px, 1.32vw, 26px);
   font-weight: 400;

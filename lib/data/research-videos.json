@@ -5,6 +5,8 @@
     "videos": [
       {
         "title": "线下空间的核心魅力：偶发性激活在地社区",
+        "titleEn": "The Chance Encounters That Bring a Neighbourhood to Life",
+        "labelEn": "Episode 1",
         "label": "第 1 集",
         "cover": "/projects/26-彼屯Between·上海/配图/137-相关文章-知行录第1集.jpg",
         "width": 302,
@@ -13,6 +15,8 @@
       },
       {
         "title": "AI 时代的社区实验——彼屯用教育与线下共创打造新型社区",
+        "titleEn": "A Community Experiment in the Age of AI — Learning and Creating Together at Between",
+        "labelEn": "Episode 2",
         "label": "第 2 集",
         "cover": "/projects/26-彼屯Between·上海/配图/138-相关文章-知行录第2集.jpg",
         "width": 302,
@@ -21,6 +25,8 @@
       },
       {
         "title": "运营才是空间的灵魂——从建筑设计到全流程项目策划的思维进化",
+        "titleEn": "Thinking like an Operator, from Architecture to Project Planning",
+        "labelEn": "Episode 3",
         "label": "第 3 集",
         "cover": "/images/research/videos/zhixinglu-03.jpg",
         "width": 302,
@@ -29,6 +35,8 @@
       },
       {
         "title": "一场零起步的武汉创业实验——用大盘中的公共剧场激活城市新区",
+        "titleEn": "Starting from Scratch in Wuhan — A Public Theatre for a New District",
+        "labelEn": "Episode 4",
         "label": "第 4 集",
         "cover": "/images/research/videos/zhixinglu-04.jpg",
         "width": 302,
@@ -37,6 +45,8 @@
       },
       {
         "title": "前置运营思维破局标准化策划——陆里1885：五分钟逃离CBD的都市村落",
+        "titleEn": "LU1885 Luli — Planning a Five-Minute Escape from the CBD",
+        "labelEn": "Episode 5",
         "label": "第 5 集",
         "cover": "/images/research/videos/zhixinglu-05.jpg",
         "width": 302,
@@ -45,6 +55,8 @@
       },
       {
         "title": "武汉上岸公园郊区商业逆袭范本——三方共创「点火策略」营造第三空间",
+        "titleEn": "Shang’an Park, Wuhan — Three Partners Create a Third Place in the Suburbs",
+        "labelEn": "Episode 6",
         "label": "第 6 集",
         "cover": "/images/research/videos/zhixinglu-06.jpg",
         "width": 302,
@@ -53,6 +65,8 @@
       },
       {
         "title": "文化才是商业真正硬通货——彼山详解非标商业底层逻辑",
+        "titleEn": "Why Culture Matters in Unconventional Retail",
+        "labelEn": "Episode 7",
         "label": "第 7 集",
         "cover": "/images/research/videos/zhixinglu-07.jpg",
         "width": 302,
@@ -61,6 +75,8 @@
       },
       {
         "title": "《设计观・知行录》× 彼山咨询 Bysan Solutions：王晨歌 & 徐霆威——心向玫瑰之山（上）",
+        "titleEn": "Zhixinglu with Bysan’s Chenge Wang and Tingwei Xu — Towards a Mountain of Roses, Part 1",
+        "labelEn": "Episode 8, Part 1",
         "label": "第 8 集（上）",
         "cover": "/images/research/videos/zhixinglu-08a.jpg",
         "width": 302,
@@ -69,6 +85,8 @@
       },
       {
         "title": "《设计观・知行录》× 彼山咨询 Bysan Solutions：王晨歌 & 徐霆威——心向玫瑰之山（下）",
+        "titleEn": "Zhixinglu with Bysan’s Chenge Wang and Tingwei Xu — Towards a Mountain of Roses, Part 2",
+        "labelEn": "Episode 8, Part 2",
         "label": "第 8 集（下）",
         "cover": "/images/research/videos/zhixinglu-08b.jpg",
         "width": 302,
@@ -83,6 +101,8 @@
     "videos": [
       {
         "title": "彼山新作｜宋庄首开LONG街",
+        "titleEn": "Songzhuang Shoukai LONG Street",
+        "labelEn": "New work",
         "label": "彼山新作",
         "cover": "/projects/18-宋庄首开LONG街/配图/026-相关文章-宋庄首开LONG街.jpg",
         "width": 302,
@@ -91,6 +111,8 @@
       },
       {
         "title": "彼山活动 | 新商业×新演艺交流",
+        "titleEn": "A Conversation about Retail and Performance",
+        "labelEn": "Bysan event",
         "label": "彼山活动",
         "cover": "/images/research/videos/xhs-activity.jpg",
         "width": 305,
@@ -99,6 +121,8 @@
       },
       {
         "title": "祥德路这片旧厂房怎么变样了？",
+        "titleEn": "What Happened to the Old Factories on Xiangde Road?",
+        "labelEn": "Site visit",
         "label": "项目探访",
         "cover": "/images/research/videos/xhs-xiangde.jpg",
         "width": 308,
@@ -107,6 +131,8 @@
       },
       {
         "title": "我们向往的睦邻中心来了！",
+        "titleEn": "The Neighbourhood Centre We Hoped For",
+        "labelEn": "Site visit",
         "label": "项目探访",
         "cover": "/images/research/videos/xhs-mulin.jpg",
         "width": 302,

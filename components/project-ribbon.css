@@ -73,6 +73,13 @@
   transition: opacity .2s ease-out, transform .3s cubic-bezier(.16, 1, .3, 1);
 }
 
+.project-ribbon-card > span:lang(en) {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  white-space: normal;
+  text-wrap: pretty;
+}
 .project-ribbon-card:is(:hover, [data-current]) > span { opacity: 1; transform: translateY(0); }
 .project-ribbon-card[data-current] { outline: 1px solid currentColor; outline-offset: 3px; }
 .project-ribbon[data-dragging="true"] .project-ribbon-card > span { opacity: 0; }

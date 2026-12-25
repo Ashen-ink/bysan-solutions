@@ -6,9 +6,11 @@ import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { useLenis } from "lenis/react";
 import { brand, brandEntryTiming } from "@/lib/brand";
 import { loadHomeAssets } from "@/lib/home-assets";
+import { useSiteLanguage } from "./site-language";
 import "./brand-entry.css";
 
 export default function BrandEntry() {
+  const zh = useSiteLanguage().language === "zh";
   const destination = useRef<HTMLAnchorElement>(null);
   const overlay = useRef<HTMLDivElement>(null);
   const mark = useRef<HTMLDivElement>(null);
@@ -115,12 +117,12 @@ export default function BrandEntry() {
   return (
     <>
       <header className="brand-header" data-entering={present}>
-        <Link ref={destination} href="/" className="brand-home" aria-label={brand.name}>
+        <Link ref={destination} href="/" className="brand-home" aria-label={zh ? brand.name : "Bysan Solutions"}>
           <span className="brand-ink" style={{ maskImage: `url(${brand.image})` }} />
         </Link>
       </header>
       {present && (
-        <div ref={overlay} className="brand-intro" role="status" aria-label="正在加载彼山网站">
+        <div ref={overlay} className="brand-intro" role="status" aria-label={zh ? "正在加载彼山网站" : "Loading Bysan Solutions"}>
           <div className="brand-intro-curtain" />
           <div ref={mark} className="brand-intro-mark" aria-hidden="true">
             {["chinese", "english"].map((part) => (
@@ -131,7 +133,7 @@ export default function BrandEntry() {
           </div>
           {failed && (
             <button type="button" className="brand-retry" onClick={() => window.location.reload()}>
-              资源加载失败，点击重试
+              {zh ? "资源加载失败，点击重试" : "Unable to load the site. Try again"}
             </button>
           )}
         </div>

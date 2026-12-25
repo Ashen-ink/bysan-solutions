@@ -191,6 +191,11 @@
   pointer-events: auto;
 }
 
+@media (min-width: 761px) and (hover: hover) {
+  .partner-stage:lang(en) { min-height: clamp(390px, 31vw, 480px); }
+  .partner-bio:lang(en) { max-width: min(78%, 32em); line-height: 1.48; }
+}
+
 @media (max-width: 1080px) {
   .team-introduction {
     row-gap: 18px;

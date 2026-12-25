@@ -4,6 +4,14 @@ import { site, step, upstairs } from "./step";
 
 export type Frame = { x: number; y: number; w: number; h: number; closeUp?: CloseUp };
 
+export const fullFrame = { x: 0.5, y: 0.5, w: 1, h: 1 };
+
+// The 52 m plan turns into a 62 m street diagonal. Ease out during the lift
+// so both crossings stay in view when the drawing sits above the text.
+export function stackedFrame(progress: number) {
+  return { ...fullFrame, w: 1 - 0.2 * step(progress, 1, upstairs) };
+}
+
 // Angles follow the same eased intervals as the floor and roof geometry.
 // They travel in one direction. The lens reaches its final scale on floor one.
 const range = (p: number, start: number, end: number) => Math.max(0, Math.min(1, (p - start) / (end - start)));

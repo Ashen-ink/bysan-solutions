@@ -1,10 +1,21 @@
+"use client";
+
+import { useSiteLanguage } from "./site-language";
 import PartnerPortrait from "@/components/partner-portrait";
 import "./home-team.css";
 
 const partners = [
   {
     name: "徐霆威",
-    english: "TINGWEI XU",
+    english: "Tingwei Xu",
+    en: {
+      role: "Partner & Executive Director",
+      credentials: ["LEED AP BD+C", "Associate AIA", "M.Arch, University of Pennsylvania"],
+      bio: [
+        "After graduating from the University of Pennsylvania, Tingwei worked in architecture and urban research at international practices on the US West Coast.",
+        "In China, he focuses on urban renewal, adaptive reuse and the revival of older retail districts. He has helped plan central districts in major cities and regularly speaks at urban renewal forums.",
+      ],
+    },
     role: "彼山合伙人 · 执行董事",
     photo: "/images/team/xutingwei.png",
     focusX: 0.68,
@@ -16,7 +27,15 @@ const partners = [
   },
   {
     name: "王晨歌",
-    english: "CHENGE WANG",
+    english: "Chenge Wang",
+    en: {
+      role: "Director of Strategy",
+      credentials: ["M.Arch, UCLA", "LEED AP BD+C", "Retail concepts, strategy and operations research"],
+      bio: [
+        "After graduating from UCLA, Chenge spent several years designing commercial projects in Los Angeles. Back in China, she brought retail research and strategy into her design practice.",
+        "Her work on positioning, product development and renovations spans projects for Shui On, Shanghai Land, Joy City, China Merchants Shekou, China Resources and Vanke.",
+      ],
+    },
     role: "策划董事",
     photo: "/images/team/wangchenge.png",
     focusX: 0.7,
@@ -29,34 +48,38 @@ const partners = [
 ];
 
 export default function HomeTeam() {
+  const zh = useSiteLanguage().language === "zh";
   return (
-    <section className="paper-grid home-team" id="team" aria-labelledby="team-heading" lang="zh-CN">
+    <section className="paper-grid home-team" id="team" aria-labelledby="team-heading">
       <header className="team-introduction">
         <h2 id="team-heading" data-reveal="lines">
-          <span className="paper-label">团队成员</span>
-          <span>从建筑到商业策划，</span>
-          <span>两种视角构成同一个判断。</span>
+          <span className="paper-label">{zh ? "团队成员" : "Our team"}</span>
+          <span>{zh ? "从建筑到商业策划，" : "Architecture and retail strategy."}</span>
+          <span>{zh ? "两种视角构成同一个判断。" : "Two perspectives on every project."}</span>
         </h2>
-        <p data-reveal="copy">两位合伙人的专业背景——建筑设计与商业策划研究——构成彼山处理每一个项目时的双重校验：空间能不能成立，商业能不能持续。</p>
+        <p data-reveal="copy">{zh ? "两位合伙人的专业背景——建筑设计与商业策划研究——构成彼山处理每一个项目时的双重校验：空间能不能成立，商业能不能持续。" : "Our partners draw on architecture and retail research to ask two questions on every project. Will the space work for the people who use it? Can the business sustain itself over time?"}</p>
       </header>
-      {partners.map(person => (
-        <article className="partner-profile" key={person.name}>
-          <PartnerPortrait src={person.photo} alt={person.name} focusX={person.focusX}>
-            <div className="partner-heading">
-              <h3 data-reveal="line">{person.name}<span lang="en">{person.english}</span></h3>
-              <p className="partner-role" data-reveal="copy">{person.role}</p>
-            </div>
-            <div className="partner-slot">
-              <ul className="partner-credentials" data-reveal="copy">
-                {person.credentials.map(item => <li key={item}>{item}</li>)}
-              </ul>
-              <div className="partner-bio">
-                {person.bio.map(paragraph => <p key={paragraph}>{paragraph}</p>)}
+      {partners.map(person => {
+        const profile = zh ? person : person.en;
+        return (
+          <article className="partner-profile" key={person.english}>
+            <PartnerPortrait src={person.photo} alt={zh ? person.name : person.english} focusX={person.focusX}>
+              <div className="partner-heading">
+                <h3 data-reveal="line">{zh ? <>{person.name}<span lang="en">{person.english.toUpperCase()}</span></> : person.english}</h3>
+                <p className="partner-role" data-reveal="copy">{profile.role}</p>
               </div>
-            </div>
-          </PartnerPortrait>
-        </article>
-      ))}
+              <div className="partner-slot">
+                <ul className="partner-credentials" data-reveal="copy">
+                  {profile.credentials.map(item => <li key={item}>{item}</li>)}
+                </ul>
+                <div className="partner-bio">
+                  {profile.bio.map(paragraph => <p key={paragraph}>{paragraph}</p>)}
+                </div>
+              </div>
+            </PartnerPortrait>
+          </article>
+        );
+      })}
     </section>
   );
 }

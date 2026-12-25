@@ -105,7 +105,14 @@
   font-size: var(--paper-label);
 }
 
+.practice-museum figcaption:lang(en) {
+  gap: 1em;
+  margin-left: 0;
+  line-height: 1.45;
+}
+
 .practice-museum time {
+  flex: none;
   color: #666;
   font-variant-numeric: tabular-nums;
 }
@@ -180,13 +187,14 @@
   .practice-between p { margin-bottom: 0; }
   .practice-between .practice-detail { align-self: start; width: 76%; margin-top: 24px; }
   .practice-winery h3 { margin-block: 0 18px; }
-  .practice-winery-photos .practice-scene { aspect-ratio: 4 / 3; }
-  .practice-exhibitions {
+  .practice-winery-photos .practice-scene { scroll-snap-align: start; }
+  .practice-winery-photos, .practice-exhibitions {
     display: grid;
+    grid-template-columns: none;
     grid-auto-flow: column;
     grid-auto-columns: min(81vw, 400px);
     gap: 12px;
-    margin: 28px calc(-1 * var(--home-edge)) 0;
+    margin-inline: calc(-1 * var(--home-edge));
     padding-inline: var(--home-edge);
     overflow-x: auto;
     overscroll-behavior-x: contain;
@@ -194,8 +202,8 @@
     scroll-snap-type: x proximity;
     scrollbar-width: none;
   }
+  .practice-exhibitions { margin-top: 28px; }
   .practice-exhibitions figure { grid-column: auto; min-width: 0; margin: 0; scroll-snap-align: start; }
   .practice-exhibitions figcaption { gap: 8px; margin-top: 10px; }
-  .practice-exhibitions time { flex: none; }
   .home-projects .project-archive { padding-block: 8px; font-size: 17px; }
 }

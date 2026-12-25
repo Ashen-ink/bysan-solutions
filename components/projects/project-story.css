@@ -81,6 +81,9 @@
 .case-items li > span:not(:last-child) { flex: none; }
 .case-items li > span:last-child { min-width: 0; }
 .case-items li > span:only-child { max-width: 41em; }
+.case-story:lang(en) { overflow-wrap: anywhere; }
+.case-content:lang(en) { line-height: 1.65; }
+.case-items:lang(en) li > span:not(:last-child) { flex-shrink: 1; max-width: 100%; }
 
 .case-spread, .case-row { display: flex; gap: var(--gap); }
 .case-spread { flex-direction: column; }

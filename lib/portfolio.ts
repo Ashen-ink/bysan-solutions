@@ -1,3 +1,4 @@
+import { englishName } from "./project-language";
 import projects from "./data/projects.json";
 import tags from "./data/project-tags.json";
 import field from "./data/project-field.json";
@@ -15,16 +16,17 @@ export function getPortfolio() {
     const gallery = galleries.get(slug);
     const data = metadata.get(slug);
     if (!gallery || !data) throw new Error(`Incomplete portfolio entry: ${slug}`);
-    const { cover, hero, intro } = readProjectFile(folder);
+    const { cover, hero, intro, english } = readProjectFile(folder);
     return {
       slug,
       cn: city && cn.endsWith("·" + city) ? cn.slice(0, -(city.length + 1)) : cn,
-      en,
+      en: englishName({ slug, en }),
       city,
       service,
       client,
       category,
       description: intro[0] ?? "",
+      descriptionEn: english[intro[0]] ?? intro[0] ?? "",
       series: families.get(slug) ?? null,
       ...data,
       gallery,
