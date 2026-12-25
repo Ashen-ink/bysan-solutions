@@ -21,6 +21,7 @@ type FieldAssets = { projects: PortfolioProject[]; images: FieldImages; layout: 
 type Controls = {
   highlight: (index: number | null, immediate?: boolean) => void;
   select: (index: number) => void;
+  clearSelection: () => void;
   redraw: () => void;
   dispose: () => OrbitState;
 };
@@ -28,7 +29,7 @@ type Activity = { index: number | null; source: "canvas" | "list" | "selection" 
 type Drag = { x: number; y: number; start: Camera; moved: boolean };
 const stopped = () => ({ distance: 0, yaw: 0, pitch: 0, roll: 0 });
 
-export function useOrbit(projects: PortfolioProject[]) {
+export function useOrbit(projects: PortfolioProject[], enabled: boolean) {
   const canvas = useRef<HTMLCanvasElement>(null);
   const hint = useRef<HTMLDivElement>(null);
   const controls = useRef<Controls | null>(null);
@@ -38,6 +39,11 @@ export function useOrbit(projects: PortfolioProject[]) {
   const [activity, setActivity] = useState<Activity>({ index: null, source: "canvas" });
 
   useLayoutEffect(() => {
+    if (!enabled) {
+      cache.current?.images.dispose();
+      cache.current = null;
+      return;
+    }
     const element = canvas.current!;
     const ctx = element.getContext("2d");
     if (!ctx) return;
@@ -61,7 +67,7 @@ export function useOrbit(projects: PortfolioProject[]) {
         cache.current = null;
       }
     };
-  }, [projects]);
+  }, [projects, enabled]);
 
   return { canvas, hint, controls, activity };
 }
@@ -366,7 +372,7 @@ function mountField(canvas: HTMLCanvasElement, ctx: CanvasRenderingContext2D, hi
   window.addEventListener("keydown", event => {
     if (event.defaultPrevented || event.metaKey || event.ctrlKey || event.altKey) return;
     if (event.key === "Escape" && event.repeat) return;
-    if (event.target instanceof HTMLInputElement) return;
+    if (event.target instanceof HTMLInputElement || event.target instanceof HTMLSelectElement) return;
     if (event.key === "Escape" && preview !== null) highlight(null);
     else if (event.key === "Escape" && selected !== null) leaveFocus(true);
     else if (event.key === "Escape" || event.key === "0") reset();
@@ -395,6 +401,7 @@ function mountField(canvas: HTMLCanvasElement, ctx: CanvasRenderingContext2D, hi
 
   return {
     select,
+    clearSelection: () => leaveFocus(true),
     highlight,
     redraw: schedule,
     dispose() {
