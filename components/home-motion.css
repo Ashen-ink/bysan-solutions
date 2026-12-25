@@ -52,7 +52,7 @@
 }
 
 @supports (animation-timeline: view()) {
-  .js .home-experience :is(.home-grid-cell[data-first] img, .paper-heading, .practice-museum h3,
+  .js .home-experience :is(.home-figures, .home-grid-cell[data-first] img, .paper-heading, .practice-museum h3,
     .practice-museum figure:first-of-type figcaption, .project-archive, .team-introduction) {
     mask-image: linear-gradient(transparent calc(50% - 11px), black calc(50% + 11px));
     mask-size: 100% calc(200% + 22px);

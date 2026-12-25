@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import "lenis/dist/lenis.css";
 import "./globals.css";
-import "./versions.css";
 import SmoothScroll from "@/components/smooth-scroll";
 import { SiteLanguageProvider } from "@/components/site-language";
 import { homeMetadata } from "@/lib/page-metadata";

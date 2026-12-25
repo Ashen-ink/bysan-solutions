@@ -20,6 +20,9 @@
 # production
 /build
 
+# Local design versions, outside the app and public assets
+/archive/
+
 # misc
 .DS_Store
 *.pem

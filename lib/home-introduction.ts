@@ -1,3 +1,14 @@
+import news from "@/lib/data/news.json";
+
+// Studio totals include work beyond the published project selection.
+export const homeFigures = [
+  { value: "200+", zh: "项目", en: "Projects" },
+  { value: "30+", zh: "城市", en: "Cities" },
+  { value: "20+", zh: "伙伴", en: "Partners" },
+  { value: news.more.count, zh: "长文", en: "Articles" },
+  { value: 25137, zh: "读者", en: "Readers" },
+] as const;
+
 export const homeIntroduction = {
   zh: {
     heading: "关于彼山",
