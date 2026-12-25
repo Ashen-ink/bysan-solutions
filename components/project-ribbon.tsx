@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import Link from "next/link";
+import SiteLink from "@/components/site-link";
 import { useRef } from "react";
 import { assetUrl } from "@/lib/asset-url";
 import { englishCoverName } from "@/lib/project-language";
@@ -26,7 +26,7 @@ export default function ProjectRibbon({ language }: { language: HomeLanguage }) 
                 // The ribbon opens on the first card of the middle copy.
                 const atStart = (copy === 1 && index < 2) || (copy === 0 && index === covers.length - 1);
                 return (
-                  <Link
+                  <SiteLink
                     key={cover.slug} className="project-ribbon-card"
                     href={`/projects/${cover.slug}?from=home`} prefetch={false}
                     draggable={false} tabIndex={-1} aria-label={title}
@@ -42,7 +42,7 @@ export default function ProjectRibbon({ language }: { language: HomeLanguage }) 
                       draggable={false}
                     />
                     <span aria-hidden="true">{title}</span>
-                  </Link>
+                  </SiteLink>
                 );
               })}
             </div>

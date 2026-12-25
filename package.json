@@ -5,6 +5,8 @@
   "scripts": {
     "dev": "next dev",
     "build": "next build",
+    "admin:setup": "node scripts/setup-admin.mjs",
+    "admin:check": "node scripts/check-admin.mjs",
     "projects:sync": "bun scripts/build-project-field.mjs && bun scripts/index-projects.mjs",
     "start": "next start",
     "lint": "eslint"
@@ -22,7 +24,7 @@
   },
   "devDependencies": {
     "@tailwindcss/turbopack": "4.3.3",
-    "@types/node": "^20.19.43",
+    "@types/node": "24.19.2",
     "@types/react": "^19.3.3",
     "@types/react-dom": "^19.3.0",
     "eslint": "^9.39.5",

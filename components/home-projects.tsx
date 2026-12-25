@@ -3,7 +3,7 @@
 import { ArrowTopRightIcon } from "@radix-ui/react-icons";
 import { useSiteLanguage } from "./site-language";
 import Image from "next/image";
-import Link from "next/link";
+import SiteLink from "@/components/site-link";
 import { homeProjectHref } from "@/lib/home-projects";
 import "./home-projects.css";
 
@@ -48,14 +48,14 @@ export default function HomeProjects() {
       <p className="paper-description" data-reveal="copy">{zh ? "彼山的策划业务覆盖城市发展、项目开发、创新场景与产品研发等多个领域，针对不同项目的发展需求与研究方向，提供从前期研究、策略构建到产品定义的专业支持。" : "Our planning work ranges from city districts to individual sites, new experiences and products. We start with the questions specific to each brief, then work with our clients on research, strategy and a clear definition of what to build."}</p>
 
       <article className="practice-work practice-garden" aria-labelledby="garden-title">
-        <Link href={homeProjectHref("garden")} tabIndex={-1} className="practice-scene" data-reveal="photo" data-white-logo>
+        <SiteLink href={homeProjectHref("garden")} tabIndex={-1} className="practice-scene" data-reveal="photo" data-white-logo>
           <Image src={garden + "/封面.jpg"} alt={zh ? "傍晚的陆里步行街，树荫下的店铺亮起灯光，远处是陆家嘴的高楼" : "Shops light up along Luli’s tree-lined street at dusk, with the towers of Lujiazui beyond"} fill unoptimized />
-        </Link>
-        <Link href={homeProjectHref("garden")} tabIndex={-1} className="practice-detail" data-reveal="photo">
+        </SiteLink>
+        <SiteLink href={homeProjectHref("garden")} tabIndex={-1} className="practice-detail" data-reveal="photo">
           <Image src={garden + "/配图/035.jpg"} alt={zh ? "人们在林间草坪的躺椅上午休" : "People resting on deckchairs beneath the trees"} fill unoptimized />
-        </Link>
+        </SiteLink>
         <h3 id="garden-title" data-reveal="line">
-          <Link href={homeProjectHref("garden")}>{zh ? "LU1885 陆里" : "LU1885 Luli"}</Link>
+          <SiteLink href={homeProjectHref("garden")}>{zh ? "LU1885 陆里" : "LU1885 Luli"}</SiteLink>
           <span>{zh ? "上海" : "Shanghai"}</span>
         </h3>
         <p data-reveal="copy">
@@ -65,11 +65,11 @@ export default function HomeProjects() {
       </article>
 
       <article className="practice-work practice-museum" aria-labelledby="museum-title">
-        <Link href={homeProjectHref("museum")} tabIndex={-1} className="practice-scene">
+        <SiteLink href={homeProjectHref("museum")} tabIndex={-1} className="practice-scene">
           <Image src={museum + "/其他版本/原站封面.jpg"} alt={zh ? "阳光从美术馆中庭的天窗落在白色叠级上" : "Daylight falls through the gallery skylight onto white steps"} width={2400} height={1800} unoptimized />
-        </Link>
+        </SiteLink>
         <h3 id="museum-title" data-reveal="line">
-          <Link href={homeProjectHref("museum")}>{zh ? "iag 美术馆" : "iag Art Museum"}</Link>
+          <SiteLink href={homeProjectHref("museum")}>{zh ? "iag 美术馆" : "iag Art Museum"}</SiteLink>
           <span>{zh ? "上海" : "Shanghai"}</span>
         </h3>
         <p data-reveal="copy">
@@ -89,40 +89,40 @@ export default function HomeProjects() {
       </article>
 
       <article className="practice-work practice-between" aria-labelledby="between-title">
-        <Link href={homeProjectHref("between")} tabIndex={-1} className="practice-scene" data-reveal="photo">
+        <SiteLink href={homeProjectHref("between")} tabIndex={-1} className="practice-scene" data-reveal="photo">
           <Image src={between + "/配图/034-面包师工作坊.jpg"} alt={zh ? "彼屯的面包师工作坊，大家围在长桌旁看面包师示范" : "A baking demonstration around the long table at Between"} fill unoptimized />
-        </Link>
+        </SiteLink>
         <h3 id="between-title" data-reveal="line">
-          <Link href={homeProjectHref("between")}>{zh ? "彼屯 Between" : "Between"}</Link>
+          <SiteLink href={homeProjectHref("between")}>{zh ? "彼屯 Between" : "Between"}</SiteLink>
           <span>{zh ? "上海" : "Shanghai"}</span>
         </h3>
         <p data-reveal="copy">
           <strong>{zh ? "把下班后的时间变成成长轨迹。" : "An evening school above a shop."}</strong>
           {zh ? "在上海前滩，彼屯采用「下店上厂」的空间布局。一楼是设计师商店，长桌也用来办面包师工作坊。上到二楼，人们可以录播客、上夜校，或一起筹办展览。" : "At Between in Shanghai’s Qiantan district, a workshop sits above a design shop. Downstairs, bakers teach at a long communal table. Upstairs, people record podcasts, take evening classes and put on exhibitions together."}
         </p>
-        <Link href={homeProjectHref("between")} tabIndex={-1} className="practice-detail" data-reveal="photo" data-white-logo>
+        <SiteLink href={homeProjectHref("between")} tabIndex={-1} className="practice-detail" data-reveal="photo" data-white-logo>
           <Image src={between + "/配图/021-彼屯-Between.jpg"} alt={zh ? "彼屯一楼设计师商店里的长桌、货架与吧台" : "A long table, shelves and counter in the ground-floor shop at Between"} fill unoptimized />
-        </Link>
+        </SiteLink>
       </article>
 
       <article className="practice-work practice-winery" aria-labelledby="winery-title">
         <h3 id="winery-title" data-reveal="line">
-          <Link href={homeProjectHref("winery")}>{zh ? "德化酒庄" : "Dehua Winery"}</Link>
+          <SiteLink href={homeProjectHref("winery")}>{zh ? "德化酒庄" : "Dehua Winery"}</SiteLink>
           <span>{zh ? "泉州" : "Quanzhou"}</span>
         </h3>
         <div className="practice-winery-photos" data-white-logo data-lenis-prevent-horizontal>
           {wineryPhotos.map(({ file, alt, altEn, objectPosition }) => (
-            <Link key={file} href={homeProjectHref("winery")} tabIndex={-1} className="practice-scene" data-reveal="photo">
+            <SiteLink key={file} href={homeProjectHref("winery")} tabIndex={-1} className="practice-scene" data-reveal="photo">
               <Image src={`${winery}/配图/${file}`} alt={zh ? alt : altEn} style={{ objectPosition }} fill unoptimized draggable={false} />
-            </Link>
+            </SiteLink>
           ))}
         </div>
       </article>
 
-      <Link className="paper-link project-archive" data-reveal="copy" href="/projects">
+      <SiteLink className="paper-link project-archive" data-reveal="copy" href="/projects">
         {zh ? "查看全部项目" : "All projects"}
         <ArrowTopRightIcon aria-hidden width="1em" height="1em" />
-      </Link>
+      </SiteLink>
     </section>
   );
 }

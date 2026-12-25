@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import Link from "next/link";
+import SiteLink from "@/components/site-link";
 import { useLayoutEffect, useRef } from "react";
 import { Splide } from "@splidejs/splide";
 import { SplitText } from "gsap/SplitText";
@@ -92,9 +92,9 @@ export default function HomeResearch({ articles, language }: { articles: HomeArt
         <div ref={carousel} className="splide c-carousel_el u-anim-parent" aria-labelledby="research-heading" data-reveal="journal">
           <div className="c-carousel_header">
             <h2 className="c-text -body-large u-line-mask-anim -parent" id="research-heading"><span className="journal-line">{zh ? "研究与表达" : "Research"}</span></h2>
-            <Link className="c-carousel_all u-anim-scroll" href="/research">
+            <SiteLink className="c-carousel_all u-anim-scroll" href="/research">
               {zh ? "查看全部" : "View all"}
-            </Link>
+            </SiteLink>
           </div>
           <div className="c-carousel_body">
             <div className="splide__arrows c-carousel_arrows u-anim-scroll">

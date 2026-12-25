@@ -2,7 +2,7 @@
 
 import { ArrowRightIcon, ArrowTopRightIcon, DownloadIcon } from "@radix-ui/react-icons";
 import Image from "next/image";
-import Link from "next/link";
+import SiteLink from "@/components/site-link";
 import { useSiteLanguage } from "@/components/site-language";
 import type { Chapter, ProjectPhoto } from "@/lib/project-story";
 import { ProjectComparison, ProjectPhotos } from "./project-photos";
@@ -100,9 +100,9 @@ function StoryBlock({ block, title, t }: { block: Chapter["blocks"][number]; tit
       </a>
     );
     case "link": return block.href.startsWith("/") ? (
-      <Link href={block.href} className="case-reference" prefetch={false}>
+      <SiteLink href={block.href} className="case-reference" prefetch={false}>
         {t(block.label)}<ArrowRightIcon aria-hidden />
-      </Link>
+      </SiteLink>
     ) : (
       <a href={block.href} className="case-reference" target="_blank" rel="noopener noreferrer">
         {t(block.label)}<ArrowTopRightIcon aria-hidden />

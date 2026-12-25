@@ -1,6 +1,6 @@
 "use client";
 
-import Link from "next/link";
+import SiteLink from "@/components/site-link";
 import { useEffect, useEffectEvent, useId, useLayoutEffect, useRef, useState } from "react";
 import { useSiteLanguage } from "@/components/site-language";
 import { homeNavigation } from "@/lib/home-navigation";
@@ -143,13 +143,13 @@ export default function HomeNavigation({ page = "home" }: { page?: Page }) {
             const destination = href ?? (page === "home" ? null : section === "top" ? "/" : `/#${section}`);
             const text = <span className="glass-label">{label}</span>;
             return destination ? (
-              <Link
+              <SiteLink
                 key={destination} href={destination} className="glass-button" onClick={closeMenu}
                 aria-current={destination === `/${page}` ? "page" : undefined}
                 transitionTypes={page === "project" && destination === "/projects" ? ["close-project"] : undefined}
               >
                 {text}
-              </Link>
+              </SiteLink>
             ) : (
               <button key={section} type="button" data-scroll-to={section} className="glass-button" onClick={closeMenu}>
                 {text}

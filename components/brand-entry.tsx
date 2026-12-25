@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import Link from "next/link";
+import SiteLink from "@/components/site-link";
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { useLenis } from "lenis/react";
 import { brand, brandEntryTiming } from "@/lib/brand";
@@ -117,9 +117,9 @@ export default function BrandEntry() {
   return (
     <>
       <header className="brand-header" data-entering={present}>
-        <Link ref={destination} href="/" className="brand-home" aria-label={zh ? brand.name : "Bysan Solutions"}>
+        <SiteLink ref={destination} href="/" className="brand-home" aria-label={zh ? brand.name : "Bysan Solutions"}>
           <span className="brand-ink" style={{ maskImage: `url(${brand.image})` }} />
-        </Link>
+        </SiteLink>
       </header>
       {present && (
         <div ref={overlay} className="brand-intro" role="status" aria-label={zh ? "正在加载彼山网站" : "Loading Bysan Solutions"}>

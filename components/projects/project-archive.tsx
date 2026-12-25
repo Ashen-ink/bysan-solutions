@@ -2,7 +2,7 @@
 
 import { ArrowRightIcon, ArrowTopRightIcon, Cross2Icon, ListBulletIcon, MagnifyingGlassIcon } from "@radix-ui/react-icons";
 import Image from "next/image";
-import Link from "next/link";
+import SiteLink from "@/components/site-link";
 import { memo, useMemo, useRef, useState, useSyncExternalStore, type RefObject } from "react";
 import { preload } from "react-dom";
 import { assetUrl } from "@/lib/asset-url";
@@ -83,7 +83,7 @@ const ProjectRow = memo(function ProjectRow({
 function MobileProjectRow({ project, first, zh }: { project: PortfolioProject; first: boolean; zh: boolean }) {
   return (
     <li className="folio-row">
-      <Link className="folio-project" href={`/projects/${project.slug}`} prefetch={false} transitionTypes={["open-project"]}>
+      <SiteLink className="folio-project" href={`/projects/${project.slug}`} prefetch={false} transitionTypes={["open-project"]}>
         <span className="folio-row-cover">
           <Image src={assetUrl(project.image)} alt="" fill unoptimized loading="eager" fetchPriority={first ? "high" : "low"} />
         </span>
@@ -91,7 +91,7 @@ function MobileProjectRow({ project, first, zh }: { project: PortfolioProject; f
         <span className="folio-row-city">{zh ? project.city : englishLabel(project.city)}</span>
         <span className="folio-row-service">{zh ? project.service : serviceLabel(project.service)}</span>
         <ArrowTopRightIcon aria-hidden />
-      </Link>
+      </SiteLink>
     </li>
   );
 }
@@ -148,12 +148,12 @@ export default function ProjectArchive({ projects }: { projects: PortfolioProjec
   return (
     <main className="folio" data-list-open={listOpen} data-mobile={mobile} data-lenis-prevent>
       <h1 className="sr-only">{zh ? "彼山全部项目" : "All projects by Bysan Solutions"}</h1>
-      <Link className="folio-logo" href="/" prefetch={false} aria-label={zh ? "彼山设计，返回首页" : "Bysan Solutions home"}>
+      <SiteLink className="folio-logo" href="/" prefetch={false} aria-label={zh ? "彼山设计，返回首页" : "Bysan Solutions home"}>
         <Image
           src={brand.image} alt={zh ? brand.name : "Bysan Solutions"} width={brand.width} height={brand.height}
           unoptimized loading="eager" fetchPriority="high" draggable={false}
         />
-      </Link>
+      </SiteLink>
       <div className="folio-actions">
         <HomeNavigation page="projects" />
         {desktop && <button
@@ -277,7 +277,7 @@ function ProjectCard({ project }: { project: PortfolioProject }) {
   ).filter(Boolean);
 
   return (
-    <Link
+    <SiteLink
       className="folio-card" href={`/projects/${project.slug}`} prefetch transitionTypes={["open-project"]}
       data-visited={visited} onNavigate={() => setVisited(true)}
       aria-labelledby="folio-card-title folio-card-action"
@@ -294,6 +294,6 @@ function ProjectCard({ project }: { project: PortfolioProject }) {
         {description && <p id="folio-card-description">{description}</p>}
       </div>
       <ProjectCover project={project} title={title} />
-    </Link>
+    </SiteLink>
   );
 }

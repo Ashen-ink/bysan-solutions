@@ -1,0 +1,65 @@
+.edition-control {
+  position: fixed;
+  z-index: 20;
+  left: calc(var(--header-edge) + var(--header-logo-width) + 18px);
+  top: var(--header-top);
+  font: 400 12px/1 var(--font-sans);
+  letter-spacing: 0;
+  white-space: nowrap;
+  color: #151515;
+  --glass: rgb(240 240 240 / 90%);
+}
+.edition-control summary,
+.edition-control nav {
+  background: var(--glass);
+  border-radius: 4px;
+  -webkit-backdrop-filter: blur(16px);
+  backdrop-filter: blur(16px);
+}
+.edition-control summary,
+.edition-control a {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 34px;
+  padding-inline: 11px;
+  cursor: pointer;
+}
+.edition-control summary { list-style: none; }
+.edition-control summary::-webkit-details-marker { display: none; }
+.edition-control[data-edition="internal"] summary {
+  color: white;
+  background: rgb(18 18 18 / 92%);
+}
+.edition-control[data-edition="admin"] { position: absolute; font-size: var(--small); }
+.edition-control[data-edition="admin"] summary { min-height: 36px; }
+.edition-control svg { width: 15px; height: 15px; }
+.edition-control[open] summary > svg:last-child { transform: rotate(180deg); }
+.edition-control nav {
+  position: absolute;
+  left: 0;
+  top: calc(100% + 5px);
+  width: max-content;
+  min-width: 100%;
+  padding: 3px;
+  box-shadow: 0 6px 24px rgb(0 0 0 / 8%);
+}
+.edition-control a { padding-inline: 8px 18px; border-radius: 3px; }
+.edition-control a:hover, .edition-control a:focus-visible { background: #fff; }
+.edition-control :is(summary, a):focus-visible { outline: 1px solid currentColor; outline-offset: 2px; }
+
+@media (max-width: 760px) {
+  .edition-control summary, .edition-control a { min-height: 40px; }
+}
+@media (max-width: 560px) {
+  .edition-control, .edition-control[data-edition="admin"] {
+    position: fixed;
+    inset: auto auto var(--mobile-bottom) var(--mobile-edge);
+    font-size: 13px;
+  }
+  .edition-control nav { top: auto; bottom: calc(100% + 5px); }
+  .edition-control summary, .edition-control a { min-height: 42px; }
+}
+@media print {
+  .edition-control { display: none; }
+}

@@ -1,7 +1,9 @@
 import type { Metadata } from "next";
+import { Suspense } from "react";
 import "lenis/dist/lenis.css";
 import "./globals.css";
 import SmoothScroll from "@/components/smooth-scroll";
+import EditionControl from "@/components/edition-control";
 import { SiteLanguageProvider } from "@/components/site-language";
 import { homeMetadata } from "@/lib/page-metadata";
 
@@ -21,6 +23,9 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       <body>
         <SiteLanguageProvider>
           <SmoothScroll>{children}</SmoothScroll>
+          <Suspense fallback={null}>
+            <EditionControl />
+          </Suspense>
         </SiteLanguageProvider>
       </body>
     </html>

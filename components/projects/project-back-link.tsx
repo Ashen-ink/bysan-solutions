@@ -1,7 +1,7 @@
 "use client";
 
 import { ArrowLeftIcon } from "@radix-ui/react-icons";
-import Link from "next/link";
+import SiteLink from "@/components/site-link";
 import { useSearchParams } from "next/navigation";
 import { useEffect, useLayoutEffect, useRef } from "react";
 import { useLenis } from "lenis/react";
@@ -45,7 +45,7 @@ export default function ProjectBackLink() {
   }, []);
 
   return (
-    <Link
+    <SiteLink
       ref={link} href={fromHome ? home : "/projects"} scroll={!fromHome}
       onNavigate={prepareExit}
       replace transitionTypes={["close-project"]} aria-keyshortcuts="Escape"
@@ -53,6 +53,6 @@ export default function ProjectBackLink() {
     >
       <ArrowLeftIcon aria-hidden />
       <span>{fromHome ? (zh ? "首页" : "Home") : (zh ? "全部项目" : "All Projects")}</span>
-    </Link>
+    </SiteLink>
   );
 }

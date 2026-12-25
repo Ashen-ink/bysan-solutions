@@ -2,7 +2,7 @@
 
 import { ChevronLeftIcon, ChevronRightIcon } from "@radix-ui/react-icons";
 import Image from "next/image";
-import Link from "next/link";
+import SiteLink from "@/components/site-link";
 import { Fragment, useEffect, useLayoutEffect, useRef, useState, type CSSProperties } from "react";
 import { useLenis } from "lenis/react";
 import { assetUrl } from "@/lib/asset-url";
@@ -48,7 +48,7 @@ function PartnerWorks({ partner, column, columns }: FolderProps) {
     <div className="partner-works">
       <div className="partner-rail" ref={rail} data-lenis-prevent-horizontal>
         {works.map((work, i) => (
-          <Link
+          <SiteLink
             className="partner-work" key={work.slug}
             href={`/projects/${work.slug}?from=home`} prefetch={false}
             style={{ gridColumnStart: start + i + 1 }}
@@ -57,7 +57,7 @@ function PartnerWorks({ partner, column, columns }: FolderProps) {
               <Image src={assetUrl(work.image)} alt="" fill unoptimized draggable={false} />
             </span>
             <span className="partner-work-title">{zh ? work.cn : work.en}</span>
-          </Link>
+          </SiteLink>
         ))}
       </div>
       {works.length > columns && (

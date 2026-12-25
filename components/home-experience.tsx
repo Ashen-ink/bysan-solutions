@@ -21,7 +21,7 @@ export default function HomeExperience({ children, articles }: { children: React
 
   function rememberProject(event: MouseEvent<HTMLElement>) {
     if (event.button || event.metaKey || event.ctrlKey || event.altKey || event.shiftKey) return;
-    if (!(event.target instanceof Element) || !event.target.closest('a[href^="/projects/"]')) return;
+    if (!(event.target instanceof Element) || !event.target.closest('a[href^="/projects/"], a[href^="/private/projects/"]')) return;
     lenis?.reset();
     projectOrigin.current = {
       y: window.scrollY, width: window.innerWidth, height: window.innerHeight,
