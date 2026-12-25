@@ -1,8 +1,7 @@
 .brand-header {
-  --brand-edge: var(--home-edge);
   position: absolute;
   z-index: 10;
-  inset: var(--brand-edge) var(--brand-edge) auto;
+  inset: var(--header-top) var(--header-edge) auto;
   display: flex;
   align-items: flex-start;
   justify-content: space-between;
@@ -12,7 +11,7 @@
 .brand-home {
   position: relative;
   display: block;
-  width: var(--home-logo-width);
+  width: var(--header-logo-width);
   aspect-ratio: 476.75 / 258.75;
   pointer-events: auto;
 }
@@ -25,8 +24,8 @@
 }
 
 .brand-ink {
-  --ink-start: calc(var(--paper-top, 0px) - var(--brand-edge));
-  --ink-end: calc(var(--paper-bottom, 100svh) - var(--brand-edge));
+  --ink-start: calc(var(--paper-top, 0px) - var(--header-top));
+  --ink-end: calc(var(--paper-bottom, 100svh) - var(--header-top));
   mask-size: 100% 100%;
   mask-repeat: no-repeat;
   background: linear-gradient(white var(--ink-start), black var(--ink-start) var(--ink-end), white var(--ink-end));

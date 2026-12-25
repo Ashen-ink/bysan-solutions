@@ -1,7 +1,7 @@
 .folio {
   --panel-motion: .6s cubic-bezier(.65, 0, .35, 1);
   --panel-width: 50%;
-  --panel-edge: max(20px, env(safe-area-inset-right, 0px));
+  --panel-edge: max(var(--header-edge), env(safe-area-inset-right, 0px));
   --folio-glass: rgb(235 235 235 / 85%);
   position: fixed;
   inset: 0;
@@ -36,10 +36,10 @@
 .folio-logo {
   position: absolute;
   z-index: 1;
-  top: calc(16px + env(safe-area-inset-top, 0px));
-  left: max(20px, env(safe-area-inset-left, 0px));
-  width: clamp(82px, 7.5vw, 108px);
-  animation: folio-rise 1.4s .5s both;
+  top: var(--header-top);
+  left: var(--header-edge);
+  width: var(--header-logo-width);
+  animation: folio-fade 1.4s .5s both;
 }
 .folio[data-resumed] .folio-logo { animation: none; }
 .folio-logo img { display: block; width: 100%; height: auto; }
@@ -48,7 +48,7 @@
 .folio-actions {
   position: absolute;
   z-index: 10;
-  top: calc(16px + env(safe-area-inset-top, 0px));
+  top: var(--header-top);
   right: var(--panel-edge);
   display: flex;
   align-items: flex-start;
@@ -104,7 +104,7 @@
 }
 .folio[data-list-open="true"] .folio-hint { max-width: calc(50% - 16px); }
 
-@keyframes folio-rise { from { opacity: 0; transform: translateY(6px); } }
+@keyframes folio-fade { from { opacity: 0; } }
 
 .folio-card {
   position: absolute;
@@ -278,7 +278,7 @@
     max-width: calc(100% - var(--panel-width) - var(--panel-edge) - 16px);
   }
   .folio-list {
-    top: calc(55px + env(safe-area-inset-top, 0px));
+    top: calc(var(--header-top) + 39px);
     right: var(--panel-edge);
     bottom: calc(16px + env(safe-area-inset-bottom, 0px));
     border-radius: var(--home-glass-radius, 4px);
