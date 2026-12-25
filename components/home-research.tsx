@@ -22,6 +22,9 @@ export default function HomeResearch() {
     const root = carousel.current!;
     const splide = new Splide(root, {
       perPage: 2,
+      perMove: 1,
+      speed: 620,
+      easing: "cubic-bezier(.22, 1, .36, 1)",
       gap: 20,
       pagination: false,
       autoplay: "pause",
