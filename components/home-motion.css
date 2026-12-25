@@ -49,14 +49,10 @@
     animation: home-lift .8s var(--ease-expo) var(--delay, 0s) backwards;
   }
 
-  .home-grid-cell:nth-child(5n + 2) { --delay: 45ms; }
-  .home-grid-cell:nth-child(5n + 3) { --delay: 90ms; }
-  .home-grid-cell:nth-child(5n + 4) { --delay: 135ms; }
-  .home-grid-cell:nth-child(5n) { --delay: 180ms; }
 }
 
 @supports (animation-timeline: view()) {
-  .js .home-experience :is(.home-grid-cell:nth-child(5n + 1) img, .paper-heading, .practice-museum h3,
+  .js .home-experience :is(.home-grid-cell[data-first] img, .paper-heading, .practice-museum h3,
     .practice-museum figure:first-of-type figcaption, .project-archive, .team-introduction) {
     mask-image: linear-gradient(transparent calc(50% - 11px), black calc(50% + 11px));
     mask-size: 100% calc(200% + 22px);
