@@ -1,9 +1,18 @@
 import Image from "next/image";
 import Link from "next/link";
+import { homeProjectHref } from "@/lib/home-projects";
 import "./home-projects.css";
 
 const garden = "/projects/12-LU1885陆里";
 const museum = "/projects/20-iag美术馆·上海";
+const between = "/projects/26-彼屯Between·上海";
+const winery = "/projects/60-德化酒庄·泉州";
+
+const wineryPhotos = [
+  { file: "006-德化酒庄-泉州.jpg", alt: "山坡前的德化酒庄全景", objectPosition: "36% 50%" },
+  { file: "001-德化酒庄-泉州.jpg", alt: "暮色中俯瞰群山环绕的德化酒庄", objectPosition: "center" },
+  { file: "004-德化酒庄-泉州.jpg", alt: "葡萄架后的白色镂空砖墙与红色内墙", objectPosition: "70% 50%" },
+];
 
 const exhibitions = [
   {
@@ -34,14 +43,14 @@ export default function HomeProjects() {
       <p className="paper-description" data-reveal="copy">彼山的策划业务覆盖城市发展、项目开发、创新场景与产品研发等多个领域，针对不同项目的发展需求与研究方向，提供从前期研究、策略构建到产品定义的专业支持。</p>
 
       <article className="practice-work practice-garden" aria-labelledby="garden-title">
-        <div className="practice-scene" data-reveal="photo" data-white-logo>
-          <Image src={garden + "/配图/022-after.jpg"} alt="陆里草坪旁的木构围亭与屋顶的黄色月亮" fill unoptimized />
-        </div>
-        <div className="practice-detail" data-reveal="photo">
+        <Link href={homeProjectHref("garden")} tabIndex={-1} className="practice-scene" data-reveal="photo" data-white-logo>
+          <Image src={garden + "/封面.jpg"} alt="傍晚的陆里步行街，树荫下的店铺亮起灯光，远处是陆家嘴的高楼" fill unoptimized />
+        </Link>
+        <Link href={homeProjectHref("garden")} tabIndex={-1} className="practice-detail" data-reveal="photo">
           <Image src={garden + "/配图/035.jpg"} alt="人们在林间草坪的躺椅上午休" fill unoptimized />
-        </div>
+        </Link>
         <h3 id="garden-title" data-reveal="line">
-          <Link href="/projects/lu1885-luli-shanghai?from=home&section=garden">LU1885 陆里</Link>
+          <Link href={homeProjectHref("garden")}>LU1885 陆里</Link>
           <span>上海</span>
         </h3>
         <p data-reveal="copy">
@@ -51,11 +60,11 @@ export default function HomeProjects() {
       </article>
 
       <article className="practice-work practice-museum" aria-labelledby="museum-title">
-        <div className="practice-scene">
+        <Link href={homeProjectHref("museum")} tabIndex={-1} className="practice-scene">
           <Image src={museum + "/其他版本/原站封面.jpg"} alt="阳光从美术馆中庭的天窗落在白色叠级上" width={2400} height={1800} unoptimized />
-        </div>
+        </Link>
         <h3 id="museum-title" data-reveal="line">
-          <Link href="/projects/iag-art-museum-shanghai?from=home&section=museum">iag 美术馆</Link>
+          <Link href={homeProjectHref("museum")}>iag 美术馆</Link>
           <span>上海</span>
         </h3>
         <p data-reveal="copy">
@@ -73,6 +82,38 @@ export default function HomeProjects() {
           ))}
         </div>
       </article>
+
+      <article className="practice-work practice-between" aria-labelledby="between-title">
+        <Link href={homeProjectHref("between")} tabIndex={-1} className="practice-scene" data-reveal="photo">
+          <Image src={between + "/配图/034-面包师工作坊.jpg"} alt="彼屯的面包师工作坊，大家围在长桌旁看面包师示范" fill unoptimized />
+        </Link>
+        <h3 id="between-title" data-reveal="line">
+          <Link href={homeProjectHref("between")}>彼屯 Between</Link>
+          <span>上海</span>
+        </h3>
+        <p data-reveal="copy">
+          <strong>把下班后的时间变成成长轨迹。</strong>
+          在上海前滩，彼屯采用「下店上厂」的空间布局。一楼是设计师商店，长桌也用来办面包师工作坊。上到二楼，人们可以录播客、上夜校，或一起筹办展览。
+        </p>
+        <Link href={homeProjectHref("between")} tabIndex={-1} className="practice-detail" data-reveal="photo" data-white-logo>
+          <Image src={between + "/配图/021-彼屯-Between.jpg"} alt="彼屯一楼设计师商店里的长桌、货架与吧台" fill unoptimized />
+        </Link>
+      </article>
+
+      <article className="practice-work practice-winery" aria-labelledby="winery-title">
+        <h3 id="winery-title" data-reveal="line">
+          <Link href={homeProjectHref("winery")}>德化酒庄</Link>
+          <span>泉州</span>
+        </h3>
+        <Link href={homeProjectHref("winery")} tabIndex={-1} className="practice-winery-photos" data-white-logo>
+          {wineryPhotos.map(({ file, alt, objectPosition }) => (
+            <span key={file} className="practice-scene" data-reveal="photo">
+              <Image src={`${winery}/配图/${file}`} alt={alt} style={{ objectPosition }} fill unoptimized />
+            </span>
+          ))}
+        </Link>
+      </article>
+
       <Link className="paper-link project-archive" data-reveal="copy" href="/projects">
         查看全部项目 ↗
       </Link>

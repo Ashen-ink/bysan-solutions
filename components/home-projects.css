@@ -18,6 +18,7 @@
 .practice-garden .practice-scene {
   grid-column: 1 / 9;
   grid-row: 1 / 4;
+  aspect-ratio: 4 / 3;
 }
 
 .practice-garden :is(.practice-detail, h3, p) {
@@ -61,7 +62,8 @@
   margin-bottom: .7em;
 }
 
-.practice-museum { align-items: start; margin-top: calc(var(--paper-gutter) * 1.75); }
+.practice-work + .practice-work { margin-top: calc(var(--paper-gutter) * 1.75); }
+.practice-museum { align-items: start; }
 
 .practice-museum .practice-scene {
   grid-column: 1 / -1;
@@ -108,6 +110,27 @@
   font-variant-numeric: tabular-nums;
 }
 
+.practice-between { grid-template-rows: auto 1fr auto; }
+.practice-between .practice-scene {
+  grid-column: 5 / -1;
+  grid-row: 1 / 4;
+}
+.practice-between :is(h3, p, .practice-detail) { grid-column: 1 / 5; }
+.practice-between h3 { margin-top: 0; }
+.practice-between p { margin-block: 1.3em 2em; }
+.practice-between .practice-detail { aspect-ratio: 4 / 3; }
+
+.practice-winery > * { grid-column: 1 / -1; }
+.practice-winery h3 { margin-block: 0 .85em; }
+.practice-winery-photos {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--home-grid-gap);
+}
+.practice-winery-photos .practice-scene { width: 100%; }
+.practice-winery-photos .practice-scene:nth-child(2) { --delay: 80ms; }
+.practice-winery-photos .practice-scene:nth-child(3) { --delay: 160ms; }
+
 .practice-work h3 a { transition: color .32s ease; }
 .practice-work h3 a:is(:hover, :focus-visible) { color: #666; }
 
@@ -148,13 +171,16 @@
   .home-projects .paper-label { margin-bottom: 20px; }
   .home-projects .paper-description { margin-top: 20px; text-wrap: pretty; max-width: 38em; }
   .practice-work { display: flex; flex-direction: column; align-items: stretch; min-width: 0; }
+  .practice-work + .practice-work { margin-top: clamp(56px, 12vw, 88px); }
   .practice-work h3 { margin-top: 18px; font-size: 23px; gap: .55em; }
   .practice-work p { max-width: 38em; text-wrap: pretty; margin-top: 14px; }
   .practice-work strong { margin-bottom: .35em; }
-  .practice-garden .practice-scene { aspect-ratio: 4 / 3; }
   .practice-garden .practice-detail { order: 1; width: 76%; align-self: end; margin-top: 24px; }
   .practice-garden p { align-self: start; }
-  .practice-museum { margin-top: clamp(56px, 12vw, 88px); }
+  .practice-between p { margin-bottom: 0; }
+  .practice-between .practice-detail { align-self: start; width: 76%; margin-top: 24px; }
+  .practice-winery h3 { margin-block: 0 18px; }
+  .practice-winery-photos .practice-scene { aspect-ratio: 4 / 3; }
   .practice-exhibitions {
     display: grid;
     grid-auto-flow: column;
