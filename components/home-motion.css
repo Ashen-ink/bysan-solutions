@@ -42,6 +42,16 @@
     animation: home-image-in 1.3s var(--ease-expo) var(--delay, 0s) backwards;
   }
 
+  /* On touch screens the image itself stays visible even between observer callbacks. */
+  @media (max-width: 760px), (hover: none) {
+    [data-reveal="photo"].is-upcoming { opacity: 1; }
+    [data-reveal="photo"].is-upcoming > img { transform: scale(1.07); }
+    [data-reveal="photo"].has-entered > img {
+      animation: none;
+      transition: transform 1.3s var(--ease-expo);
+    }
+  }
+
   .practice-detail, .practice-museum figure:nth-of-type(2) { --delay: 80ms; }
   .practice-museum figure:nth-of-type(3) { --delay: 160ms; }
 

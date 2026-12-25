@@ -6,6 +6,7 @@ import BrandEntry from "@/components/brand-entry";
 import HomeApproach from "@/components/approach";
 import HomeNavigation from "@/components/home-navigation";
 import HomeIntroduction from "@/components/home-introduction";
+import { mobileHomeQuery, preloadNearbyHomeImages } from "@/lib/home-assets";
 import type { HomeArticle } from "@/lib/home-research";
 import HomeResearch from "@/components/home-research";
 import Opening from "@/components/opening";
@@ -51,6 +52,9 @@ export default function HomeExperience({ children, articles }: { children: React
   }, []);
 
   useEffect(() => {
+    const root = main.current!;
+    const mobile = window.matchMedia(mobileHomeQuery).matches;
+    const stopPreloading = mobile ? preloadNearbyHomeImages(root) : undefined;
     const observer = new IntersectionObserver(entries => {
       for (const entry of entries) {
         if (!entry.isIntersecting) {
@@ -61,9 +65,12 @@ export default function HomeExperience({ children, articles }: { children: React
         entry.target.classList.remove("is-upcoming");
         if (entry.boundingClientRect.bottom > 0) entry.target.classList.add("has-entered");
       }
-    }, { rootMargin: "0px 0px -36px" });
-    main.current?.querySelectorAll("[data-reveal]").forEach(item => observer.observe(item));
-    return () => observer.disconnect();
+    }, { rootMargin: mobile ? "0px" : "0px 0px -36px" });
+    root.querySelectorAll("[data-reveal]").forEach(item => observer.observe(item));
+    return () => {
+      observer.disconnect();
+      stopPreloading?.();
+    };
   }, []);
 
   return (

@@ -1,5 +1,6 @@
 "use client";
 
+import { ArrowTopRightIcon } from "@radix-ui/react-icons";
 import { useSiteLanguage } from "./site-language";
 import Image from "next/image";
 import Link from "next/link";
@@ -119,7 +120,8 @@ export default function HomeProjects() {
       </article>
 
       <Link className="paper-link project-archive" data-reveal="copy" href="/projects">
-        {zh ? "查看全部项目 ↗" : "All projects ↗"}
+        {zh ? "查看全部项目" : "All projects"}
+        <ArrowTopRightIcon aria-hidden width="1em" height="1em" />
       </Link>
     </section>
   );

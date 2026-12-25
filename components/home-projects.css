@@ -144,6 +144,9 @@
 .project-archive {
   grid-column: 1 / -1;
   justify-self: start;
+  display: inline-flex;
+  align-items: center;
+  gap: .25em;
   margin-top: var(--paper-gutter);
 }
 
