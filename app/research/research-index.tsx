@@ -1,10 +1,11 @@
 "use client";
 
-import { ArrowTopRightIcon, ArrowUpIcon, ChevronDownIcon, Cross2Icon, MagnifyingGlassIcon } from "@radix-ui/react-icons";
+import { ArrowUpIcon, ChevronDownIcon, Cross2Icon, MagnifyingGlassIcon } from "@radix-ui/react-icons";
 import { useLenis } from "lenis/react";
 import Image from "next/image";
 import { useRef, useState, type ReactNode } from "react";
 import { useSiteLanguage } from "@/components/site-language";
+import SocialLogo from "@/components/social-logo";
 import { assetUrl } from "@/lib/asset-url";
 import { topicNames } from "@/lib/research-topics";
 import { allArticles, findArticles, topics, videoGroups, years, type Filters } from "./catalogue";
@@ -157,7 +158,7 @@ export default function ResearchIndex() {
       </div>
       <footer className="research-footer">
         <button type="button" popoverTarget="research-wechat">
-          {zh ? "彼山微信公众号" : "Bysan on WeChat"}<ArrowTopRightIcon aria-hidden />
+          {zh ? "彼山微信公众号" : "Bysan on WeChat"}<SocialLogo platform="wechat" />
         </button>
         <button type="button" data-scroll-to="research-top">{zh ? "回到顶部" : "Back to top"}<ArrowUpIcon aria-hidden /></button>
       </footer>

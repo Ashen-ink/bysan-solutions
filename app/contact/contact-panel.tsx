@@ -1,9 +1,10 @@
 "use client";
 
-import { ArrowTopRightIcon, CheckIcon, CopyIcon, Cross2Icon, ViewGridIcon } from "@radix-ui/react-icons";
+import { CheckIcon, CopyIcon, Cross2Icon } from "@radix-ui/react-icons";
 import Image from "next/image";
 import { useEffect, useRef, useState, type PointerEvent } from "react";
 import { useSiteLanguage } from "@/components/site-language";
+import SocialLogo from "@/components/social-logo";
 
 // Simplified silhouette of the right-hand peaks in lib/gl/ridgeline.ts.
 // The summit sits at x = 0 so it can follow the pointer along the underline.
@@ -76,10 +77,10 @@ export default function ContactPanel({ email, xiaohongshu }: { email: string; xi
       </div>
       <footer className="contact-socials">
         <button type="button" popoverTarget="contact-wechat">
-          {zh ? "微信公众号" : "WeChat"}<ViewGridIcon aria-hidden />
+          {zh ? "微信公众号" : "WeChat"}<SocialLogo platform="wechat" />
         </button>
         <a href={xiaohongshu} target="_blank" rel="noopener noreferrer">
-          {zh ? "小红书" : "RedNote"}<ArrowTopRightIcon aria-hidden />
+          {zh ? "小红书" : "RedNote"}<SocialLogo platform="xiaohongshu" />
         </a>
       </footer>
       <aside id="contact-wechat" className="contact-qr" popover="auto">

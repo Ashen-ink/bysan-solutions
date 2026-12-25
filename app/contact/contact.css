@@ -51,7 +51,7 @@
   font-size: clamp(15px, 1.12vw, 21px);
   letter-spacing: -.02em;
 }
-.contact-copy svg, .contact-socials svg { width: 1.08em; height: 1.08em; }
+.contact-copy svg { width: 1.08em; height: 1.08em; }
 
 .contact-address {
   display: grid;
@@ -156,9 +156,8 @@
   .contact-address:is(:hover, :focus-visible) .contact-ridge path {
     transform: translateX(clamp(19%, var(--summit, 72%), 85%)) scaleY(1);
   }
-  .contact-arrow, .contact-socials svg { transition: translate .5s var(--ease-expo); }
+  .contact-arrow { transition: translate .5s var(--ease-expo); }
   .contact-address:is(:hover, :focus-visible) .contact-arrow { translate: 5% -5%; }
-  .contact-socials a:is(:hover, :focus-visible) svg { translate: 12% -12%; }
 
   @keyframes contact-type-in {
     from { opacity: 0; transform: translateY(.22em); }
